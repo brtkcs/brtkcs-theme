@@ -92,14 +92,14 @@
 - [x] Apróságok: „3 perc olvasás” egy elemben (a flex-köz dupla szóközt adott, képernyőn is); nyomtatásban kisebb kódblokk-térköz, a research-calloutok „▶” dísze elmarad
 - [x] About nyomtatása: a 28 oklevél képek helyett névlistaként („IBM IT Support · IBM / Coursera • 2025-09-06”), 2 oldal, 39 KB
 - [x] Nyomtatás: a calloutok törhetnek, a keret oldalhatáron megismétlődik (`box-decoration-break: clone`)
-- [ ] Research, kemény sortörések: 4 cikk forrása kb. 75 karakternél kézzel tördelt, a `hardWraps = true` (a versek miatt marad) ebből rongyos sorokat csinál; javítás a vaultban, a bekezdések egy sorba (/grill 2026-11-29)
+- [x] Research, kemény sortörések: 3 cikk forrása kb. 75 karakternél kézzel tördelt volt, a `hardWraps = true` (a versek miatt marad) ebből rongyos sorokat csinált; a bekezdések egy sorba kerültek a site `content/research/`-ben (a vault-forrás már a deep archive-ban van)
 
 ### Tartalom
 - [ ] Podcast szekció feltöltése (saját epizódok)
   - show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
 - [ ] További filozófiai esszék
 - [ ] Angol/Német tartalom fordítás (a theme már kész rá)
-- [ ] Címsorszint-ugrások 22 cikkben, pl. h1 után rögtön h3 (impeccable detect, 2026-11-29); a javítás a vaultban, nem a theme-ben; előbb lista a gépies javítással (nincs h2: a h3-ak h2-vé), írás csak jóváhagyás után
+- [x] Címsorszint-ugrások 22 oldalon (impeccable detect, 2026-11-29): a TOC címe `h2` (2 oldal), 20 cikkben a címsorok egy szinttel feljebb (`h3`→`h2`, `h4`→`h3`) a site `content/`-ben; a detector utána 0-t talál. Következmény: ezekben a cikkekben a főszakaszok rozsdaszínűek, és a TOC az alfejezeteket is mutatja
 
 ### Funkciók
 Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ahogy az `$ ls` menü. Sorrend: a pontok egymás után, felülről lefelé.
