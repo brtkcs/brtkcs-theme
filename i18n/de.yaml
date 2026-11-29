@@ -7,6 +7,10 @@ menu_research: "Research"
 menu_art: "Art or.."
 menu_links: "Links"
 menu_label: "Menü"
+grep_label: "Suche"
+grep_matches: "%d Treffer"
+grep_more: "-- %d weitere (Enter: alle) --"
+grep_none: "(exit 1) keine Treffer"
 
 # Startseite
 home_motto: "Zwischenraum. In Bewegung."

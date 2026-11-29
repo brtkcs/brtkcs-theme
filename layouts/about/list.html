@@ -2,7 +2,7 @@
 <div class="content-wrapper">
   <div class="content-body">
     <h1>{{ .Title }}</h1>
-    {{ .Content }}
+    <div data-pagefind-body>{{ .Content }}</div>
     
     {{ partial "certs-gallery.html" . }}
   </div>

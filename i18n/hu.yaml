@@ -7,6 +7,10 @@ menu_research: "Research"
 menu_art: "Art or.."
 menu_links: "Links"
 menu_label: "Menü"
+grep_label: "Keresés"
+grep_matches: "%d találat"
+grep_more: "-- még %d találat (Enter: mind) --"
+grep_none: "(exit 1) nincs találat"
 
 # Főoldal
 home_motto: "Köztes tér. Mozgásban."

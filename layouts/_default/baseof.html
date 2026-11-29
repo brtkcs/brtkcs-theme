@@ -44,6 +44,12 @@
       });
     }
 
+    // $ grep találatából érkezve a keresett szó kiemelve; a script csak ilyenkor töltődik be
+    if (new URLSearchParams(location.search).has('pagefind-highlight')) {
+      import('/pagefind/pagefind-highlight.js').then(() =>
+        new PagefindHighlight({ highlightParam: 'pagefind-highlight', addStyles: false }));
+    }
+
     // Auto-hide header on scroll + transparent at top
     const header = document.querySelector('.site-header');
     let lastScroll = 0;

@@ -7,6 +7,10 @@ menu_research: "Research"
 menu_art: "Art or.."
 menu_links: "Links"
 menu_label: "Menu"
+grep_label: "Search"
+grep_matches: "%d matches"
+grep_more: "-- %d more (Enter: all) --"
+grep_none: "(exit 1) no matches"
 
 # Home
 home_motto: "In between. In motion."

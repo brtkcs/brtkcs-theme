@@ -94,7 +94,27 @@
 - [ ] Címsorszint-ugrások 22 cikkben, pl. h1 után rögtön h3 (impeccable detect, 2026-11-29); a javítás a vaultban, nem a theme-ben
 
 ### Funkciók
-- [ ] Keresés funkció
+Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ahogy az `$ ls` menü. Sorrend: a pontok egymás után, felülről lefelé.
+
+- [x] Keresés mint `$ grep` (kód: `assets/js/grep.js`)
+  - motor: Pagefind 1.6.0, a site `mise.toml`-jában rögzítve (`github:CloudCannon/pagefind`), a `publi.sh`-ban (`~/.files`) a Hugo-build után fut; magyar szótövezés van
+  - amíg nincs angol/német cikk, az en/de oldalon a magyar indexre esik vissza
+  - a PGP-kulcs `data-pagefind-ignore` (site `content/about/_index.md`), különben értelmetlen szavakra is találat jött
+  - belépés: `$ grep` gomb (mobilon az `$ ls` mellett, desktopon a nyelvválasztó mellett) és a `/` billentyű; JS nélkül a gomb nem jelenik meg
+  - panel: ugyanaz, mint az `ls`-panel, egyszerre csak az egyik nyitva; Escape és mellé kattintás bezárja
+  - prompt: `~/brtkcs $ grep -ri "▌"`, mindig az egész site-on keres
+  - gépelés közben fut (kis késleltetés, 2 karaktertől); nyilakkal léptethető, az Enter a kijelöltet nyitja (kezdetben az elsőt)
+  - találatsor: `szekcio/cikk#horgony`, alatta behúzva a kivonat kiemeléssel; hosszú útvonal `…`-val rövidül
+  - az első 10 találat, alatta `-- még N találat (Enter: mind) --`; összesítő sor (`15 találat`; fájlonként egy sor, ezért a „fájlban” elmarad), üres eredménynél `(exit 1) nincs találat`
+  - a parancs angol, az üzenetek hu/en/de `i18n`-ből
+  - index: csak a cikkek szövege minden szekcióból, plusz About és manifesto; fejléc, menü, lábléc, tagek, mini-map, lista- és tagoldalak kimaradnak
+  - a céloldalon a keresett szó kiemelve (`pagefind-highlight.js`, csak keresésből érkezve töltődik be, a `<mark>` a theme stílusát kapja); a horgony a címsorhoz görget
+  - kapcsolók (`-r szekcio/`, `--tag=`, `-l`) nem az első változatban: a mini-shell parancsértelmezőjével jönnek
+- [ ] Útvonal mint prompt: `~/brtkcs/source/sshping $` jelzi, hol vagy; kattintható breadcrumb, és pótolja a cikkoldalakról hiányzó aktív menüpontot
+- [ ] Az `$ ls` lista kiemeli az aktuális szekciót, ahogy az `ls` színezi a könyvtárat
+- [ ] Nyomtatás mint `cat`: a cikk tetején `$ cat <cikk>.md`, a végén a forrás URL-je (a Dizájn alatti print-pontot is lezárja)
+- [ ] Olvasási folyamatjelző: vékony `[#####-----] 48%` sor a fejléc alján, mono betűvel
+- [ ] Mini-shell (jövőbeli irány): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
 - [x] Olvasási idő kijelzés a prózai szekciókban (Források, Research, Filozófia); versnél és podcastnál nem kell, ott a hossz a mérvadó
 - [x] Navigációs gombok (időrendi következő/előző), egy sorban a megosztás gombbal; mobilon cím nélkül
 - [x] Mind-map: tag-térkép a `/tags/` oldalon (Felhő / Térkép), saját JS, csak tagek és cikkek
@@ -112,7 +132,7 @@
 - [x] OG kép — terminál stílusú, build közben generált (Hugo images.Text, IBM Plex Mono TTF), kivonat a leírásban
 
 ### Dizájn
-- [ ] Print CSS finomhangolás
+- [ ] Print CSS finomhangolás (a Funkciók alatti „Nyomtatás mint `cat`” pont fedi)
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül
