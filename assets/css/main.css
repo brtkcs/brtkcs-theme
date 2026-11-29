@@ -958,30 +958,75 @@ body {
   gap: 0.5rem;
 }
 
-.mobile-menu-toggle {
-  display: none;  /* Desktop-on elrejtve */
-  background: none;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--text-primary);
-  transition: all 0.2s ease;
-}
-
-.mobile-menu-toggle:hover {
-  border-color: var(--accent);
-  background: var(--bg-secondary);
+/* Mobilmenü: terminálos `ls` (<details>), csak 768 px alatt */
+.ls-menu {
+  display: none;
 }
 
 @media (max-width: 768px) {
-  .mobile-menu-toggle {
-    display: flex;  /* Mobilon megjelenik */
+  .ls-menu {
+    display: block;
+    margin: 0 auto 0 0.9rem;
   }
-  
+
+  .ls-menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+
+  .ls-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ls-menu .prompt,
+  .ls-list .slash {
+    color: var(--color-olive);
+  }
+
+  .ls-menu[open] summary {
+    color: var(--text-primary);
+    border-color: var(--color-olive);
+  }
+
+  .ls-list {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--header-height);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem 1.25rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .ls-cmd {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .ls-list a {
+    display: block;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    color: var(--text-primary);
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .ls-list a:last-child {
+    border-bottom: none;
+  }
+
+  .ls-list .target {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
   .header-container {
     height: var(--header-height);
     padding: 1rem;
@@ -993,41 +1038,9 @@ body {
   }
   
   .main-nav {
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    background: var(--header-bg);
-    backdrop-filter: blur(10px);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem;
-    gap: 0;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    max-height: calc(100vh - var(--header-height));
-    overflow-y: auto;
-  }
-  
-  .main-nav.mobile-open {
-    transform: translateX(0);
-  }
-  
-  .nav-link {
-    width: 100%;
-    padding: 1rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-  
-  .nav-link:last-child {
-    border-bottom: none;
-  }
-  
-  .nav-link::after {
     display: none;
   }
-  
+
   .theme-toggle {
     width: 36px;
     height: 36px;

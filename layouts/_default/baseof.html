@@ -30,6 +30,20 @@
       });
     }
 
+    // ls-menü: mellé koppintva vagy Escape-re bezárul
+    const lsMenu = document.querySelector('.ls-menu');
+    if (lsMenu) {
+      document.addEventListener('click', (e) => {
+        if (lsMenu.open && !lsMenu.contains(e.target)) lsMenu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lsMenu.open) {
+          lsMenu.open = false;
+          lsMenu.querySelector('summary').focus();
+        }
+      });
+    }
+
     // Auto-hide header on scroll + transparent at top
     const header = document.querySelector('.site-header');
     let lastScroll = 0;

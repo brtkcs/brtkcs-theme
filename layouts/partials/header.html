@@ -6,7 +6,23 @@
         <span class="logo-subtitle">werkstatt</span>
       </a>
     </div>
-    
+
+    {{/* Mobilmenü: terminálos `ls`, JS nélkül; desktopon rejtett */}}
+    <details class="ls-menu">
+      <summary aria-label="{{ i18n "menu_label" }}"><span class="prompt">$</span> ls</summary>
+      <nav class="ls-list">
+        <p class="ls-cmd"><span class="prompt">~/brtkcs $</span> ls</p>
+        {{ range .Site.Menus.main }}
+          {{ $name := i18n (printf "menu_%s" .Identifier) | default .Name }}
+          {{ if strings.HasPrefix .URL "http" }}
+        <a href="{{ .URL }}">{{ $name }} <span class="target">-&gt; {{ index (split (urls.Parse .URL).Host ".") 0 }}</span></a>
+          {{ else if .Page }}
+        <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ $name }}<span class="slash">/</span></a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    </details>
+
     <nav class="main-nav">
       {{/* Belső pont (pageRef) csak akkor, ha a szekció ezen a nyelven létezik */}}
       {{ range .Site.Menus.main }}
