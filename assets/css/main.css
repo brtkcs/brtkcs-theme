@@ -17,7 +17,9 @@
   --border-color: rgba(67, 60, 34, 0.2);
   --header-bg: rgba(255, 255, 255, 0.95);
   --accent: var(--color-olive);
-  
+  /* Kis olív szöveg: a #848B23 kis méretben 4.5:1 alatt van a világos háttereken */
+  --color-olive-text: #5A5F19;
+
   /* Tipográfia */
   --font-mono: 'IBM Plex Mono', monospace;
   --font-sans: 'IBM Plex Sans', sans-serif;
@@ -38,6 +40,7 @@
   
   /* Élénkebb accent színek dark mode-ban */
   --color-olive: #a8c830;
+  --color-olive-text: var(--color-olive);
   --color-rust: #ff6b4a;
   --color-purple: #8b5cf6;
   --color-beige: #f5f1e8;
@@ -302,7 +305,7 @@ body {
 /* Linkek rámutatáskor színt váltanak, aláhúzás nincs sehol: az alsó vonal blokk-linkeknél
    (navigáció, mini-map, epizódlista) a teljes doboz alatt jelent meg, és egyik helyen sem illett */
 .content-body a {
-  color: var(--accent);
+  color: var(--color-olive-text);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -386,7 +389,7 @@ body {
 /* Szekció-specifikus tag színek */
 .section-source .tag { 
   background: rgba(132, 139, 35, 0.15);
-  color: var(--color-olive);
+  color: var(--color-olive-text);
   border-color: var(--color-olive);
 }
 .section-source .tag:hover {
@@ -479,7 +482,7 @@ body {
 
 .toc-nav a:hover,
 .toc-nav a.active {
-  color: var(--accent);
+  color: var(--color-olive-text);
 }
 
 .toc-nav ul ul {
@@ -916,7 +919,7 @@ body {
 }
 
 .cookie-btn {
-  background: var(--accent);
+  background: var(--color-olive-text);
   color: var(--bg-primary);
   border: none;
   padding: 0.6rem 1.5rem;
@@ -1169,7 +1172,7 @@ body {
 .post-share-status {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--color-olive);
+  color: var(--color-olive-text);
 }
 
 /* Előző/következő bejegyzés */
@@ -1631,7 +1634,7 @@ body {
 }
 
 .lang-btn.active {
-  color: var(--color-olive);
+  color: var(--color-olive-text);
   font-weight: 600;
 }
 

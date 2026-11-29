@@ -82,6 +82,7 @@
 - [x] Rövid, sima szöveges kivonat a listákban (címsor nélkül)
 - [x] Mobilmenü: 768 px alatt a főmenü elérhetetlen volt (a hamburger kivétele után kitolva maradt); helyette terminálos `$ ls` lenyíló (`<details>`, JS nélkül)
 - [x] Meta-sor: a dátum és az olvasási idő nem törik, a tagek kifogyáskor egészben új sorba kerülnek
+- [x] Olív kis szövegen: `--color-olive-text` (világosban `#5A5F19`, sötétben a sima olív) a linkeken, a Források-tageken, a TOC aktív elemén, a nyelvjelzőn, a megosztás állapotsorán, a főoldal taglinejában és a cookie-gombon; a címek és a díszítő elemek maradnak `#848B23`
 - [ ] Túl kicsi felületszöveg (impeccable detect, 2026-11-29): a fejléc „werkstatt” felirata (`.logo-subtitle`) 9,6 px, a certs-galéria meta-sorai (`.cert-meta`) 10,4 px; a küszöb 11 px
 
 ### Tartalom
