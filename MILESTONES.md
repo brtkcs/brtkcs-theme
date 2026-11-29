@@ -87,9 +87,11 @@
 - [x] Certs-lightbox: a kép alatti cím lila volt a sötét háttéren (a `.content-body h3` színe), most fehér
 - [x] Betűfájlok: a Plex Mono-ból hiányzott az ő/ű, a Plex Sans fájljai cirill részhalmazok voltak; helyettük Fontsource 5.3.0 latin + latin-ext (site `static/fonts`, `fonts.css` `unicode-range`-dzsel)
 - [x] Nyomtatási betű: szöveg Plex Sans, címek és kód Plex Mono, minden szekcióban (Georgia és Courier New helyett)
-- [ ] Desktopos menü: 900 px körül az „Art or..” két sorba törik, mióta a logó mutatja a szekciót
+- [x] Desktopos menü: 769 és kb. 1050 px között az „Art or..” két sorba tört, és a téma-kapcsoló kicsúszott a képernyőről; most 901–1100 px között nem törő menüpontok kisebb közzel, 900 px-ig a mobilfejléc (`$_`); a többi elem 768 px-nél vált
+- [x] Az előző/következő bejegyzés címe 0.75-ös halványsággal (5.0:1); a főoldali podcast-link (4.4:1, félkövér) szándékosan marad
 - [x] Apróságok: „3 perc olvasás” egy elemben (a flex-köz dupla szóközt adott, képernyőn is); nyomtatásban kisebb kódblokk-térköz, a research-calloutok „▶” dísze elmarad
-- [ ] Nyomtatás, maradék: a research-calloutok kerete oldalhatáron kettévágva, a forrás kemény sortörései; az About nyomtatja mind a 159 oklevélképet
+- [x] About nyomtatása: a 28 oklevél képek helyett névlistaként („IBM IT Support · IBM / Coursera • 2025-09-06”), 2 oldal, 39 KB
+- [ ] Nyomtatás, maradék: a research-calloutok kerete oldalhatáron kettévágva, a forrás kemény sortörései
 
 ### Tartalom
 - [ ] Podcast szekció feltöltése (saját epizódok)

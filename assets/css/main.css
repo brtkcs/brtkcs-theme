@@ -963,7 +963,9 @@ body {
   gap: 0.5rem;
 }
 
-@media (max-width: 768px) {
+/* Mobilfejléc 900 px-ig (a többi elem 768 px-nél vált): ennél keskenyebben a hét menüpont
+   nem fér el a logó-prompt mellett, a téma-kapcsoló kicsúszott a képernyőről */
+@media (max-width: 900px) {
   .sh {
     margin-left: auto;
   }
@@ -978,12 +980,12 @@ body {
     padding: 1rem;
     gap: 0.5rem;
   }
-  
+
   .site-logo img {
     height: 32px;
     width: 32px;
   }
-  
+
   .main-nav {
     display: none;
   }
@@ -992,7 +994,25 @@ body {
     width: 36px;
     height: 36px;
   }
-  
+}
+
+/* Szűk desktop: a menüpontok nem törnek, kisebb köz és betű */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .header-container {
+    gap: 1rem;
+  }
+
+  .main-nav {
+    gap: 1.1rem;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
   .content-body h1 {
     font-size: 2rem;
   }
@@ -1059,7 +1079,7 @@ body {
 }
 
 /* Desktopon a téma-kapcsoló mellé kerül */
-@media (min-width: 769px) {
+@media (min-width: 901px) {
   .sh { order: 2; }
   .header-right { order: 3; }
 }
@@ -1355,7 +1375,8 @@ mark.pagefind-highlight {
   font-weight: 400;
   line-height: 1.4;
   color: var(--text-secondary);
-  opacity: 0.7;
+  /* 0.7-nél 4.4:1 volt a háttéren; 0.75-tel 5.0:1 (sötét módban 5.4:1) */
+  opacity: 0.75;
 }
 
 .post-nav-link:hover .post-nav-title,
@@ -1974,6 +1995,43 @@ mark.pagefind-highlight {
     font-size: 10pt;
     color: #555 !important;
     margin-bottom: 0;
+  }
+
+  /* Oklevelek papíron: képek helyett névlista ("IBM IT Support · IBM / Coursera • 2025-09-06") */
+  .certs-intro,
+  .cert-card img,
+  .cert-lightbox {
+    display: none !important;
+  }
+
+  .certs-grid {
+    display: block !important;
+  }
+
+  .cert-card {
+    aspect-ratio: auto !important;
+    transform: none !important;
+    margin: 0 0 0.3rem !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    page-break-inside: avoid;
+  }
+
+  .cert-overlay {
+    opacity: 1 !important;
+    padding: 0 !important;
+  }
+
+  .cert-name,
+  .cert-meta {
+    display: inline !important;
+    font-size: 10pt !important;
+    margin: 0 !important;
+  }
+
+  .cert-name::after {
+    content: " · ";
   }
 
   /* Nyomtatás mint `cat`: fent a parancs, lent a forrás címe, nem feltűnően */
