@@ -85,6 +85,10 @@
 - [x] Olív kis szövegen: `--color-olive-text` (világosban `#5A5F19`, sötétben a sima olív) a linkeken, a Források-tageken, a TOC aktív elemén, a nyelvjelzőn, a megosztás állapotsorán, a főoldal taglinejában és a cookie-gombon; a címek és a díszítő elemek maradnak `#848B23`
 - [x] Túl kicsi felületszöveg (impeccable detect, 2026-11-29): a certs-galéria meta-sora (`.cert-meta`) 10,4 → 11,2 px, a dátum nem törik; a fejléc „werkstatt” felirata (`.logo-subtitle`) szándékosan marad 9,6 px
 - [x] Certs-lightbox: a kép alatti cím lila volt a sötét háttéren (a `.content-body h3` színe), most fehér
+- [x] Betűfájlok: a Plex Mono-ból hiányzott az ő/ű, a Plex Sans fájljai cirill részhalmazok voltak; helyettük Fontsource 5.3.0 latin + latin-ext (site `static/fonts`, `fonts.css` `unicode-range`-dzsel)
+- [x] Nyomtatási betű: szöveg Plex Sans, címek és kód Plex Mono, minden szekcióban (Georgia és Courier New helyett)
+- [ ] Desktopos menü: 900 px körül az „Art or..” két sorba törik, mióta a logó mutatja a szekciót
+- [ ] Nyomtatás, maradék: research-calloutok „▸” jele és oldalhatáron kettévágott keretei; az About nyomtatja mind a 159 oklevélképet; a kódblokkok nagy belső térköze; „3  perc olvasás” dupla szóköz
 
 ### Tartalom
 - [ ] Podcast szekció feltöltése (saját epizódok)

@@ -1835,9 +1835,27 @@ mark.pagefind-highlight {
     width: 100%;
     margin: 0;
     padding: 0;
-    font-size: 12pt;
+    font-size: 11pt;
     line-height: 1.6;
-    font-family: Georgia, serif;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  /* Betűk: a szöveg Plex Sans, a címek és a kód Plex Mono, minden szekcióban
+     (a research saját JetBrains Monója itt nem érvényes; a --font-mono ott át van írva, ezért név szerint) */
+  .content-body,
+  .content-body * {
+    font-family: 'IBM Plex Sans', sans-serif !important;
+  }
+
+  .content-body h1,
+  .content-body h2,
+  .content-body h3,
+  .content-body h4,
+  .content-body pre,
+  .content-body pre *,
+  .content-body code,
+  .content-body code * {
+    font-family: 'IBM Plex Mono', monospace !important;
   }
 
   @page {
@@ -1903,8 +1921,7 @@ mark.pagefind-highlight {
   /* Versek */
   /* A sorokat a <br>-ek tördelik; pre-line mellett minden sorvég duplán számított */
   .section-versek .post-content {
-    font-family: Georgia, serif;
-    font-size: 13pt;
+    font-size: 12pt;
     line-height: 2;
   }
 
@@ -1927,8 +1944,7 @@ mark.pagefind-highlight {
 
   /* Kód blokkok */
   pre, code {
-    font-family: 'Courier New', monospace;
-    font-size: 10pt;
+    font-size: 9pt;
     border: 1px solid #ccc !important;
     padding: 0.5rem;
     white-space: pre-wrap;
@@ -1952,7 +1968,7 @@ mark.pagefind-highlight {
   .print-cat,
   .print-eof {
     display: block !important;
-    font-family: 'Courier New', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 9pt;
     color: #777 !important;
   }
