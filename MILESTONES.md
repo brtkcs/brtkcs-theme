@@ -91,14 +91,15 @@
 - [x] Az előző/következő bejegyzés címe 0.75-ös halványsággal (5.0:1); a főoldali podcast-link (4.4:1, félkövér) szándékosan marad
 - [x] Apróságok: „3 perc olvasás” egy elemben (a flex-köz dupla szóközt adott, képernyőn is); nyomtatásban kisebb kódblokk-térköz, a research-calloutok „▶” dísze elmarad
 - [x] About nyomtatása: a 28 oklevél képek helyett névlistaként („IBM IT Support · IBM / Coursera • 2025-09-06”), 2 oldal, 39 KB
-- [ ] Nyomtatás, maradék: a research-calloutok kerete oldalhatáron kettévágva, a forrás kemény sortörései
+- [x] Nyomtatás: a calloutok törhetnek, a keret oldalhatáron megismétlődik (`box-decoration-break: clone`)
+- [ ] Research, kemény sortörések: 4 cikk forrása kb. 75 karakternél kézzel tördelt, a `hardWraps = true` (a versek miatt marad) ebből rongyos sorokat csinál; javítás a vaultban, a bekezdések egy sorba (/grill 2026-11-29)
 
 ### Tartalom
 - [ ] Podcast szekció feltöltése (saját epizódok)
   - show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
 - [ ] További filozófiai esszék
 - [ ] Angol/Német tartalom fordítás (a theme már kész rá)
-- [ ] Címsorszint-ugrások 22 cikkben, pl. h1 után rögtön h3 (impeccable detect, 2026-11-29); a javítás a vaultban, nem a theme-ben
+- [ ] Címsorszint-ugrások 22 cikkben, pl. h1 után rögtön h3 (impeccable detect, 2026-11-29); a javítás a vaultban, nem a theme-ben; előbb lista a gépies javítással (nincs h2: a h3-ak h2-vé), írás csak jóváhagyás után
 
 ### Funkciók
 Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ahogy az `$ ls` menü. Sorrend: a pontok egymás után, felülről lefelé.
@@ -125,8 +126,7 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
   - az aktuális szekció kiemelve az `ls`-listában (félkövér, olív, `aria-current`) és a desktopos menüben (`HasMenuCurrent`)
   - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
 - [x] Nyomtatás mint `cat`: a cikk tetején `~/brtkcs/<szekció> $ cat <slug>.md`, a végén a teljes cím (a régi „brtkcs.com” lábjegy helyett)
-- [ ] Olvasási folyamatjelző: vékony `[#####-----] 48%` sor a fejléc alján, mono betűvel
-- [ ] Mini-shell (jövőbeli irány): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
+- [ ] Mini-shell (jövőbeli irány, külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
 - [x] Olvasási idő kijelzés a prózai szekciókban (Források, Research, Filozófia); versnél és podcastnál nem kell, ott a hossz a mérvadó
 - [x] Navigációs gombok (időrendi következő/előző), egy sorban a megosztás gombbal; mobilon cím nélkül
 - [x] Mind-map: tag-térkép a `/tags/` oldalon (Felhő / Térkép), saját JS, csak tagek és cikkek
@@ -148,6 +148,7 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül
+- Olvasási folyamatjelző **elvetve** (2026-11-29): valós hiányt nem pótol, csak új JS és fejlécelem lenne
 
 ---
 

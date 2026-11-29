@@ -1997,6 +1997,14 @@ mark.pagefind-highlight {
     margin-bottom: 0;
   }
 
+  /* Calloutok: hosszú doboz törhet, a keret oldalhatáron megismétlődik, nem nyitott dobozként folytatódik */
+  .content-body .callout {
+    page-break-inside: auto;
+    overflow: visible !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   /* Oklevelek papíron: képek helyett névlista ("IBM IT Support · IBM / Coursera • 2025-09-06") */
   .certs-intro,
   .cert-card img,
