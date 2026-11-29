@@ -75,12 +75,37 @@
 
 ## 🚀 Jövőbeni fejlesztések
 
+### Terminál
+A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden új elem előbb azt kérdezi: hogyan mondaná ezt egy terminál?
+
+- [x] `$ ls`: a mobilmenü terminálos lenyíló (`<details>`, JS nélkül); azóta a `$_` panel része
+- [x] Keresés mint `$ grep` (kód: `assets/js/grep.js`)
+  - motor: Pagefind 1.6.0, a site `mise.toml`-jában rögzítve (`github:CloudCannon/pagefind`), a `publi.sh`-ban (`~/.files`) a Hugo-build után fut; magyar szótövezés van
+  - amíg nincs angol/német cikk, az en/de oldalon a magyar indexre esik vissza
+  - a PGP-kulcs `data-pagefind-ignore` (site `content/about/_index.md`), különben értelmetlen szavakra is találat jött
+  - gépelés közben fut (kis késleltetés, 2 karaktertől); nyilakkal léptethető, az Enter a kijelöltet nyitja (kezdetben az elsőt)
+  - találatsor: `szekcio/cikk#horgony`, alatta behúzva a kivonat kiemeléssel; hosszú útvonal `…`-val rövidül
+  - az első 10 találat, alatta `-- még N találat (Enter: mind) --`; összesítő sor (`15 találat`; fájlonként egy sor, ezért a „fájlban” elmarad), üres eredménynél `(exit 1) nincs találat`
+  - a parancs angol, az üzenetek hu/en/de `i18n`-ből
+  - index: csak a cikkek szövege minden szekcióból, plusz About és manifesto; fejléc, menü, lábléc, tagek, mini-map, lista- és tagoldalak kimaradnak
+  - a céloldalon a keresett szó kiemelve (`pagefind-highlight.js`, csak keresésből érkezve töltődik be, a `<mark>` a theme stílusát kapja); a horgony a címsorhoz görget
+- [x] Útvonal mint prompt és egy `$_` panel (/grill K16–K28)
+  - a logó mutatja a szekciót: `~/brtkcs/filozofia` (cikknél is csak a szekció; tagek `tags`, About `about`, manifesto `werkstatt`; nyelvi előtag nélkül); a „werkstatt” a `~/brtkcs` alatt áll, a `/filozofia` link a szekció listájára
+  - az `$ ls` és a `$ grep` egy `$_` gomb, egy `<details>` panel: üres promptnál az `ls`-lista, gépelésre `grep -ri "…" ~` (az egész site); JS nélkül csak az `ls`-lista
+  - a panel promptja desktopon `~/brtkcs/<szekció> $`, mobilon csak `$` (a logó fölötte mutatja); a `/` billentyű nyitja; Escape és mellé kattintás zárja
+  - érintőképernyőn a nyitás nem hozza fel a billentyűzetet, a keresősorra koppintva indul a keresés
+  - az aktuális szekció kiemelve az `ls`-listában (félkövér, olív, `aria-current`) és a desktopos menüben (`HasMenuCurrent`)
+  - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
+- [x] Nyomtatás mint `cat`: a cikk tetején `~/brtkcs/<szekció> $ cat <slug>.md`, a végén a teljes cím
+- [x] OG kép: terminál stílusú, build közben generált (Hugo images.Text, IBM Plex Mono TTF), kivonat a leírásban
+- [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
+
 ### Javítandó
 - [x] Tag-oldalak: a `/tags/x/` a `taxonomy.html`-lel renderelődött (Hugo 0.146+ template-rendszer); `term.html` és `taxonomy.html` a `layouts/` gyökerében
 - [x] Ékezetes tag- és kategória-URL-ek: term-oldal ékezet nélküli `url`-lel (a site `publi.sh`-ja generálja), átirányítás a régi címekről
 - [x] Tag eredeti alakja a címben (`sophia.exe`, nem „Sophia.exe”), tag-összesítő címe az oldal nyelvén
 - [x] Rövid, sima szöveges kivonat a listákban (címsor nélkül)
-- [x] Mobilmenü: 768 px alatt a főmenü elérhetetlen volt (a hamburger kivétele után kitolva maradt); helyette terminálos `$ ls` lenyíló (`<details>`, JS nélkül)
+- [x] Mobilmenü: 768 px alatt a főmenü elérhetetlen volt (a hamburger kivétele után kitolva maradt); helyette a terminálos `$ ls` (lásd Terminál)
 - [x] Meta-sor: a dátum és az olvasási idő nem törik, a tagek kifogyáskor egészben új sorba kerülnek
 - [x] Olív kis szövegen: `--color-olive-text` (világosban `#5A5F19`, sötétben a sima olív) a linkeken, a Források-tageken, a TOC aktív elemén, a nyelvjelzőn, a megosztás állapotsorán, a főoldal taglinejában és a cookie-gombon; a címek és a díszítő elemek maradnak `#848B23`
 - [x] Túl kicsi felületszöveg (impeccable detect, 2026-11-29): a certs-galéria meta-sora (`.cert-meta`) 10,4 → 11,2 px, a dátum nem törik; a fejléc „werkstatt” felirata (`.logo-subtitle`) szándékosan marad 9,6 px
@@ -93,40 +118,10 @@
 - [x] About nyomtatása: a 28 oklevél képek helyett névlistaként („IBM IT Support · IBM / Coursera • 2025-09-06”), 2 oldal, 39 KB
 - [x] Nyomtatás: a calloutok törhetnek, a keret oldalhatáron megismétlődik (`box-decoration-break: clone`)
 - [x] Research, kemény sortörések: 3 cikk forrása kb. 75 karakternél kézzel tördelt volt, a `hardWraps = true` (a versek miatt marad) ebből rongyos sorokat csinált; a bekezdések egy sorba kerültek a site `content/research/`-ben (a vault-forrás már a deep archive-ban van)
-
-### Tartalom
-- [ ] Podcast szekció feltöltése (saját epizódok)
-  - show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
-- [ ] További filozófiai esszék
-- [ ] Angol/Német tartalom fordítás (a theme már kész rá)
 - [x] Címsorszint-ugrások 22 oldalon (impeccable detect, 2026-11-29): a TOC címe `h2` (2 oldal), 20 cikkben a címsorok egy szinttel feljebb (`h3`→`h2`, `h4`→`h3`) a site `content/`-ben; a detector utána 0-t talál. Következmény: ezekben a cikkekben a főszakaszok rozsdaszínűek, és a TOC az alfejezeteket is mutatja
 
 ### Funkciók
-Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ahogy az `$ ls` menü. Sorrend: a pontok egymás után, felülről lefelé.
-
-- [x] Keresés mint `$ grep` (kód: `assets/js/grep.js`)
-  - motor: Pagefind 1.6.0, a site `mise.toml`-jában rögzítve (`github:CloudCannon/pagefind`), a `publi.sh`-ban (`~/.files`) a Hugo-build után fut; magyar szótövezés van
-  - amíg nincs angol/német cikk, az en/de oldalon a magyar indexre esik vissza
-  - a PGP-kulcs `data-pagefind-ignore` (site `content/about/_index.md`), különben értelmetlen szavakra is találat jött
-  - belépés: `$ grep` gomb (mobilon az `$ ls` mellett, desktopon a nyelvválasztó mellett) és a `/` billentyű; JS nélkül a gomb nem jelenik meg
-  - panel: ugyanaz, mint az `ls`-panel, egyszerre csak az egyik nyitva; Escape és mellé kattintás bezárja
-  - prompt: `~/brtkcs $ grep -ri "▌"`, mindig az egész site-on keres
-  - gépelés közben fut (kis késleltetés, 2 karaktertől); nyilakkal léptethető, az Enter a kijelöltet nyitja (kezdetben az elsőt)
-  - találatsor: `szekcio/cikk#horgony`, alatta behúzva a kivonat kiemeléssel; hosszú útvonal `…`-val rövidül
-  - az első 10 találat, alatta `-- még N találat (Enter: mind) --`; összesítő sor (`15 találat`; fájlonként egy sor, ezért a „fájlban” elmarad), üres eredménynél `(exit 1) nincs találat`
-  - a parancs angol, az üzenetek hu/en/de `i18n`-ből
-  - index: csak a cikkek szövege minden szekcióból, plusz About és manifesto; fejléc, menü, lábléc, tagek, mini-map, lista- és tagoldalak kimaradnak
-  - a céloldalon a keresett szó kiemelve (`pagefind-highlight.js`, csak keresésből érkezve töltődik be, a `<mark>` a theme stílusát kapja); a horgony a címsorhoz görget
-  - kapcsolók (`-r szekcio/`, `--tag=`, `-l`) nem az első változatban: a mini-shell parancsértelmezőjével jönnek
-- [x] Útvonal mint prompt és egy `$_` panel (tervezve 2026-11-29, /grill K16–K28)
-  - a logó mutatja a szekciót: `~/brtkcs/filozofia` (cikknél is csak a szekció; tagek `tags`, About `about`, manifesto `werkstatt`; nyelvi előtag nélkül); a „werkstatt” a `~/brtkcs` alatt áll, a `/filozofia` link a szekció listájára
-  - az `$ ls` és a `$ grep` egy `$_` gomb, egy `<details>` panel: üres promptnál az `ls`-lista, gépelésre `grep -ri "…" ~` (az egész site); JS nélkül csak az `ls`-lista
-  - a panel promptja desktopon `~/brtkcs/<szekció> $`, mobilon csak `$` (a logó fölötte mutatja); a `/` billentyű nyitja
-  - érintőképernyőn a nyitás nem hozza fel a billentyűzetet, a keresősorra koppintva indul a keresés
-  - az aktuális szekció kiemelve az `ls`-listában (félkövér, olív, `aria-current`) és a desktopos menüben (`HasMenuCurrent`)
-  - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
-- [x] Nyomtatás mint `cat`: a cikk tetején `~/brtkcs/<szekció> $ cat <slug>.md`, a végén a teljes cím (a régi „brtkcs.com” lábjegy helyett)
-- [ ] Mini-shell (jövőbeli irány, külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
+- [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
 - [x] Olvasási idő kijelzés a prózai szekciókban (Források, Research, Filozófia); versnél és podcastnál nem kell, ott a hossz a mérvadó
 - [x] Navigációs gombok (időrendi következő/előző), egy sorban a megosztás gombbal; mobilon cím nélkül
 - [x] Mind-map: tag-térkép a `/tags/` oldalon (Felhő / Térkép), saját JS, csak tagek és cikkek
@@ -141,7 +136,6 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
   - a gráf adata a `/tags/` HTML-jéből külön fájlba kerül (gzip ~4,9 KB, 130 csomópont), a `/tags/` oldal és a cikkek is ezt töltik, egyszer letöltve; kód: a `tag-map.js`
   - az elrendezés determinisztikus, ugyanaz a kép, mint a nagy térképen; a feliratátfedés javítása előtte
   - a szomszéd-listás változat elvetve: a széles tagek (`sophia.exe` 19, `vers` 14 cikk) miatt túl zajos
-- [x] OG kép — terminál stílusú, build közben generált (Hugo images.Text, IBM Plex Mono TTF), kivonat a leírásban
 
 ### Dizájn
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
