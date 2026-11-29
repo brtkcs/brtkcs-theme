@@ -1,3 +1,10 @@
+{{/* A logó mint prompt: ~/brtkcs, utána az aktuális szekció (cikknél is csak a szekció), nyelvi előtag nélkül */}}
+{{ $cwd := "" }}
+{{ $cwdURL := "" }}
+{{ with .Section }}
+  {{ $cwd = . }}
+  {{ with $.Site.GetPage (printf "/%s" .) }}{{ $cwdURL = .RelPermalink }}{{ end }}
+{{ end }}
 <header class="site-header">
   <div class="header-container">
     <div class="header-left">
@@ -5,42 +12,53 @@
         <span class="logo-name"><span class="logo-tilde">~</span><span class="logo-slash">/</span>brtkcs</span>
         <span class="logo-subtitle">werkstatt</span>
       </a>
+      {{ with $cwd }}<a href="{{ $cwdURL }}" class="logo-cwd"><span class="logo-slash">/</span>{{ . }}</a>{{ end }}
     </div>
 
-    {{/* Mobilmenü: terminálos `ls`, JS nélkül; desktopon rejtett */}}
-    <details class="ls-menu">
-      <summary aria-label="{{ i18n "menu_label" }}"><span class="prompt">$</span> ls</summary>
-      <nav class="ls-list">
-        <p class="ls-cmd"><span class="prompt">~/brtkcs $</span> ls</p>
-        {{ range .Site.Menus.main }}
-          {{ $name := i18n (printf "menu_%s" .Identifier) | default .Name }}
-          {{ if strings.HasPrefix .URL "http" }}
-        <a href="{{ .URL }}">{{ $name }} <span class="target">-&gt; {{ index (split (urls.Parse .URL).Host ".") 0 }}</span></a>
-          {{ else if .Page }}
-        <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ $name }}<span class="slash">/</span></a>
-          {{ end }}
-        {{ end }}
-      </nav>
+    {{/* $_ : egy prompt az ls-nek és a grep-nek. JS nélkül a <details> megnyílik, és az ls-lista működik;
+         a keresősort a grep.js teszi láthatóvá. */}}
+    <details class="sh">
+      <summary class="sh-toggle" aria-label="{{ i18n "menu_label" }}"><span class="prompt">$</span>_</summary>
+      <div class="sh-panel"
+           data-matches="{{ i18n "grep_matches" }}" data-more="{{ i18n "grep_more" }}" data-none="{{ i18n "grep_none" }}">
+        <div class="sh-inner">
+          <label class="grep-line" hidden><span class="grep-cmd prompt"><span class="sh-path">~/brtkcs{{ with $cwd }}/{{ . }}{{ end }} </span>$ </span><span class="grep-cmd sh-auto">grep -ri "</span><input id="grep-input" type="text" placeholder="grep" autocomplete="off" spellcheck="false" aria-label="{{ i18n "grep_label" }}" aria-controls="grep-results"><span class="grep-cmd sh-auto">" ~</span></label>
+          <p class="ls-cmd"><span class="prompt">~/brtkcs{{ with $cwd }}/{{ . }}{{ end }} $</span> ls</p>
+          <ol id="grep-results" class="grep-results" role="listbox" aria-label="{{ i18n "grep_label" }}"></ol>
+          <nav class="ls-list">
+            {{ range .Site.Menus.main }}
+              {{ $name := i18n (printf "menu_%s" .Identifier) | default .Name }}
+              {{ if strings.HasPrefix .URL "http" }}
+            <a href="{{ .URL }}">{{ $name }} <span class="target">-&gt; {{ index (split (urls.Parse .URL).Host ".") 0 }}</span></a>
+              {{ else if .Page }}
+            <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ $name }}<span class="slash">/</span></a>
+              {{ end }}
+            {{ end }}
+          </nav>
+          <p class="grep-status" aria-live="polite"></p>
+        </div>
+      </div>
     </details>
-
-    {{/* Kereső: rejtve indul, a grep.js teszi láthatóvá (JS nélkül nincs keresés) */}}
-    <button type="button" class="grep-toggle" hidden aria-label="{{ i18n "grep_label" }}" aria-expanded="false" aria-controls="grep-panel"><span class="prompt">$</span> grep</button>
 
     <nav class="main-nav">
       {{/* Belső pont (pageRef) csak akkor, ha a szekció ezen a nyelven létezik */}}
       {{ range .Site.Menus.main }}
         {{ if or .Page (strings.HasPrefix .URL "http") }}
-        <a href="{{ .URL }}" class="nav-link {{ if $.IsMenuCurrent "main" . }}active{{ end }}" data-section="{{ .Name | lower }}">
+        <a href="{{ .URL }}" class="nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }}" data-section="{{ .Name | lower }}">
           {{ i18n (printf "menu_%s" .Identifier) | default .Name }}
         </a>
         {{ end }}
       {{ end }}
     </nav>
-    
+
     <div class="header-right">
-      {{/* Nyelvváltó: link a fordításra; ha nincs fordítás, a nyelv nem jelenik meg.
-           Listaoldalaknak (főoldal, tagek) minden nyelven van változata, ott csak akkor,
-           ha az adott nyelven van tartalom. */}}
+      {{/* Nyelvváltó: csak ha van másik nyelvű változat. Listaoldalaknak (főoldal, tagek) minden nyelven
+           van változata, ott csak akkor számít, ha az adott nyelven van tartalom. */}}
+      {{ $others := 0 }}
+      {{ range .AllTranslations }}
+        {{ if and (ne .Lang $.Lang) (or .IsPage (gt (len .Site.RegularPages) 0)) }}{{ $others = add $others 1 }}{{ end }}
+      {{ end }}
+      {{ if gt $others 0 }}
       <div class="lang-switcher">
         {{ range .AllTranslations }}
           {{ if eq .Lang $.Lang }}
@@ -50,6 +68,7 @@
           {{ end }}
         {{ end }}
       </div>
+      {{ end }}
       <button id="theme-toggle" class="theme-toggle" aria-label="{{ i18n "theme_toggle" }}">
         <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="5"/>
@@ -66,15 +85,6 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-    </div>
-  </div>
-
-  <div id="grep-panel" class="grep-panel" hidden
-       data-matches="{{ i18n "grep_matches" }}" data-more="{{ i18n "grep_more" }}" data-none="{{ i18n "grep_none" }}">
-    <div class="grep-inner">
-      <label class="grep-line"><span class="grep-cmd"><span class="prompt">~/brtkcs $</span> grep -ri "</span><input id="grep-input" type="text" autocomplete="off" spellcheck="false" aria-label="{{ i18n "grep_label" }}" aria-controls="grep-results"><span class="grep-cmd">"</span></label>
-      <ol id="grep-results" class="grep-results" role="listbox" aria-label="{{ i18n "grep_label" }}"></ol>
-      <p class="grep-status" aria-live="polite"></p>
     </div>
   </div>
 </header>

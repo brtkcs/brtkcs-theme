@@ -30,8 +30,8 @@
       });
     }
 
-    // ls-menü: mellé koppintva vagy Escape-re bezárul
-    const lsMenu = document.querySelector('.ls-menu');
+    // $_ panel (ls és grep): mellé koppintva vagy Escape-re bezárul
+    const lsMenu = document.querySelector('.sh');
     if (lsMenu) {
       document.addEventListener('click', (e) => {
         if (lsMenu.open && !lsMenu.contains(e.target)) lsMenu.open = false;

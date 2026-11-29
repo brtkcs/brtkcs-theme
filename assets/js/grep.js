@@ -1,16 +1,19 @@
-// $ grep: Pagefind-kereső a fejléc alatt. Gomb és `/` nyitja, Escape és mellé kattintás zárja.
+// $_ panel: üres promptnál az ls-lista, gépelésre grep (Pagefind). A panel egy <details> (.sh);
+// a bezárást (Escape, mellé kattintás) a baseof.html scriptje intézi, itt a keresés és a `/` billentyű.
 // A Pagefind (/pagefind/) a publi.sh-ban, a Hugo-build után készül; csak első nyitáskor töltődik be.
 (() => {
-  const btn = document.querySelector('.grep-toggle');
-  const panel = document.getElementById('grep-panel');
-  if (!btn || !panel) return;
+  const sh = document.querySelector('.sh');
+  if (!sh) return;
 
+  const panel = sh.querySelector('.sh-panel');
+  const line = panel.querySelector('.grep-line');
   const input = document.getElementById('grep-input');
   const list = document.getElementById('grep-results');
   const status = panel.querySelector('.grep-status');
-  const lsMenu = document.querySelector('.ls-menu');
   const PAGE = 10;
   const msg = (key, n) => panel.dataset[key].replace('%d', n);
+  // Érintőképernyőn a nyitás ne hozza fel a billentyűzetet: ott az ls-lista a gyakoribb cél
+  const autoFocus = window.matchMedia('(hover: hover)').matches;
 
   let pagefind = null;
   let results = [];
@@ -18,8 +21,9 @@
   let sel = 0;
   let seq = 0;
   let timer;
+  let focusNext = false;
 
-  btn.hidden = false;
+  line.hidden = false;
 
   async function load() {
     if (!pagefind) {
@@ -29,22 +33,10 @@
     return pagefind;
   }
 
-  function open() {
-    if (lsMenu) lsMenu.open = false;
-    panel.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    input.focus();
-    load();
-  }
-
-  function close() {
-    panel.hidden = true;
-    btn.setAttribute('aria-expanded', 'false');
-  }
-
-  // Az input a beírt szöveg szélességét veszi fel, így a záró idézőjel közvetlenül utána áll (mono betű)
+  // Az input a beírt szöveg (üresen a "grep" helyőrző) szélességét veszi fel, így a záró idézőjel közvetlenül utána áll
   function fit() {
-    input.style.width = Math.max(1, input.value.length) + 'ch';
+    input.style.width = (input.value.length || input.placeholder.length) + 'ch';
+    panel.classList.toggle('typing', input.value !== '');
   }
 
   // "/source/2026/03/cikk/#címsor" -> "source/2026/03/cikk#címsor"
@@ -64,6 +56,13 @@
     all.forEach((li, n) => li.setAttribute('aria-selected', n === sel ? 'true' : 'false'));
     all[sel].scrollIntoView({ block: 'nearest' });
     input.setAttribute('aria-activedescendant', all[sel].id);
+  }
+
+  function clear() {
+    results = [];
+    list.innerHTML = '';
+    status.textContent = '';
+    input.removeAttribute('aria-activedescendant');
   }
 
   function expand() {
@@ -115,13 +114,7 @@
   async function search() {
     const q = input.value.trim();
     const my = ++seq;
-    if (q.length < 2) {
-      results = [];
-      list.innerHTML = '';
-      status.textContent = '';
-      input.removeAttribute('aria-activedescendant');
-      return;
-    }
+    if (q.length < 2) return clear();
     const pf = await load();
     const res = await pf.search(q);
     if (my !== seq) return;
@@ -150,20 +143,19 @@
     }
   });
 
-  btn.addEventListener('click', () => (panel.hidden ? open() : close()));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hidden) {
-      close();
-      btn.focus();
-    } else if (e.key === '/' && panel.hidden && !e.target.closest('input, textarea, select, [contenteditable]')) {
-      e.preventDefault();
-      open();
-    }
+  sh.addEventListener('toggle', () => {
+    if (!sh.open) return;
+    load();
+    if (focusNext || autoFocus) input.focus();
+    focusNext = false;
   });
 
-  document.addEventListener('click', (e) => {
-    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !sh.open && !e.target.closest('input, textarea, select, [contenteditable]')) {
+      e.preventDefault();
+      focusNext = true;
+      sh.open = true;
+    }
   });
 
   fit();

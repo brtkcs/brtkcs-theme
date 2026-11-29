@@ -110,8 +110,13 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
   - index: csak a cikkek szövege minden szekcióból, plusz About és manifesto; fejléc, menü, lábléc, tagek, mini-map, lista- és tagoldalak kimaradnak
   - a céloldalon a keresett szó kiemelve (`pagefind-highlight.js`, csak keresésből érkezve töltődik be, a `<mark>` a theme stílusát kapja); a horgony a címsorhoz görget
   - kapcsolók (`-r szekcio/`, `--tag=`, `-l`) nem az első változatban: a mini-shell parancsértelmezőjével jönnek
-- [ ] Útvonal mint prompt: `~/brtkcs/source/sshping $` jelzi, hol vagy; kattintható breadcrumb, és pótolja a cikkoldalakról hiányzó aktív menüpontot
-- [ ] Az `$ ls` lista kiemeli az aktuális szekciót, ahogy az `ls` színezi a könyvtárat
+- [x] Útvonal mint prompt és egy `$_` panel (tervezve 2026-11-29, /grill K16–K28)
+  - a logó mutatja a szekciót: `~/brtkcs/filozofia` (cikknél is csak a szekció; tagek `tags`, About `about`, manifesto `werkstatt`; nyelvi előtag nélkül); a „werkstatt” a `~/brtkcs` alatt áll, a `/filozofia` link a szekció listájára
+  - az `$ ls` és a `$ grep` egy `$_` gomb, egy `<details>` panel: üres promptnál az `ls`-lista, gépelésre `grep -ri "…" ~` (az egész site); JS nélkül csak az `ls`-lista
+  - a panel promptja desktopon `~/brtkcs/<szekció> $`, mobilon csak `$` (a logó fölötte mutatja); a `/` billentyű nyitja
+  - érintőképernyőn a nyitás nem hozza fel a billentyűzetet, a keresősorra koppintva indul a keresés
+  - az aktuális szekció kiemelve az `ls`-listában (félkövér, olív, `aria-current`) és a desktopos menüben (`HasMenuCurrent`)
+  - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
 - [ ] Nyomtatás mint `cat`: a cikk tetején `$ cat <cikk>.md`, a végén a forrás URL-je (a Dizájn alatti print-pontot is lezárja)
 - [ ] Olvasási folyamatjelző: vékony `[#####-----] 48%` sor a fejléc alján, mono betűvel
 - [ ] Mini-shell (jövőbeli irány): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
