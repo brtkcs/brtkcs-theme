@@ -1951,6 +1951,18 @@ mark.pagefind-highlight {
     word-break: break-word;
   }
 
+  /* Papíron kisebb térköz a kódblokk körül és belül (a képernyős 1.5rem itt sok) */
+  .content-body pre {
+    padding: 0.6rem 0.8rem !important;
+    margin: 1rem 0 !important;
+    border-radius: 4px !important;
+  }
+
+  /* A research-calloutok "▶" dísze nincs a Plex betűkben, papíron elmarad */
+  .section-research .callout-title::before {
+    content: none !important;
+  }
+
   /* A kódblokkon belüli code ne kapjon saját keretet (függőleges vonalkák a sorok szélén) */
   pre code {
     border: none !important;

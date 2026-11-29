@@ -88,7 +88,8 @@
 - [x] Betűfájlok: a Plex Mono-ból hiányzott az ő/ű, a Plex Sans fájljai cirill részhalmazok voltak; helyettük Fontsource 5.3.0 latin + latin-ext (site `static/fonts`, `fonts.css` `unicode-range`-dzsel)
 - [x] Nyomtatási betű: szöveg Plex Sans, címek és kód Plex Mono, minden szekcióban (Georgia és Courier New helyett)
 - [ ] Desktopos menü: 900 px körül az „Art or..” két sorba törik, mióta a logó mutatja a szekciót
-- [ ] Nyomtatás, maradék: research-calloutok „▸” jele és oldalhatáron kettévágott keretei; az About nyomtatja mind a 159 oklevélképet; a kódblokkok nagy belső térköze; „3  perc olvasás” dupla szóköz
+- [x] Apróságok: „3 perc olvasás” egy elemben (a flex-köz dupla szóközt adott, képernyőn is); nyomtatásban kisebb kódblokk-térköz, a research-calloutok „▶” dísze elmarad
+- [ ] Nyomtatás, maradék: a research-calloutok kerete oldalhatáron kettévágva, a forrás kemény sortörései; az About nyomtatja mind a 159 oklevélképet
 
 ### Tartalom
 - [ ] Podcast szekció feltöltése (saját epizódok)
