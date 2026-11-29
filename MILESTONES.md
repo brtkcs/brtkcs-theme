@@ -81,6 +81,7 @@
 - [x] Tag eredeti alakja a címben (`sophia.exe`, nem „Sophia.exe”), tag-összesítő címe az oldal nyelvén
 - [x] Rövid, sima szöveges kivonat a listákban (címsor nélkül)
 - [x] Mobilmenü: 768 px alatt a főmenü elérhetetlen volt (a hamburger kivétele után kitolva maradt); helyette terminálos `$ ls` lenyíló (`<details>`, JS nélkül)
+- [x] Meta-sor: a dátum és az olvasási idő nem törik, a tagek kifogyáskor egészben új sorba kerülnek
 - [ ] Túl kicsi felületszöveg (impeccable detect, 2026-11-29): a fejléc „werkstatt” felirata (`.logo-subtitle`) 9,6 px, a certs-galéria meta-sorai (`.cert-meta`) 10,4 px; a küszöb 11 px
 
 ### Tartalom
