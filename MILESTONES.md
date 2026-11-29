@@ -117,7 +117,7 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
   - érintőképernyőn a nyitás nem hozza fel a billentyűzetet, a keresősorra koppintva indul a keresés
   - az aktuális szekció kiemelve az `ls`-listában (félkövér, olív, `aria-current`) és a desktopos menüben (`HasMenuCurrent`)
   - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
-- [ ] Nyomtatás mint `cat`: a cikk tetején `$ cat <cikk>.md`, a végén a forrás URL-je (a Dizájn alatti print-pontot is lezárja)
+- [x] Nyomtatás mint `cat`: a cikk tetején `~/brtkcs/<szekció> $ cat <slug>.md`, a végén a teljes cím (a régi „brtkcs.com” lábjegy helyett)
 - [ ] Olvasási folyamatjelző: vékony `[#####-----] 48%` sor a fejléc alján, mono betűvel
 - [ ] Mini-shell (jövőbeli irány): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói is
 - [x] Olvasási idő kijelzés a prózai szekciókban (Források, Research, Filozófia); versnél és podcastnál nem kell, ott a hossz a mérvadó
@@ -137,7 +137,7 @@ Terminálos irány (tervezve 2026-11-29): a felület parancsként viselkedik, ah
 - [x] OG kép — terminál stílusú, build közben generált (Hugo images.Text, IBM Plex Mono TTF), kivonat a leírásban
 
 ### Dizájn
-- [ ] Print CSS finomhangolás (a Funkciók alatti „Nyomtatás mint `cat`” pont fedi)
+- [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül

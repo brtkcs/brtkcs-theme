@@ -1825,6 +1825,7 @@ mark.pagefind-highlight {
   .post-tags,
   .post-end,
   .post-nav,
+  .mini-map,
   .home-sections,
   .content-wrapper > aside {
     display: none !important;
@@ -1900,11 +1901,11 @@ mark.pagefind-highlight {
   }
 
   /* Versek */
+  /* A sorokat a <br>-ek tördelik; pre-line mellett minden sorvég duplán számított */
   .section-versek .post-content {
     font-family: Georgia, serif;
     font-size: 13pt;
     line-height: 2;
-    white-space: pre-line;
   }
 
   /* Idézet / epigraph */
@@ -1916,8 +1917,11 @@ mark.pagefind-highlight {
     margin: 1.5rem 0;
   }
 
-  /* Oldaltörés */
-  article {
+  /* Oldaltörés: a rövid blokkok egyben maradnak; a cikk egészére nem, mert az üres első oldalt hagyott */
+  pre,
+  blockquote,
+  figure,
+  table {
     page-break-inside: avoid;
   }
 
@@ -1931,26 +1935,42 @@ mark.pagefind-highlight {
     word-break: break-word;
   }
 
-  /* Post meta */
+  /* A kódblokkon belüli code ne kapjon saját keretet (függőleges vonalkák a sorok szélén) */
+  pre code {
+    border: none !important;
+    padding: 0;
+  }
+
+  /* Post meta: alsó vonal nélkül, a fejléc vonala zárja (különben dupla vonal) */
   .post-meta {
     font-size: 10pt;
     color: #555 !important;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid #ccc !important;
-    padding-bottom: 0.5rem;
+    margin-bottom: 0;
   }
 
-  /* Forrás alul, nem feltűnő */
-  .content-body::after {
-    content: "brtkcs.com";
-    display: block;
+  /* Nyomtatás mint `cat`: fent a parancs, lent a forrás címe, nem feltűnően */
+  .print-cat,
+  .print-eof {
+    display: block !important;
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    color: #777 !important;
+  }
+
+  .print-cat {
+    margin: 0 0 1rem;
+  }
+
+  .print-eof {
     margin-top: 3rem;
     padding-top: 0.5rem;
     border-top: 1px solid #ddd !important;
-    font-size: 8pt;
-    color: #aaa !important;
-    font-family: 'Courier New', monospace;
   }
+}
+
+.print-cat,
+.print-eof {
+  display: none;
 }
 
 /* ===== Werkstatt Content Styles ===== */
