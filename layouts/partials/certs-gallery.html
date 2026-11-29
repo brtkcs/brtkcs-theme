@@ -13,7 +13,7 @@
       <img src="/certs/thumbs/{{ .thumb }}" alt="{{ .name }}" loading="lazy">
       <div class="cert-overlay">
         <span class="cert-name">{{ .name }}</span>
-        <span class="cert-meta">{{ .institution }}{{ with .date }} • {{ . }}{{ end }}</span>
+        <span class="cert-meta">{{ .institution }}{{ with .date }} • <span class="cert-date">{{ . }}</span>{{ end }}</span>
       </div>
     </div>
     {{ end }}
@@ -26,7 +26,7 @@
       <img src="/certs/thumbs/{{ .thumb }}" alt="{{ .name }}" loading="lazy">
       <div class="cert-overlay">
         <span class="cert-name">{{ .name }}</span>
-        <span class="cert-meta">{{ .institution }}{{ with .date }} • {{ . }}{{ end }}</span>
+        <span class="cert-meta">{{ .institution }}{{ with .date }} • <span class="cert-date">{{ . }}</span>{{ end }}</span>
       </div>
     </div>
     {{ end }}
@@ -39,7 +39,7 @@
       <img src="/certs/thumbs/{{ .thumb }}" alt="{{ .name }}" loading="lazy">
       <div class="cert-overlay">
         <span class="cert-name">{{ .name }}</span>
-        <span class="cert-meta">{{ .institution }}{{ with .date }} • {{ . }}{{ end }}</span>
+        <span class="cert-meta">{{ .institution }}{{ with .date }} • <span class="cert-date">{{ . }}</span>{{ end }}</span>
       </div>
     </div>
     {{ end }}
@@ -53,7 +53,7 @@
       <img src="/certs/thumbs/{{ .thumb }}" alt="{{ .name }}" loading="lazy">
       <div class="cert-overlay">
         <span class="cert-name">{{ .name }}</span>
-        <span class="cert-meta">{{ .institution }}{{ with .date }} • {{ . }}{{ end }}</span>
+        <span class="cert-meta">{{ .institution }}{{ with .date }} • <span class="cert-date">{{ . }}</span>{{ end }}</span>
       </div>
     </div>
     {{ end }}

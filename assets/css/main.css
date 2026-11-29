@@ -1524,8 +1524,12 @@ body {
 .cert-meta {
   display: block;
   color: rgba(255,255,255,0.7);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   margin-top: 0.25rem;
+}
+
+.cert-date {
+  white-space: nowrap;
 }
 
 /* Lightbox */
@@ -1587,9 +1591,11 @@ body {
   color: #fff;
 }
 
-.lightbox-info h3 {
+/* A galéria a .content-body-ban van: a lila .content-body h3 szín itt felülírva */
+.cert-lightbox .lightbox-info h3 {
   font-size: 1.2rem;
   margin: 0;
+  color: #fff;
 }
 
 .lightbox-info p {
