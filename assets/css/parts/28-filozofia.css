@@ -30,6 +30,13 @@
   line-height: 1.8;
 }
 
+/* The generic quote frame (.content-body blockquote, also in dark mode) drew a box
+   inside the epigraph box */
+.content-body .epigraph blockquote {
+  box-shadow: none;
+  border-radius: 0;
+}
+
 .epigraph footer {
   margin-top: 1rem;
   font-style: normal;

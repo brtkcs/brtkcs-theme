@@ -177,10 +177,10 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
   - a lábléc licence fixen `CC BY-NC-SA 4.0`
   - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
   - a `menu_about`-nak nincs fordítása
-- [ ] A filozófia-cikk mottójának (epigraph) doboza dupla keretes (keret a kereten belül)
+- [x] A filozófia-cikk mottójának (epigraph) doboza dupla keretes volt: az általános idézet árnyék-kerete (`box-shadow: inset`) a mottón belül is megjelent; `.content-body .epigraph blockquote` kikapcsolja, sötét módban is
 - [x] CI (2026-12-13): GitHub Actions, `.github/workflows/build.yml`; a mintasite-ot 0.158.0-s és 0.164.0-s Hugóval fordítja, `--panicOnWarning`-gal, root nélkül
 - [x] README angolul, a mai állapotra javítva (a sötét mód kézi kapcsoló, nem automatikus; a `#191202` a világos szövegszín, nem a sötét háttér); a fix brtkcs-részek külön szakaszban
-- [ ] A Research menü-aláhúzása sötét módban is `#433C22`, fekete alapon alig látszik
+- [x] A Research menü-aláhúzása sötét módban `--text-secondary` (a sötétbarna fekete alapon alig látszott), mint a főoldali kártya vonala
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül

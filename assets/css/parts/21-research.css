@@ -43,3 +43,8 @@
 .nav-link[data-section="research"]::after {
   background: var(--color-dark-brown);
 }
+
+/* Dark: dark brown vanished on black; same grey as the home page research card */
+[data-theme="dark"] .nav-link[data-section="research"]::after {
+  background: var(--text-secondary);
+}
