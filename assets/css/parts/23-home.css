@@ -1,0 +1,287 @@
+/* ===== Home page (layouts/index.html) =====
+   Scoped under .home-wrapper: .post-date and others are shared class names. */
+
+.home-wrapper {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.home-wrapper .hero {
+  padding: 8rem 2rem 6rem;
+  text-align: center;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-wrapper .hero-content {
+  position: relative;
+  padding: 2rem 4rem;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.home-wrapper .hero-content::before,
+.home-wrapper .hero-content::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 1px;
+  background: var(--color-olive);
+  /* middle of the motto line: 2rem padding + half of 1.6rem × 1.25 */
+  top: 3rem;
+  transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+.hero-content::before { left: -30px; }
+.hero-content::after { right: -30px; }
+
+.home-wrapper .hero-content:hover::before,
+.home-wrapper .hero-content:hover::after {
+  width: 100px;
+  opacity: 0.5;
+}
+
+.home-wrapper .werkstatt-motto {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-sans);
+  line-height: 1.25;
+  text-wrap: balance;
+  transition: color 0.3s ease;
+}
+
+.home-wrapper .werkstatt-tagline {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1rem;
+  text-wrap: balance;
+  transition: color 0.3s ease;
+}
+
+.home-wrapper .werkstatt-tagline span {
+  color: var(--color-olive-text);
+  font-weight: 600;
+}
+
+.home-wrapper .werkstatt-manifesto {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+}
+
+.home-wrapper .hero-content:hover .werkstatt-manifesto {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 1.5rem;
+}
+
+.home-wrapper .werkstatt-manifesto p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  font-family: var(--font-sans);
+}
+
+.home-wrapper .manifesto-cta {
+  font-size: 0.85rem;
+  color: var(--color-olive-text);
+  font-weight: 500;
+  letter-spacing: 0.05rem;
+  transition: letter-spacing 0.3s ease;
+}
+
+.home-wrapper .hero-content:hover .manifesto-cta {
+  letter-spacing: 0.15rem;
+}
+
+@media (max-width: 600px) {
+  .home-wrapper .hero-content::before,
+  .home-wrapper .hero-content::after {
+    display: none;
+  }
+  
+  .home-wrapper .hero-content {
+    padding: 2rem 1rem;
+  }
+
+  .home-wrapper .hero {
+    padding: 3rem 1rem 2rem;
+    min-height: 0;
+  }
+
+  .home-wrapper .werkstatt-manifesto {
+    display: none;
+  }
+}
+
+.home-wrapper .home-sections {
+  padding: 0 2rem 4rem;
+}
+
+.home-wrapper .section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+}
+
+.home-wrapper .home-section {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-wrapper .home-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.home-wrapper .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.home-wrapper .section-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.home-wrapper .section-header h2 a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.home-wrapper .section-header h2 a:hover {
+  color: var(--accent);
+}
+
+.home-wrapper .view-all {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.home-wrapper .view-all:hover {
+  color: var(--accent);
+}
+
+/* Szekció-specifikus border színek */
+.home-wrapper .section-source .section-header {
+  border-bottom-color: var(--color-olive);
+}
+
+.home-wrapper .section-podcast .section-header {
+  border-bottom-color: var(--color-rust);
+}
+
+.home-wrapper .section-filozofia .section-header {
+  border-bottom-color: var(--color-purple);
+}
+
+.home-wrapper .section-versek .section-header {
+  border-bottom-color: rgba(67, 60, 34, 0.45);
+}
+
+[data-theme="dark"] .home-wrapper .section-versek .section-header {
+  border-bottom-color: var(--color-beige);
+}
+
+.home-wrapper .section-research-card .section-header {
+  border-bottom-color: var(--color-dark-brown);
+}
+
+[data-theme="dark"] .home-wrapper .section-research-card .section-header {
+  border-bottom-color: var(--text-secondary);
+}
+
+.home-wrapper .home-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-wrapper .home-post-list li {
+  margin-bottom: 1rem;
+}
+
+.home-wrapper .home-post-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+
+.home-wrapper .home-post-list a:hover {
+  color: var(--accent);
+}
+
+.home-wrapper .post-title {
+  flex: 1;
+  font-weight: 500;
+}
+
+.home-wrapper .post-date {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.home-wrapper .episode-duration {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .home-wrapper .hero-title {
+    font-size: 3rem;
+    letter-spacing: 0.3rem;
+  }
+
+  .home-wrapper .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .home-wrapper .section-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .home-wrapper .home-sections {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home-wrapper .home-section {
+    padding: 1.5rem;
+  }
+
+  .home-wrapper .home-post-list a {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-wrapper .post-date {
+    font-size: 0.8rem;
+  }
+}
