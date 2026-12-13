@@ -16,3 +16,8 @@ Thumbs.db
 
 # Misc
 node_modules/
+
+# exampleSite build output
+exampleSite/resources/_gen/
+exampleSite/public/
+exampleSite/.hugo_build.lock
