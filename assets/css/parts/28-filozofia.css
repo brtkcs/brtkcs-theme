@@ -1,0 +1,77 @@
+/* ===== Philosophy page (layouts/filozofia/single.html) ===== */
+
+.philosophy-header {
+  margin-bottom: 3rem;
+}
+
+.philosophy-subtitle {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.epigraph {
+  margin: 2rem 0 3rem;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--color-purple);
+  border-radius: 4px;
+}
+
+.epigraph blockquote {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.epigraph footer {
+  margin-top: 1rem;
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.philosophy-content {
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.references {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--border-color);
+}
+
+.references h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--color-purple);
+}
+
+.references ul {
+  list-style: none;
+  padding: 0;
+}
+
+.references li {
+  margin-bottom: 0.8rem;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.references li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--color-purple);
+}
