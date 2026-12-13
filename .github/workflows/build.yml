@@ -1,0 +1,38 @@
+# Build the exampleSite with the oldest supported and the current Hugo version.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  example-site:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # keep the first entry in step with module.hugoVersion.min in hugo.toml
+        hugo: ["0.146.0", "0.164.0"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # exampleSite/hugo.toml sets theme = "brtkcs"
+          path: themes/brtkcs
+
+      - name: Install Hugo ${{ matrix.hugo }}
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${{ matrix.hugo }}/hugo_${{ matrix.hugo }}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz -C "$HOME/.local/bin" hugo
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build exampleSite
+        run: |
+          hugo version
+          hugo --source themes/brtkcs/exampleSite --themesDir ../.. --destination "$RUNNER_TEMP/public" --panicOnWarning
