@@ -32,9 +32,9 @@
   border: 1px solid var(--black-10);
 }
 
-.dot-red    { background: var(--dot-red); }
-.dot-yellow { background: var(--dot-yellow); }
-.dot-green  { background: var(--dot-green); }
+.not-found-wrapper .dot-red    { background: var(--dot-red); }
+.not-found-wrapper .dot-yellow { background: var(--dot-yellow); }
+.not-found-wrapper .dot-green  { background: var(--dot-green); }
 
 .not-found-wrapper .terminal-title {
   flex: 1;
