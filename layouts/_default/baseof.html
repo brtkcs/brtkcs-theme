@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale }}" data-theme="light">
 <head>
+  {{/* Theme before the first paint: set at the end of <body>, Firefox (Zen) painted the
+       light page first and the body background transition faded it to dark on every load */}}
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');</script>
   {{ partial "head.html" . }}
 </head>
 <body>
@@ -20,10 +23,7 @@
     // Dark/Light mode toggle
     const themeToggle = document.getElementById('theme-toggle');
     const htmlEl = document.documentElement;
-    
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    htmlEl.setAttribute('data-theme', savedTheme);
-    
+
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
         const currentTheme = htmlEl.getAttribute('data-theme');
