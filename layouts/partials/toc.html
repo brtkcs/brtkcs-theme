@@ -1,4 +1,4 @@
-{{ if and .TableOfContents (gt .WordCount 400) }}
+{{ if and (strings.Contains .TableOfContents "<a ") (gt .WordCount 400) }}
 <aside class="toc-sidebar">
   <div class="toc-container">
     <h2 class="toc-title">{{ i18n "toc_title" }}</h2>

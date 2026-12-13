@@ -27,7 +27,7 @@
   /* Spacing */
   --header-height: 70px;
   --container-max: 1200px;
-  --content-max: 720px;
+  --content-max: 660px;
 }
 
 [data-theme="dark"] {
@@ -286,6 +286,7 @@ body {
 
 .content-body h2 {
   font-size: 1.8rem;
+  line-height: 1.25;
   margin: 2.5rem 0 1rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -293,6 +294,7 @@ body {
 
 .content-body h3 {
   font-size: 1.4rem;
+  line-height: 1.25;
   margin: 2rem 0 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -300,6 +302,13 @@ body {
 
 .content-body p {
   margin-bottom: 1.5rem;
+}
+
+/* Prose in Sans, the "machine" parts (titles, code, meta) stay Mono.
+   Versek and Research keep their own monospace faces. */
+.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) {
+  font-family: var(--font-sans);
+  font-size: 17px;
 }
 
 /* Linkek rámutatáskor színt váltanak, aláhúzás nincs sehol: az alsó vonal blokk-linkeknél
@@ -828,13 +837,15 @@ body {
 .site-footer {
   background: var(--bg-secondary);
   border-top: none;
-  padding: 1rem 2rem;
+  padding: 1rem 0;
   margin-top: 4rem;
 }
 
+/* Same width and inset as .header-container, so the footer lines up with the logo */
 .footer-container {
-  max-width: 800px;
+  max-width: var(--container-max);
   margin: 0 auto;
+  padding: 0 2rem;
 }
 
 .footer-content {
@@ -2068,17 +2079,23 @@ mark.pagefind-highlight {
 }
 
 /* ===== Werkstatt Content Styles ===== */
-/* Heading colors — Werkstatt palette */
+/* Heading colors: only the title carries the section colour; olive by default,
+   since beige (versek) is unreadable on the light background */
 .content-body h1 {
   color: var(--color-olive);
 }
 
-.content-body h2 {
+.content-body.section-filozofia h1 {
+  color: var(--color-purple);
+}
+
+.content-body.section-podcast h1 {
   color: var(--color-rust);
 }
 
+.content-body h2,
 .content-body h3 {
-  color: var(--color-purple);
+  color: var(--text-primary);
 }
 
 /* Blockquote — rounded, shadowed */
@@ -2434,7 +2451,7 @@ mark.pagefind-highlight {
 .content-body .callout-important { --callout-accent: var(--color-rust); }
 
 [data-theme="dark"] .content-body .callout-info {
-  --callout-accent: var(--color-beige);
+  --callout-accent: var(--text-secondary);
 }
 
 /* Ha később dobozos formára váltasz, ezt kapcsold be:

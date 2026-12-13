@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="content-wrapper {{ if and .TableOfContents (gt .WordCount 400) }}has-toc{{ end }}">
+<div class="content-wrapper {{ if and (strings.Contains .TableOfContents "<a ") (gt .WordCount 400) }}has-toc{{ end }}">
   <article class="content-body section-podcast">
     {{/* Epizódkép: csak fájlnév → /images/ (publi.sh oda másolja) */}}
     {{ $img := "" }}

@@ -103,6 +103,29 @@
         </ul>
         {{ end }}
       </div>
+
+      <!-- Research -->
+      <div class="home-section section-research-card">
+        <div class="section-header">
+          <h2>
+            <a href="{{ partial "lang-url.html" "/research/" }}">{{ i18n "menu_research" }}</a>
+          </h2>
+          <a href="{{ partial "lang-url.html" "/research/" }}" class="view-all">{{ i18n "view_all" }}</a>
+        </div>
+        {{ $research := (where .Site.RegularPages "Section" "research").ByDate.Reverse | first 3 }}
+        {{ if $research }}
+        <ul class="home-post-list">
+          {{ range $research }}
+          <li>
+            <a href="{{ .Permalink }}">
+              <span class="post-title">{{ .Title }}</span>
+              <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+        {{ end }}
+      </div>
     </div>
   </section>
 </div>
@@ -137,7 +160,8 @@
     width: 60px;
     height: 1px;
     background: var(--color-olive);
-    top: 50%;
+    /* middle of the motto line: 2rem padding + half of 1.6rem × 1.25 */
+    top: 3rem;
     transition: width 0.4s ease, opacity 0.4s ease;
   }
 
@@ -156,6 +180,8 @@
     color: var(--text-primary);
     margin-bottom: 0.75rem;
     font-family: var(--font-sans);
+    line-height: 1.25;
+    text-wrap: balance;
     transition: color 0.3s ease;
   }
 
@@ -163,6 +189,7 @@
     font-size: 1.1rem;
     color: var(--text-secondary);
     letter-spacing: 0.1rem;
+    text-wrap: balance;
     transition: color 0.3s ease;
   }
 
@@ -216,10 +243,13 @@
       padding: 2rem 1rem;
     }
 
+    .hero {
+      padding: 3rem 1rem 2rem;
+      min-height: 0;
+    }
+
     .werkstatt-manifesto {
-      max-height: none;
-      opacity: 1;
-      margin-top: 1.5rem;
+      display: none;
     }
   }
 
@@ -295,7 +325,19 @@
   }
 
   .section-versek .section-header {
+    border-bottom-color: rgba(67, 60, 34, 0.45);
+  }
+
+  [data-theme="dark"] .section-versek .section-header {
     border-bottom-color: var(--color-beige);
+  }
+
+  .section-research-card .section-header {
+    border-bottom-color: var(--color-dark-brown);
+  }
+
+  [data-theme="dark"] .section-research-card .section-header {
+    border-bottom-color: var(--text-secondary);
   }
 
   .home-post-list {
@@ -353,6 +395,15 @@
     .section-grid {
       grid-template-columns: 1fr;
       gap: 2rem;
+    }
+
+    .home-sections {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .home-section {
+      padding: 1.5rem;
     }
 
     .home-post-list a {

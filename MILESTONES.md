@@ -118,7 +118,14 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - [x] About nyomtatása: a 28 oklevél képek helyett névlistaként („IBM IT Support · IBM / Coursera • 2025-09-06”), 2 oldal, 39 KB
 - [x] Nyomtatás: a calloutok törhetnek, a keret oldalhatáron megismétlődik (`box-decoration-break: clone`)
 - [x] Research, kemény sortörések: 3 cikk forrása kb. 75 karakternél kézzel tördelt volt, a `hardWraps = true` (a versek miatt marad) ebből rongyos sorokat csinált; a bekezdések egy sorba kerültek a site `content/research/`-ben (a vault-forrás már a deep archive-ban van)
-- [x] Címsorszint-ugrások 22 oldalon (impeccable detect, 2026-11-29): a TOC címe `h2` (2 oldal), 20 cikkben a címsorok egy szinttel feljebb (`h3`→`h2`, `h4`→`h3`) a site `content/`-ben; a detector utána 0-t talál. Következmény: ezekben a cikkekben a főszakaszok rozsdaszínűek, és a TOC az alfejezeteket is mutatja
+- [x] Címsorszint-ugrások 22 oldalon (impeccable detect, 2026-11-29): a TOC címe `h2` (2 oldal), 20 cikkben a címsorok egy szinttel feljebb (`h3`→`h2`, `h4`→`h3`) a site `content/`-ben; a detector utána 0-t talál. Következmény: ezekben a cikkekben a TOC az alfejezeteket is mutatja
+- [x] Üres tartalomjegyzék (2026-12-13): a `.TableOfContents` címsor nélkül is `<nav id="TableOfContents"></nav>`-t ad, ezért a doboz üresen megjelent, és a szöveg balra tolódott (2 research-cikk); a feltétel most azt nézi, van-e benne link (`toc.html` és 4 `single.html`)
+- [x] Főoldal (2026-12-13): Research kártya a Versek után (sötétbarna vonal, osztálya `section-research-card`, mert a `section-research` a cikkoldalak saját betűje); a Versek vonala világosban halvány sötétbarna (a bézs nem látszott a kártyán); a rács 3+2 marad
+- [x] Mobil főoldal (2026-12-13): a nyitó rész kisebb margóval, a „Műhely…” teaser és a „Manifesto →” rejtve (a jelmondat továbbra is link); a kártyasor saját oldalmargója 0, a kártya belső margója 1,5rem, így a kártyák a cikkszöveg szélével egy vonalban; a jelmondat és a tagline `text-wrap: balance`
+- [x] Címsorok sormagassága (2026-12-13): `h2`, `h3` és a jelmondat `line-height: 1.25` (az 1,7-et örökölték, kétsoros címnél szétesett)
+- [x] Sötét mód, info-callout (2026-12-13): a kerete `--text-secondary` a bézs helyett (gyakorlatilag fehér volt)
+- [x] Lábléc (2026-12-13): a fejléc szélessége és margója (`--container-max`, 2rem), az ikonok a logó alatt
+- [x] Főoldali díszvonalak (2026-12-13): az első jelmondatsor közepén (`top: 3rem`), rámutatáskor sem ugranak
 
 ### Funkciók
 - [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
@@ -138,6 +145,12 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
   - a szomszéd-listás változat elvetve: a széles tagek (`sophia.exe` 19, `vers` 14 cikk) miatt túl zajos
 
 ### Dizájn
+- [x] Címszínek (2026-12-13): csak a cikk fő címe színes, a szekció színével (filozófia lila, podcast rozsda, a többi olív); a fejezetcímek és alcímek szövegszínűek (korábban rang szerint olív/rozsda/lila)
+- [x] Prózabetű és hasáb (2026-12-13): a cikkszöveg (bekezdés, lista, idézet, táblázat) Plex Sans 17 px; címek, kód, meta-sor Mono; a Versek és a Research Mono marad; `--content-max` 720 → 660 px (cikk és `$_` panel, minden szekcióban), kb. 72 karakter egy sorban
+- [ ] Felsorolásjelek a calloutokban kb. 8 px-re a kerettől, zsúfoltnak hat
+- [ ] Mobilon egy görgetett cikkképen a fejléc 52 px-szel lejjebb ült, fölötte üres sávval; nem mindig jön elő, nincs kivizsgálva
+- [ ] A forrás-cikkek `<article>` osztálya `section-posztok`, a CSS `.section-source`-ra céloz; a tagjeik valószínűleg nem kapják a saját színüket (nincs ellenőrizve)
+- [ ] A `$_` panel keresése 660 px-en nincs kipróbálva (helyi szerverben nincs Pagefind-index)
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Megjegyzés
