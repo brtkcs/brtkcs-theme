@@ -1,0 +1,212 @@
+/* ===== $_ : egy prompt az ls-nek és a grep-nek (<details class="sh">) ===== */
+/* A logó mint prompt: a ~/brtkcs + WERKSTATT blokk áll, mellette nő a szekció */
+.header-left {
+  display: flex;
+  align-items: flex-start;
+}
+
+.logo-cwd {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.logo-cwd:hover {
+  color: var(--color-olive);
+}
+
+.sh-toggle {
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sh-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.sh .prompt,
+.ls-list .slash {
+  color: var(--color-olive);
+}
+
+.sh[open] .sh-toggle {
+  color: var(--text-primary);
+  border-color: var(--color-olive);
+}
+
+/* Desktopon a téma-kapcsoló mellé kerül */
+@media (min-width: 901px) {
+  .sh { order: 2; }
+  .header-right { order: 3; }
+}
+
+.sh-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-height);
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  font-family: var(--font-mono);
+}
+
+.sh-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+/* JS nélkül az "ls" sor áll a prompt helyén; JS-sel a keresősor */
+.ls-cmd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.grep-line[hidden],
+.grep-line:not([hidden]) + .ls-cmd {
+  display: none;
+}
+
+/* A "grep -ri" és a záró `" ~` csak gépelés közben látszik */
+.sh-panel:not(.typing) .sh-auto {
+  display: none;
+}
+
+.grep-line input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.ls-list {
+  margin-top: 0.5rem;
+}
+
+.sh-panel:has(.grep-results li) .ls-list {
+  display: none;
+}
+
+.ls-list a {
+  display: block;
+  padding: 0.6rem 0.5rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.ls-list a:last-child {
+  border-bottom: none;
+}
+
+.ls-list a[aria-current] {
+  font-weight: 600;
+  color: var(--color-olive-text);
+}
+
+.ls-list .target {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.grep-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.grep-cmd {
+  white-space: pre;
+}
+
+.grep-line input {
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  min-width: 1ch;
+  max-width: 100%;
+  caret-color: var(--color-olive);
+}
+
+.grep-results {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.grep-results:empty {
+  display: none;
+}
+
+.grep-hit {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.grep-results [aria-selected="true"] .grep-hit,
+.grep-results .grep-more[aria-selected="true"] {
+  background: var(--bg-secondary);
+}
+
+.grep-path {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-olive-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grep-excerpt {
+  display: block;
+  padding-left: 2ch;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.grep-more {
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.grep-status {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.grep-status:empty {
+  display: none;
+}
+
+/* Kiemelés a találatban és a céloldalon (pagefind-highlight.js) */
+.grep-excerpt mark,
+mark.pagefind-highlight {
+  background: rgba(132, 139, 35, 0.3);
+  color: var(--text-primary);
+}
+

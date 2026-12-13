@@ -56,7 +56,8 @@
 <link rel="stylesheet" href="/css/fonts.css">
 
 <!-- CSS -->
-{{ $css := resources.Get "css/main.css" | resources.Minify }}
+{{/* assets/css/parts/NN-*.css, concatenated in file-name order (the cascade depends on it) */}}
+{{ $css := resources.Match "css/parts/*.css" | resources.Concat "css/main.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
 <!-- Favicon -->

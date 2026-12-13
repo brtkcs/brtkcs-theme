@@ -1,0 +1,48 @@
+/* ===== CSS Variables ===== */
+:root {
+  /* Színpaletta */
+  --color-beige: #D7D4CD;
+  --color-olive: #848B23;
+  --color-rust: #A8361B;
+  --color-dark-brown: #433C22;
+  --color-purple: #31185A;
+  --color-near-black: #191202;
+  --color-black: #000000;
+  
+  /* Light mode */
+  --bg-primary: #FAF8F4;
+  --bg-secondary: var(--color-beige);
+  --text-primary: var(--color-near-black);
+  --text-secondary: var(--color-dark-brown);
+  --border-color: rgba(67, 60, 34, 0.2);
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --accent: var(--color-olive);
+  /* Kis olív szöveg: a #848B23 kis méretben 4.5:1 alatt van a világos háttereken */
+  --color-olive-text: #5A5F19;
+
+  /* Tipográfia */
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  
+  /* Spacing */
+  --header-height: 70px;
+  --container-max: 1200px;
+  --content-max: 660px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #f5f5f5;
+  --text-secondary: rgba(245, 245, 245, 0.7);
+  --border-color: rgba(245, 245, 245, 0.15);
+  --header-bg: rgba(10, 10, 10, 0.95);
+  
+  /* Élénkebb accent színek dark mode-ban */
+  --color-olive: #a8c830;
+  --color-olive-text: var(--color-olive);
+  --color-rust: #ff6b4a;
+  --color-purple: #8b5cf6;
+  --color-beige: #f5f1e8;
+}
+

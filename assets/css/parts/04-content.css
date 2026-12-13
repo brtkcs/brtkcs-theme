@@ -1,0 +1,119 @@
+/* ===== Main Content ===== */
+.main-content {
+  flex: 1;
+  padding: calc(var(--header-height) + 2rem) 2rem 3rem;
+}
+
+.content-wrapper {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.content-wrapper.has-toc {
+  grid-template-columns: 1fr 280px;
+  /* Tartalom + TOC együtt középen */
+  max-width: calc(var(--content-max) + 280px + 3rem);
+}
+
+.content-body {
+  max-width: var(--content-max);
+}
+
+/* Rácselemként a cikk ne szélesedjen a legszélesebb tartalmához (pl. hosszú kódsor):
+   enélkül TOC-os cikkeknél mobilon az egész oldal kiszélesedik, és a böngésző kicsinyít.
+   A kódblokk így a saját vízszintes görgetésével fér el. */
+.content-wrapper > .content-body {
+  min-width: 0;
+}
+
+/* TOC nélkül a tartalom középen, ne maradjon üres sáv jobbra */
+.content-wrapper:not(.has-toc) > .content-body {
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ===== Typography ===== */
+.content-body h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.content-body h2 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 2.5rem 0 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.content-body h3 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  margin: 2rem 0 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.content-body p {
+  margin-bottom: 1.5rem;
+}
+
+/* Prose in Sans, the "machine" parts (titles, code, meta) stay Mono.
+   Versek and Research keep their own monospace faces. Only on <article>: list pages
+   are div.content-body, and there only the excerpt is prose. */
+article.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) {
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+
+.content-body:not(.section-versek):not(.section-research) .post-list-excerpt {
+  font-family: var(--font-sans);
+}
+
+/* Linkek rámutatáskor színt váltanak, aláhúzás nincs sehol: az alsó vonal blokk-linkeknél
+   (navigáció, mini-map, epizódlista) a teljes doboz alatt jelent meg, és egyik helyen sem illett */
+.content-body a {
+  color: var(--color-olive-text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.content-body a:hover {
+  color: var(--text-primary);
+}
+
+.content-body blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  background: var(--bg-secondary);
+  font-style: italic;
+}
+
+.content-body code {
+  font-family: var(--font-mono);
+  background: var(--bg-secondary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.content-body pre {
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.content-body pre code {
+  background: none;
+  padding: 0;
+}
+

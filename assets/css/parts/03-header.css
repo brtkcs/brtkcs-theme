@@ -1,0 +1,170 @@
+/* ===== Header & Navigation ===== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: none;
+  height: var(--header-height);
+  transition: transform 0.3s ease, background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.site-header.scroll-down {
+  transform: translateY(-100%);
+}
+
+.site-header.scroll-up {
+  transform: translateY(0);
+}
+
+/* Transzparens header az oldal tetején */
+.site-header.at-top {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.site-header.at-top .logo-name,
+.site-header.at-top .nav-link {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .site-header.at-top .logo-name,
+[data-theme="dark"] .site-header.at-top .nav-link {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.site-logo {
+  text-decoration: none;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.site-logo:hover {
+  color: var(--color-olive);
+}
+
+.logo-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.logo-tilde {
+  color: var(--color-olive);
+}
+
+.logo-slash {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.site-logo:hover .logo-slash {
+  color: var(--color-olive);
+}
+
+.logo-subtitle {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: color 0.2s ease;
+}
+
+.site-logo:hover .logo-subtitle {
+  color: var(--color-olive);
+}
+
+.main-nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Szekció-specifikus színek */
+.nav-link[data-section="source"]::after { background: var(--color-olive); }
+.nav-link[data-section="podcast"]::after { background: var(--color-rust); }
+.nav-link[data-section="filozofia"]::after { background: var(--color-purple); }
+.nav-link[data-section="versek"]::after { background: rgba(67, 60, 34, 0.45); }
+[data-theme="dark"] .nav-link[data-section="versek"]::after { background: var(--color-beige); }
+
+.theme-toggle {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+[data-theme="dark"] .theme-toggle {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+[data-theme="light"] .sun-icon { display: block; }
+[data-theme="light"] .moon-icon { display: none; }
+[data-theme="dark"] .sun-icon { display: none; }
+[data-theme="dark"] .moon-icon { display: block; }
+
