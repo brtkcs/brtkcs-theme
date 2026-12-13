@@ -4,6 +4,13 @@ All notable changes to this theme. The format follows [Keep a Changelog](https:/
 
 Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
 
+## [Unreleased]
+
+### Fixed
+
+- Dark mode: the research menu underline was dark brown on black.
+- Philosophy epigraph showed a second frame inside its box.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
