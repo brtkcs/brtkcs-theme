@@ -3,7 +3,7 @@
 
 [module]
   [module.hugoVersion]
-    # Templates use the layout system introduced in Hugo 0.146 (e.g. layouts/term.html).
+    # Templates use .Site.Language.Locale and the locale setting, introduced in Hugo 0.158.0.
     # Tested with 0.164.0.
-    min = "0.146.0"
+    min = "0.158.0"
     extended = false
