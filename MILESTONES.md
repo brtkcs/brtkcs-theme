@@ -155,6 +155,17 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - Mobilon egyszer elcsúszott fejléc (2026-12-13): Playwrighttal nem reprodukálható (sima és azonnali görgetés, a fejléc teteje 0 px), a kód mobilon nem mozgatja; képkészítési hibának tekintve lezárva
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
+### Kódszerkezet (2026-12-13)
+A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal × desktop/mobil × világos/sötét + 2 nyomtatás) pixelre egyezett az alapképpel, a szkripteknél 9 viselkedéspróba is (téma, `$_` panel, fejléc, cookie, TOC, certs, podcast-lejátszó és átirat egy repón kívüli próbaepizóddal).
+- [x] `main.css` → `assets/css/parts/NN-*.css`, 30 rész; a sorszám a kaszkád sorrendje, a Hugo fájlnév szerint fűzi össze; a csomag ujjlenyomatos (`main.min.<hash>.css`), frissítés után nem kell kemény újratöltés
+- [x] Beágyazott `<style>` egyik sablonban sincs; az oldalfüggő részek a saját külső elemük alá kötve (`.home-wrapper`, `.werkstatt-page`, `.not-found-wrapper`), mert közös osztálynevek voltak (`.post-date`, `.prompt`, `.back-link`, `.manifesto-section`)
+- [x] Beágyazott `<script>` csak a `<head>` témasora (első kirajzolás előtt kell); a többi `assets/js/` alatt (`site.js`, `toc.js`, `certs-gallery.js`, `podcast-player.js`, `transcript.js`), ugyanott és `defer` nélkül töltve
+- [x] Fix színek csak a `01-tokens.css`-ben, érték szerinti nevekkel (`--black-08`, `--olive-15`, `--lime`, `--print-*`, `--pgp-*`); a manifesztó callout-árnyalatai r, g, b hármasok
+- [ ] Két callout-rendszer: a `18-werkstatt-content.css` saját Obsidian-színű calloutjai és a `20-callouts.css` `--callout-accent`-es rendszere; egyre kellene vonni
+- [ ] A `25-404.css` három pötty-szabálya (`.dot-red` stb.) nem kapta meg a `.not-found-wrapper` előtagot (egysoros szabályok voltak); ütközés nincs, csak következetlen
+- [ ] A szekció-tagek halvány háttere sötét módban is a világos módbeli színből készül (`--purple-15` stb.), ezért ott alig látszik
+- [ ] A podcast-lejátszó és az átirat kinézetét a képsor nem fedi (nincs még epizód); az első epizóddal szemre is megnézni
+
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül
 - Olvasási folyamatjelző **elvetve** (2026-11-29): valós hiányt nem pótol, csak új JS és fejlécelem lenne
