@@ -202,10 +202,11 @@ body {
 }
 
 /* Szekció-specifikus színek */
-.nav-link[data-section="posztok"]::after { background: var(--color-olive); }
+.nav-link[data-section="source"]::after { background: var(--color-olive); }
 .nav-link[data-section="podcast"]::after { background: var(--color-rust); }
-.nav-link[data-section="filozófia"]::after { background: var(--color-purple); }
-.nav-link[data-section="versek"]::after { background: var(--color-beige); }
+.nav-link[data-section="filozofia"]::after { background: var(--color-purple); }
+.nav-link[data-section="versek"]::after { background: rgba(67, 60, 34, 0.45); }
+[data-theme="dark"] .nav-link[data-section="versek"]::after { background: var(--color-beige); }
 
 .theme-toggle {
   background: none;
@@ -305,10 +306,15 @@ body {
 }
 
 /* Prose in Sans, the "machine" parts (titles, code, meta) stay Mono.
-   Versek and Research keep their own monospace faces. */
-.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) {
+   Versek and Research keep their own monospace faces. Only on <article>: list pages
+   are div.content-body, and there only the excerpt is prose. */
+article.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) {
   font-family: var(--font-sans);
   font-size: 17px;
+}
+
+.content-body:not(.section-versek):not(.section-research) .post-list-excerpt {
+  font-family: var(--font-sans);
 }
 
 /* Linkek rámutatáskor színt váltanak, aláhúzás nincs sehol: az alsó vonal blokk-linkeknél
@@ -432,6 +438,17 @@ body {
   border-color: var(--color-beige);
 }
 .section-versek .tag:hover {
+  background: var(--color-beige);
+  color: var(--color-near-black);
+}
+
+/* Dark: dark-brown text was unreadable; beige text like the other sections' own colour */
+[data-theme="dark"] .section-versek .tag {
+  background: rgba(245, 241, 232, 0.08);
+  color: var(--color-beige);
+  border-color: rgba(245, 241, 232, 0.35);
+}
+[data-theme="dark"] .section-versek .tag:hover {
   background: var(--color-beige);
   color: var(--color-near-black);
 }
@@ -2526,6 +2543,12 @@ mark.pagefind-highlight {
    keskeny jel, de a számoknál igen. Globális javítás, nem csak research-re.
 */
 .content-body ol {
+  padding-left: 1.4em;
+}
+
+/* Bullets the same way, so they sit inside the column and clear callout borders.
+   Only class-less (Markdown) lists: .post-list and other styled lists keep padding 0. */
+.content-body ul:not([class]) {
   padding-left: 1.4em;
 }
 

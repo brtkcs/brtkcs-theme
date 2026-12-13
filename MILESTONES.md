@@ -147,9 +147,11 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 ### Dizájn
 - [x] Címszínek (2026-12-13): csak a cikk fő címe színes, a szekció színével (filozófia lila, podcast rozsda, a többi olív); a fejezetcímek és alcímek szövegszínűek (korábban rang szerint olív/rozsda/lila)
 - [x] Prózabetű és hasáb (2026-12-13): a cikkszöveg (bekezdés, lista, idézet, táblázat) Plex Sans 17 px; címek, kód, meta-sor Mono; a Versek és a Research Mono marad; `--content-max` 720 → 660 px (cikk és `$_` panel, minden szekcióban), kb. 72 karakter egy sorban
-- [ ] Felsorolásjelek a calloutokban kb. 8 px-re a kerettől, zsúfoltnak hat
-- [ ] Mobilon egy görgetett cikkképen a fejléc 52 px-szel lejjebb ült, fölötte üres sávval; nem mindig jön elő, nincs kivizsgálva
-- [ ] A forrás-cikkek `<article>` osztálya `section-posztok`, a CSS `.section-source`-ra céloz; a tagjeik valószínűleg nem kapják a saját színüket (nincs ellenőrizve)
+- [x] Listaoldalak betűje (2026-12-13): a prózaszabály csak `article.content-body`-ra; a listaoldalakon (`div.content-body`) a cím és a tagek Mono, csak a kivonat (`.post-list-excerpt`) Sans, a Versek és a Research listáján az is Mono; a listaoldal fő címe a szekció színét kapja
+- [x] Pontozott listák (2026-12-13): `.content-body ul:not([class])` 1,4em bal margó, mint az `ol`; a pont a hasábon belül és a callout keretétől távolabb; az osztályos listák (`.post-list`) maradnak 0-n
+- [x] Versek tagjei sötét módban (2026-12-13): bézs betű, halvány bézs keret és háttér (a sötétbarna betű olvashatatlan volt); rámutatás külön sötét szabállyal
+- [x] `posztok`-maradványok (2026-12-13): a forrás-cikk osztálya `section-source` (a tagek olívak); a menü `data-section`-je a menü `identifier`-e a nyelvfüggő név helyett, így a Források aláhúzása olív, és en/de nyelven sem vész el; a Versek aláhúzása világosban halvány sötétbarna
+- Mobilon egyszer elcsúszott fejléc (2026-12-13): Playwrighttal nem reprodukálható (sima és azonnali görgetés, a fejléc teteje 0 px), a kód mobilon nem mozgatja; képkészítési hibának tekintve lezárva
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Megjegyzés

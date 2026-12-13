@@ -44,7 +44,7 @@
       {{/* Belső pont (pageRef) csak akkor, ha a szekció ezen a nyelven létezik */}}
       {{ range .Site.Menus.main }}
         {{ if or .Page (strings.HasPrefix .URL "http") }}
-        <a href="{{ .URL }}" class="nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }}" data-section="{{ .Name | lower }}">
+        <a href="{{ .URL }}" class="nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }}" data-section="{{ .Identifier }}">
           {{ i18n (printf "menu_%s" .Identifier) | default .Name }}
         </a>
         {{ end }}
