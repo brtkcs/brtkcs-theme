@@ -77,6 +77,9 @@
   --brown-45: rgba(67, 60, 34, 0.45);
   --cream-08: rgba(245, 241, 232, 0.08);
   --cream-35: rgba(245, 241, 232, 0.35);
+  /* dark-mode palette tints */
+  --violet-15: rgba(139, 92, 246, 0.15);
+  --coral-15: rgba(255, 107, 74, 0.15);
 
   /* lime = the dark-mode olive, used fixed by the PGP block and callouts */
   --lime: #a8c830;
