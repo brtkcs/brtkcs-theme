@@ -150,7 +150,6 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - [ ] Felsorolásjelek a calloutokban kb. 8 px-re a kerettől, zsúfoltnak hat
 - [ ] Mobilon egy görgetett cikkképen a fejléc 52 px-szel lejjebb ült, fölötte üres sávval; nem mindig jön elő, nincs kivizsgálva
 - [ ] A forrás-cikkek `<article>` osztálya `section-posztok`, a CSS `.section-source`-ra céloz; a tagjeik valószínűleg nem kapják a saját színüket (nincs ellenőrizve)
-- [ ] A `$_` panel keresése 660 px-en nincs kipróbálva (helyi szerverben nincs Pagefind-index)
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Megjegyzés
