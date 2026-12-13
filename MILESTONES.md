@@ -161,10 +161,10 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 - [x] Beágyazott `<style>` egyik sablonban sincs; az oldalfüggő részek a saját külső elemük alá kötve (`.home-wrapper`, `.werkstatt-page`, `.not-found-wrapper`), mert közös osztálynevek voltak (`.post-date`, `.prompt`, `.back-link`, `.manifesto-section`)
 - [x] Beágyazott `<script>` csak a `<head>` témasora (első kirajzolás előtt kell); a többi `assets/js/` alatt (`site.js`, `toc.js`, `certs-gallery.js`, `podcast-player.js`, `transcript.js`), ugyanott és `defer` nélkül töltve
 - [x] Fix színek csak a `01-tokens.css`-ben, érték szerinti nevekkel (`--black-08`, `--olive-15`, `--lime`, `--print-*`, `--pgp-*`); a manifesztó callout-árnyalatai r, g, b hármasok
-- [ ] Két callout-rendszer: a `18-werkstatt-content.css` saját Obsidian-színű calloutjai és a `20-callouts.css` `--callout-accent`-es rendszere; egyre kellene vonni
-- [ ] A `25-404.css` három pötty-szabálya (`.dot-red` stb.) nem kapta meg a `.not-found-wrapper` előtagot (egysoros szabályok voltak); ütközés nincs, csak következetlen
-- [ ] A szekció-tagek halvány háttere sötét módban is a világos módbeli színből készül (`--purple-15` stb.), ezért ott alig látszik
-- [ ] A podcast-lejátszó és az átirat kinézetét a képsor nem fedi (nincs még epizód); az első epizóddal szemre is megnézni
+- [x] Egy callout-rendszer: a `data-callout`/`.callout-content` szabályokat semmi nem állította elő (a `render-blockquote.html` `.callout-<típus>` + `.callout-body` jelölést ad), törölve a kilenc színnel együtt; az élő általános `.callout`/`.callout-title` szabályok a `20-callouts.css` elejére költöztek
+- [x] A `25-404.css` pötty-szabályai is `.not-found-wrapper` alatt
+- [x] Szekció-tagek sötét módban: háttér a sötét paletta színéből (`--lime-15`, `--coral-15`, `--violet-15`), `:not(:hover)`-rel, hogy a rámutatás teli színe megmaradjon
+- [x] Podcast-epizódoldal próbaepizóddal megnézve (desktop/mobil, világos/sötét); mobilon a lejátszási sáv a két idő közé szorulva kb. 26 px volt, most borítótól függetlenül saját sorban a gombok fölött
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül

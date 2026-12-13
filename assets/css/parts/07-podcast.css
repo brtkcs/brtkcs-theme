@@ -226,6 +226,13 @@
 
   .episode-media .player-controls {
     gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* With or without a cover: squeezed between the two times the bar was ~26px wide */
+  .episode-media .progress-container {
+    flex-basis: 100%;
+    order: -1;
   }
 
   .episode-media .volume-control {
