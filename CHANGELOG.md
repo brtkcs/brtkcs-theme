@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
+
+## [1.4.0] - 2026-12-13
+
+### Added
+
+- `exampleSite/` with sample content for every section; build it with `hugo server -s exampleSite --themesDir ../..`.
+- GitHub Actions workflow that builds the example site with Hugo 0.158.0 and 0.164.0 on every push and pull request.
+- Research card on the home page.
+- Prose in IBM Plex Sans 17px; titles, code and metadata stay monospace. Versek and research keep their monospace faces.
+
+### Changed
+
+- Minimum Hugo version is 0.158.0 (the templates use `.Site.Language.Locale`); declared in the theme's `hugo.toml`, which now holds only theme-level settings.
+- The stylesheet is split into ordered parts under `assets/css/parts/`; the bundle is fingerprinted, so browsers pick up a new version without a hard reload.
+- No template carries inline styles or scripts any more, except the theme line in `<head>`. Page-specific rules are scoped under their page wrapper.
+- Every fixed colour is named in `assets/css/parts/01-tokens.css`.
+- Only an article's title carries the section colour; section headings use the text colour.
+- Content column 720px → 660px.
+- Mobile home page: shorter hero, wider cards, balanced motto lines.
+- Footer aligned with the header.
+- Bulleted lists indented like numbered lists, clear of callout borders.
+- Menu underline colour is chosen by the menu identifier instead of the translated name, so it works in every language.
+- README rewritten in English.
+
+### Fixed
+
+- Dark mode flashed white on every page load in Firefox-based browsers: the theme is now set before the first paint.
+- Empty table of contents box on long articles without headings.
+- Dark mode: unreadable poem tags, near-invisible section tag fills, glaring info callout borders.
+- Light mode: invisible poem line under the home page card and in the menu.
+- Source articles used an old section class, so their tags lost their colour.
+- List pages showed titles and tags in the prose font.
+- Mobile podcast player: the progress bar was about 26px wide.
+- Long headings and the motto broke into widely spaced lines.
+
+### Removed
+
+- A second, unused callout system (`data-callout` rules and their colours).
+- Site settings copied into the theme's `hugo.toml` (menus, `baseURL`, analytics).
+
+[1.4.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.4.0
