@@ -166,6 +166,19 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 - [x] Szekció-tagek sötét módban: háttér a sötét paletta színéből (`--lime-15`, `--coral-15`, `--violet-15`), `:not(:hover)`-rel, hogy a rámutatás teli színe megmaradjon
 - [x] Podcast-epizódoldal próbaepizóddal megnézve (desktop/mobil, világos/sötét); mobilon a lejátszási sáv a két idő közé szorulva kb. 26 px volt, most borítótól függetlenül saját sorban a gombok fölött
 
+### Kifelé (2026-12-13)
+- [x] A téma `hugo.toml`-ja csak témaszintű beállítás (`module.hugoVersion` min 0.146.0, nem extended); a régi site-másolat (menü, `baseURL`, analitika) kikerült, a brtkcs.com kimenete változatlan
+- [x] `exampleSite/`: angol alapnyelvű mintasite egy magyar oldallal, minden szekcióval és a téma által olvasott mezőkkel; fordítás a téma gyökeréből: `hugo -s exampleSite --themesDir ../..`
+- [ ] Döntés: marad a brtkcs.com témája, amit más is elvihet, vagy bárki által beállítható lesz. A mintasite szerint fixen beépítve:
+  - a logó mindig `~/brtkcs`
+  - a podcast „hamarosan” doboza a Tinnitus Naplóra mutat
+  - az About adatok nélkül is kirajzolja a tanúsítványgaléria üres címsorait
+  - a jelmondat és a manifesztó a saját szöveg, a téma `i18n` fájljaiban
+  - a lábléc licence fixen `CC BY-NC-SA 4.0`
+  - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
+  - a `menu_about`-nak nincs fordítása
+- [ ] A filozófia-cikk mottójának (epigraph) doboza dupla keretes (keret a kereten belül)
+
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül
 - Olvasási folyamatjelző **elvetve** (2026-11-29): valós hiányt nem pótol, csak új JS és fejlécelem lenne

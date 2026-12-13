@@ -1,0 +1,98 @@
+# Example site for the brtkcs theme. Build from the theme root:
+#   hugo server -s exampleSite --themesDir ../..
+baseURL = "https://example.org/"
+title = "~/example"
+theme = "brtkcs"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[languages]
+  [languages.en]
+    weight = 1
+    locale = "en"
+  [languages.hu]
+    weight = 2
+    locale = "hu"
+    [languages.hu.params]
+      description = "Példaoldal a brtkcs témához"
+
+[params]
+  description = "Example site for the brtkcs Hugo theme"
+  author = "user"
+
+  # Footer icons; leave out any you do not use
+  [params.social]
+    github = "https://github.com/user"
+    bluesky = "https://bsky.app/profile/example.org"
+    mastodon = "https://mastodon.social/@user"
+
+  # Podcast feed (layouts/podcast/rss.xml)
+  [params.podcast]
+    title = "Example Podcast"
+    description = "An example podcast feed."
+    author = "user"
+    email = "podcast@example.org"
+    explicit = false
+    [[params.podcast.categories]]
+      text = "Technology"
+
+# Menu entries by identifier; the identifier also picks the section colour
+[menu]
+  [[menu.main]]
+    identifier = "source"
+    pageRef = "/source"
+    weight = 1
+  [[menu.main]]
+    identifier = "podcast"
+    pageRef = "/podcast"
+    weight = 2
+  [[menu.main]]
+    identifier = "filozofia"
+    pageRef = "/filozofia"
+    weight = 3
+  [[menu.main]]
+    identifier = "versek"
+    pageRef = "/versek"
+    weight = 4
+  [[menu.main]]
+    identifier = "research"
+    pageRef = "/research"
+    weight = 5
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    pageRef = "/about"
+    weight = 6
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+      # poems keep their line breaks
+      hardWraps = true
+  [markup.highlight]
+    noClasses = true
+    style = "monokai"
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[permalinks]
+  source = "/source/:year/:month/:slug/"
+  podcast = "/podcast/:slug/"
+  filozofia = "/filozofia/:slug/"
+  versek = "/versek/:slug/"
+  research = "/research/:year/:month/:slug/"
