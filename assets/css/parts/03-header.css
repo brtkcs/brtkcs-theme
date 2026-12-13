@@ -28,12 +28,12 @@
 
 .site-header.at-top .logo-name,
 .site-header.at-top .nav-link {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 3px var(--black-10);
 }
 
 [data-theme="dark"] .site-header.at-top .logo-name,
 [data-theme="dark"] .site-header.at-top .nav-link {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 3px var(--black-30);
 }
 
 .header-container {
@@ -134,7 +134,7 @@
 .nav-link[data-section="source"]::after { background: var(--color-olive); }
 .nav-link[data-section="podcast"]::after { background: var(--color-rust); }
 .nav-link[data-section="filozofia"]::after { background: var(--color-purple); }
-.nav-link[data-section="versek"]::after { background: rgba(67, 60, 34, 0.45); }
+.nav-link[data-section="versek"]::after { background: var(--brown-45); }
 [data-theme="dark"] .nav-link[data-section="versek"]::after { background: var(--color-beige); }
 
 .theme-toggle {
@@ -156,11 +156,11 @@
 }
 
 [data-theme="dark"] .theme-toggle {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+  filter: drop-shadow(0 0 6px var(--white-30));
 }
 
 [data-theme="dark"] .theme-toggle:hover {
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  filter: drop-shadow(0 0 10px var(--white-50));
 }
 
 [data-theme="light"] .sun-icon { display: block; }

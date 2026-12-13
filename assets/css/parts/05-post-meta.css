@@ -43,37 +43,37 @@
 
 /* Szekció-specifikus tag színek */
 .section-source .tag { 
-  background: rgba(132, 139, 35, 0.15);
+  background: var(--olive-15);
   color: var(--color-olive-text);
   border-color: var(--color-olive);
 }
 .section-source .tag:hover {
   background: var(--color-olive);
-  color: #fff;
+  color: var(--white);
 }
 
 .section-podcast .tag { 
-  background: rgba(168, 54, 27, 0.15);
+  background: var(--rust-15);
   color: var(--color-rust);
   border-color: var(--color-rust);
 }
 .section-podcast .tag:hover {
   background: var(--color-rust);
-  color: #fff;
+  color: var(--white);
 }
 
 .section-filozofia .tag { 
-  background: rgba(49, 24, 90, 0.15);
+  background: var(--purple-15);
   color: var(--color-purple);
   border-color: var(--color-purple);
 }
 .section-filozofia .tag:hover {
   background: var(--color-purple);
-  color: #fff;
+  color: var(--white);
 }
 
 .section-versek .tag { 
-  background: rgba(215, 212, 205, 0.3);
+  background: var(--beige-30);
   color: var(--color-dark-brown);
   border-color: var(--color-beige);
 }
@@ -84,9 +84,9 @@
 
 /* Dark: dark-brown text was unreadable; beige text like the other sections' own colour */
 [data-theme="dark"] .section-versek .tag {
-  background: rgba(245, 241, 232, 0.08);
+  background: var(--cream-08);
   color: var(--color-beige);
-  border-color: rgba(245, 241, 232, 0.35);
+  border-color: var(--cream-35);
 }
 [data-theme="dark"] .section-versek .tag:hover {
   background: var(--color-beige);

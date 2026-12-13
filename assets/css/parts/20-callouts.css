@@ -80,11 +80,11 @@
 
 @media print {
   .content-body .callout-title {
-    color: #000 !important;
-    border-bottom: 1px solid #999;
+    color: var(--black) !important;
+    border-bottom: 1px solid var(--print-rule);
   }
   .content-body .callout-title::before {
-    background: #999;
+    background: var(--print-rule);
   }
 }
 

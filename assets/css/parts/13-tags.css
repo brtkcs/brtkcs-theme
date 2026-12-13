@@ -23,7 +23,7 @@
 }
 
 .tag:hover .tag-count-badge {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--white-30);
   color: inherit;
 }
 

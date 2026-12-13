@@ -60,7 +60,7 @@
   overflow-y: auto;
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 20px var(--black-06);
   font-family: var(--font-mono);
 }
 
@@ -206,7 +206,7 @@
 /* Kiemelés a találatban és a céloldalon (pagefind-highlight.js) */
 .grep-excerpt mark,
 mark.pagefind-highlight {
-  background: rgba(132, 139, 35, 0.3);
+  background: var(--olive-30);
   color: var(--text-primary);
 }
 

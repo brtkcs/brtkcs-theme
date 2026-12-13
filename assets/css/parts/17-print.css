@@ -7,7 +7,7 @@
     position: static !important;
     float: none !important;
     background: transparent !important;
-    color: #000 !important;
+    color: var(--black) !important;
     box-shadow: none !important;
     text-shadow: none !important;
   }
@@ -86,7 +86,7 @@
   .post-header {
     margin-bottom: 2rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #ddd !important;
+    border-bottom: 1px solid var(--print-line) !important;
   }
 
   h1 {
@@ -109,7 +109,7 @@
   a[href]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
-    color: #555 !important;
+    color: var(--print-muted) !important;
   }
 
   a[href^="#"]::after,
@@ -128,7 +128,7 @@
   /* Idézet / epigraph */
   blockquote,
   .epigraph {
-    border-left: 2px solid #999 !important;
+    border-left: 2px solid var(--print-rule) !important;
     padding-left: 1rem;
     font-style: italic;
     margin: 1.5rem 0;
@@ -145,7 +145,7 @@
   /* Kód blokkok */
   pre, code {
     font-size: 9pt;
-    border: 1px solid #ccc !important;
+    border: 1px solid var(--print-border) !important;
     padding: 0.5rem;
     white-space: pre-wrap;
     word-break: break-word;
@@ -172,7 +172,7 @@
   /* Post meta: alsó vonal nélkül, a fejléc vonala zárja (különben dupla vonal) */
   .post-meta {
     font-size: 10pt;
-    color: #555 !important;
+    color: var(--print-muted) !important;
     margin-bottom: 0;
   }
 
@@ -227,7 +227,7 @@
     display: block !important;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 9pt;
-    color: #777 !important;
+    color: var(--print-faint) !important;
   }
 
   .print-cat {
@@ -237,7 +237,7 @@
   .print-eof {
     margin-top: 3rem;
     padding-top: 0.5rem;
-    border-top: 1px solid #ddd !important;
+    border-top: 1px solid var(--print-line) !important;
   }
 }
 

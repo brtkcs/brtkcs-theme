@@ -46,3 +46,74 @@
   --color-beige: #f5f1e8;
 }
 
+
+/* Named fixed colours, the same in both themes. The names describe the value,
+   not the role: one value may serve several roles. Theme colours are above. */
+:root {
+  /* black and white with alpha */
+  --black: #000;
+  --black-06: rgba(0, 0, 0, 0.06);
+  --black-08: rgba(0, 0, 0, 0.08);
+  --black-10: rgba(0, 0, 0, 0.1);
+  --black-15: rgba(0, 0, 0, 0.15);
+  --black-18: rgba(0, 0, 0, 0.18);
+  --black-30: rgba(0, 0, 0, 0.3);
+  --black-80: rgba(0, 0, 0, 0.8);
+  --black-90: rgba(0, 0, 0, 0.9);
+  --white: #fff;
+  --white-08: rgba(255, 255, 255, 0.08);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-14: rgba(255, 255, 255, 0.14);
+  --white-30: rgba(255, 255, 255, 0.3);
+  --white-50: rgba(255, 255, 255, 0.5);
+  --white-70: rgba(255, 255, 255, 0.7);
+
+  /* palette tints (light-mode values) */
+  --olive-15: rgba(132, 139, 35, 0.15);
+  --olive-30: rgba(132, 139, 35, 0.3);
+  --rust-15: rgba(168, 54, 27, 0.15);
+  --purple-15: rgba(49, 24, 90, 0.15);
+  --beige-30: rgba(215, 212, 205, 0.3);
+  --brown-45: rgba(67, 60, 34, 0.45);
+  --cream-08: rgba(245, 241, 232, 0.08);
+  --cream-35: rgba(245, 241, 232, 0.35);
+
+  /* lime = the dark-mode olive, used fixed by the PGP block and callouts */
+  --lime: #a8c830;
+  --lime-05: rgba(168, 200, 48, 0.05);
+  --lime-15: rgba(168, 200, 48, 0.15);
+  --lime-25: rgba(168, 200, 48, 0.25);
+  --lime-30: rgba(168, 200, 48, 0.3);
+  --lime-40: rgba(168, 200, 48, 0.4);
+  --lime-50: rgba(168, 200, 48, 0.5);
+  --teal: #6ab0a3;
+  --teal-10: rgba(106, 176, 163, 0.1);
+  --teal-40: rgba(106, 176, 163, 0.4);
+
+  /* PGP block terminal */
+  --pgp-bg: #0e0e0c;
+  --pgp-bg-deep: #0a0a08;
+  --pgp-text: #c8c3b4;
+
+  /* manifesto callout types, as r, g, b for rgba(var(--x), alpha) */
+  --callout-blue: 68, 138, 255;
+  --callout-cyan: 0, 184, 212;
+  --callout-teal: 0, 191, 165;
+  --callout-green: 0, 200, 83;
+  --callout-orange: 255, 145, 0;
+  --callout-red: 255, 82, 82;
+  --callout-violet: 124, 77, 255;
+  --callout-gray: 158, 158, 158;
+
+  /* print */
+  --print-muted: #555;
+  --print-faint: #777;
+  --print-rule: #999;
+  --print-border: #ccc;
+  --print-line: #ddd;
+
+  /* 404 terminal dots */
+  --dot-red: #ff5f57;
+  --dot-yellow: #ffbd2e;
+  --dot-green: #28c840;
+}

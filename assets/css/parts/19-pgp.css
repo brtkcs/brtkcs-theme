@@ -3,7 +3,7 @@
   margin: 2rem 0;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--border-color), 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px var(--border-color), 0 2px 8px var(--black-08);
 }
 
 .pgp-block summary {
@@ -74,11 +74,11 @@
 
 .pgp-key-wrapper {
   position: relative;
-  background: #0e0e0c;
+  background: var(--pgp-bg);
 }
 
 [data-theme="dark"] .pgp-key-wrapper {
-  background: #0a0a08;
+  background: var(--pgp-bg-deep);
 }
 
 .pgp-copy-btn {
@@ -88,9 +88,9 @@
   padding: 0.3rem 0.7rem;
   font-size: 0.75rem;
   font-family: var(--font-mono);
-  background: rgba(168, 200, 48, 0.15);
-  color: #a8c830;
-  border: 1px solid rgba(168, 200, 48, 0.3);
+  background: var(--lime-15);
+  color: var(--lime);
+  border: 1px solid var(--lime-30);
   border-radius: 4px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -98,14 +98,14 @@
 }
 
 .pgp-copy-btn:hover {
-  background: rgba(168, 200, 48, 0.25);
-  border-color: rgba(168, 200, 48, 0.5);
+  background: var(--lime-25);
+  border-color: var(--lime-50);
 }
 
 .pgp-copy-btn.copied {
-  color: #6ab0a3;
-  border-color: rgba(106, 176, 163, 0.4);
-  background: rgba(106, 176, 163, 0.1);
+  color: var(--teal);
+  border-color: var(--teal-40);
+  background: var(--teal-10);
 }
 
 .pgp-key-wrapper pre {
@@ -113,7 +113,7 @@
   padding: 1rem 1rem 1rem 1rem;
   font-size: 0.72rem;
   line-height: 1.5;
-  color: #c8c3b4;
+  color: var(--pgp-text);
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-all;
