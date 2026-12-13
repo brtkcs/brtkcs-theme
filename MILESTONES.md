@@ -167,7 +167,7 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 - [x] Podcast-epizódoldal próbaepizóddal megnézve (desktop/mobil, világos/sötét); mobilon a lejátszási sáv a két idő közé szorulva kb. 26 px volt, most borítótól függetlenül saját sorban a gombok fölött
 
 ### Kifelé (2026-12-13)
-- [x] A téma `hugo.toml`-ja csak témaszintű beállítás (`module.hugoVersion` min 0.146.0, nem extended); a régi site-másolat (menü, `baseURL`, analitika) kikerült, a brtkcs.com kimenete változatlan
+- [x] A téma `hugo.toml`-ja csak témaszintű beállítás (`module.hugoVersion` min 0.158.0 a `.Site.Language.Locale` miatt, nem extended; az első CI-futás a tévesen becsült 0.146.0-n bukott el); a régi site-másolat (menü, `baseURL`, analitika) kikerült, a brtkcs.com kimenete változatlan
 - [x] `exampleSite/`: angol alapnyelvű mintasite egy magyar oldallal, minden szekcióval és a téma által olvasott mezőkkel; fordítás a téma gyökeréből: `hugo -s exampleSite --themesDir ../..`
 - [ ] Döntés: marad a brtkcs.com témája, amit más is elvihet, vagy bárki által beállítható lesz. A mintasite szerint fixen beépítve:
   - a logó mindig `~/brtkcs`
@@ -178,6 +178,9 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
   - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
   - a `menu_about`-nak nincs fordítása
 - [ ] A filozófia-cikk mottójának (epigraph) doboza dupla keretes (keret a kereten belül)
+- [x] CI (2026-12-13): GitHub Actions, `.github/workflows/build.yml`; a mintasite-ot 0.158.0-s és 0.164.0-s Hugóval fordítja, `--panicOnWarning`-gal, root nélkül
+- [x] README angolul, a mai állapotra javítva (a sötét mód kézi kapcsoló, nem automatikus; a `#191202` a világos szövegszín, nem a sötét háttér); a fix brtkcs-részek külön szakaszban
+- [ ] A Research menü-aláhúzása sötét módban is `#433C22`, fekete alapon alig látszik
 
 ### Megjegyzés
 - Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül

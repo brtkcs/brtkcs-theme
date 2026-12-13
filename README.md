@@ -1,262 +1,212 @@
-# BRTKCS Hugo Theme
+# brtkcs Hugo theme
 
-Egyedi Hugo theme podcast, filozófia, versek és források kezeléséhez. Letisztult, monospace dizájn meleg színpalettával, light/dark mode és többnyelvű UI támogatással.
+The theme of [brtkcs.com](https://brtkcs.com): a terminal-flavoured personal site for essays, poems, research notes, technical posts and a podcast. Monospace for the "machine" parts (titles, code, metadata), IBM Plex Sans for reading, a warm palette with one colour per section, light and dark mode, and a static Hungarian, English and German interface.
 
-## Funkciók
+It is built for one site first. Others are welcome to use it; see [What is tied to brtkcs.com](#what-is-tied-to-brtkcscom) before you do.
 
-- ✨ **Szekció-specifikus dizájn** — minden tartalomtípusnak saját színvilága
-- 🎨 **Light/Dark mode** — automatikus váltás, localStorage mentéssel
-- 🌍 **Többnyelvű** — HU / EN / DE, statikus (Hugo multilingual); a nyelvváltó csak a létező fordításokat mutatja
-- 📱 **Reszponzív** — mobil-first megközelítés
-- 🎧 **Podcast** — lejátszó epizódborítóval, időbélyeges átirat lejátszáskövetéssel, Apple-kompatibilis RSS feed
-- 📚 **Table of Contents** — automatikus tartalomjegyzék hosszú cikkeknél
-- 🏷️ **Tag rendszer** — szekció-specifikus tag színekkel
-- 🖼️ **Certifications galéria** — About oldalon lightbox-szal
-- 🖼️ **OG-kép** — build közben generált terminál-kártya minden oldalhoz (fekete, zöld kiemelés); saját `image:` vagy podcast-borító felülírja
-- 🔒 **GDPR-barát** — lokális fontok, nincs külső tracking
-- 🖨️ **Print CSS** — tiszta nyomtatás, forrás jelöléssel
-- 💀 **404 oldal** — terminál stílusú
+## Features
 
----
+- **Sections with their own colour and layout:** sources (technical posts), podcast, philosophy, poems and research.
+- **Light and dark mode:** a toggle in the header, remembered in `localStorage`; light by default. The theme is set before the first paint, so pages do not flash on load.
+- **Multilingual:** Hugo multilingual with `hu`, `en` and `de` interface strings (`i18n/`). The language switcher only shows languages a page actually exists in.
+- **`$_` panel:** one header button (or the `/` key) opens a terminal-style panel: an `ls` of the sections, and a `grep` full-text search powered by [Pagefind](https://pagefind.app/).
+- **Callouts:** Obsidian and GitHub alert syntax (`> [!note]`, `> [!summary]`, …) rendered as coloured boxes.
+- **Table of contents:** beside long articles (over 400 words, with `##` or `###` headings), highlighting the section in view.
+- **Tag map:** the tags page has a cloud and a map view; articles show a small map of their own tags at the bottom.
+- **Podcast:** audio player, episode cover, timestamped transcript from an `.srt` file that follows playback, and an Apple Podcasts compatible RSS feed.
+- **OG images:** a terminal-style card generated at build time for every page; a page `image` or the podcast cover replaces it.
+- **Print stylesheet:** articles print as `cat article.md`, with the source URL at the end.
+- **No external requests by default:** fonts are served locally; no analytics, no third-party scripts. The only exception is an optional YouTube (`youtube-nocookie.com`) or Vimeo embed on a podcast episode.
 
-## Telepítés
+## Requirements
 
-### 1. Submodule-ként (ajánlott)
+- Hugo **0.158.0** or newer (standard edition is enough; extended is not needed). CI builds the example site with 0.158.0 and 0.164.0.
+- Optional: [Pagefind](https://pagefind.app/) for the `grep` search.
+
+## Quick start
 
 ```bash
-cd your-hugo-site
+cd your-site
 git submodule add https://github.com/brtkcs/brtkcs-theme themes/brtkcs
 ```
 
-### 2. Fontok
+Copy `themes/brtkcs/exampleSite/hugo.toml` as a starting point for your own `hugo.toml`, then add the fonts (below).
 
-A theme lokális fontokat használ. Hozd létre a `static/fonts/` és `static/css/` mappákat, töltsd le az IBM Plex fontokat, és készítsd el a `static/css/fonts.css` fájlt. Részletes útmutató a régebbi README verzióban.
+To see the theme with sample content, run from the theme folder:
 
-### 3. hugo.toml
-
-```toml
-baseURL = "https://example.com/"
-defaultContentLanguage = "hu"
-defaultContentLanguageInSubdir = false
-title = "@brtkcs | ~/werkstatt"
-theme = "brtkcs"
-
-[languages]
-  [languages.hu]
-    weight = 1
-    locale = "hu"
-  [languages.en]
-    weight = 2
-    locale = "en"
-    [languages.en.params]
-      description = "Description"
-  [languages.de]
-    weight = 3
-    locale = "de"
-    [languages.de.params]
-      description = "Beschreibung"
-
-[pagination]
-  pagerSize = 10
-
-enableRobotsTXT = true
-enableGitInfo = true
-
-[params]
-  description = "Leírás"
-  author = "brtkcs"
-
-[params.social]
-  github = "https://github.com/yourhandle"
-  bluesky = "https://bsky.app/profile/yourhandle"
-  instagram = "https://instagram.com/yourhandle"
-  mastodon = "https://mastodon.social/@yourhandle"
-
-[params.podcast]
-  title = "Műsor címe"
-  description = "Műsor leírása"
-  author = "Szerző neve"
-  email = "podcast@example.com"
-  image = "/images/cover.png"
-  explicit = false
-  [[params.podcast.categories]]
-    text = "Technology"
-  [[params.podcast.categories]]
-    text = "Society & Culture"
-    sub = "Philosophy"
-
-# Belső pont: identifier + pageRef (a felirat az i18n menu_<identifier> kulcsából jön,
-# és csak azon a nyelven látszik, ahol a szekcióban van tartalom). Külső pont: url.
-[menu]
-  [[menu.main]]
-    identifier = "source"
-    name = "Források"
-    pageRef = "/source"
-    weight = 1
-  [[menu.main]]
-    identifier = "podcast"
-    name = "Podcast"
-    pageRef = "/podcast"
-    weight = 2
-  [[menu.main]]
-    identifier = "filozofia"
-    name = "Filozófia"
-    pageRef = "/filozofia"
-    weight = 3
-  [[menu.main]]
-    identifier = "versek"
-    name = "Versek"
-    pageRef = "/versek"
-    weight = 4
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-
-[permalinks]
-  source = "/source/:year/:month/:slug/"
-  podcast = "/podcast/:slug/"
-  filozofia = "/filozofia/:slug/"
-  versek = "/versek/:slug/"
-  research = "/research/:year/:month/:slug/"
-
-[outputs]
-  home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
+```bash
+hugo server -s exampleSite --themesDir ../..
 ```
 
----
-
-## Content típusok
-
-### @Források (`content/source/`)
-
-```yaml
----
-title: "Poszt címe"
-date: 2026-01-19
-draft: false
-tags: ["technológia"]
-summary: "Rövid összefoglaló"
-callout: "Megjegyzés a poszt végén"
----
-```
-
-### Podcast (`content/podcast/`)
-
-```yaml
----
-title: "001. Epizód"
-slug: "001-epizod"
-date: 2026-01-19
-draft: false
-audioFile: "episode-001.mp3"
-srtFile: "episode-001.srt"
-image: "episode-001.png"
-duration: "45:32"
-description: "Epizód leírása"
-showNotes: "Források, linkek"
-tags: ["tech"]
----
-```
-
-> A fájlmezőkbe elég a fájlnév: `audioFile` és `srtFile` → `static/audio/`, `image` → `static/images/`. Teljes útvonal (`/audio/x.mp3`) vagy URL is megadható.
-
-> Az `srtFile` és az `image` opcionális. Az átirat időbélyeges, lejátszás közben kiemeli az aktuális részt, időbélyegre kattintva oda ugrik. Kép nélkül a feedben a műsor borítója látszik.
-
-> A `slug` csak ASCII karaktert tartalmazzon (a-z, 0-9, kötőjel): az Apple Podcasts nem fogad el ékezetes URL-t. Az audio fájlnévre ugyanez vonatkozik.
-
-> A podcast feed (`/podcast/index.xml`) a `[params.podcast]` adatait használja. Kategóriák: [Apple Podcasts categories](https://podcasters.apple.com/support/1691-apple-podcasts-categories). A borító 1400×1400–3000×3000 px, PNG vagy JPG, átlátszóság nélkül.
-
-### Filozófia (`content/filozofia/`)
-
-```yaml
----
-title: "Esszé címe"
-subtitle: "Alcím"
-date: 2026-01-19
-draft: false
-tags: ["identitás"]
-epigraph:
-  text: "Idézet"
-  author: "Szerző"
-references:
-  - "Hivatkozás 1"
----
-```
-
-### Versek (`content/versek/`)
-
-```yaml
----
-title: "Vers címe"
-date: 2026-01-19
-draft: false
-tags: ["természet"]
-note: "Jegyzet"
----
-```
-
----
-
-## Többnyelvűség
-
-- A fordítás az eredeti mellé kerül, a nyelvkód a fájlnévben: `cikk.md` (hu), `cikk.en.md`, `cikk.de.md`. Az azonos alapnév köti össze őket.
-- URL-ek: a magyar a gyökérben (`/filozofia/cikk/`), a többi nyelv előtaggal (`/en/filozofia/article/`). A szekciónevek minden nyelven azonosak.
-- A felület szövegei az `i18n/{hu,en,de}.yaml` fájlokból jönnek, build közben; JS nem kell hozzá.
-- Nyelvváltó: link a cikk fordítására; ha nincs fordítás, a nyelv nem jelenik meg. Listaoldalakon (főoldal, tagek) csak az a nyelv látszik, amelyiken van tartalom.
-- Belső linkhez a `partial "lang-url.html" "/about/"` az aktuális nyelvű oldalt adja, ha létezik, különben a magyart.
-- A `slug` legyen ASCII (a-z, 0-9, kötőjel), különben megosztáskor `%C3%A1`-szerű URL lesz belőle.
-
----
-
-## Könyvtárstruktúra
-
-```
-your-site/
-├── hugo.toml
-├── content/
-│   ├── source/
-│   ├── podcast/
-│   ├── filozofia/
-│   ├── versek/
-│   └── about/
-├── static/
-│   ├── fonts/
-│   ├── css/
-│   │   └── fonts.css
-│   ├── images/
-│   └── audio/
-└── themes/
-    └── brtkcs/
-```
-
----
-
-## Submodule frissítés
+Update the theme later with:
 
 ```bash
 git submodule update --remote themes/brtkcs
-git add themes/brtkcs
-git commit -m "chore: update theme submodule"
-git push origin main
 ```
 
----
+## Fonts
 
-## Színpaletta
+The fonts are not part of the theme; they live in your site's `static/` folder. The theme loads `/css/fonts.css` and preloads some of the files below. Without them the browser falls back to system fonts.
 
-| Szín | Hex | Használat |
-|------|-----|-----------|
-| Olajzöld | `#848B23` | @Források, logo |
-| Rozsdavörös | `#A8361B` | Podcast |
-| Lila | `#31185A` | Filozófia |
-| Bézs | `#D7D4CD` | Versek, háttér |
-| Sötétbarna | `#433C22` | Szöveg |
-| Közel-fekete | `#191202` | Dark mode háttér |
+`static/fonts/` (IBM Plex from [Fontsource](https://fontsource.org/), latin and latin-ext subsets):
 
----
+```
+ibm-plex-mono-latin-{400,500,600}-normal.woff2
+ibm-plex-mono-latin-ext-{400,500,600}-normal.woff2
+ibm-plex-sans-latin-{400,600}-normal.woff2
+ibm-plex-sans-latin-400-italic.woff2
+ibm-plex-sans-latin-ext-{400,600}-normal.woff2
+ibm-plex-sans-latin-ext-400-italic.woff2
+jetbrains-mono-{400,700}.woff2
+```
 
-## Licenc
+`static/css/fonts.css` declares the families `IBM Plex Mono`, `IBM Plex Sans` and `JetBrains Mono` (the research section) with `@font-face` rules for these files.
 
-MIT License — **Készítette:** BRTKCS | **Verzió:** 1.3.0 | **Hugo:** 0.164.0 extended-del tesztelve (régebbi verziók nem ellenőrzöttek)
+## Configuration
+
+`exampleSite/hugo.toml` is a complete, commented example. The parts the theme reads:
+
+```toml
+theme = "brtkcs"
+
+[params]
+  description = "Site description, also the default meta description"
+  author = "user"
+
+  # footer icons; leave out any you do not use
+  [params.social]
+    github = "https://github.com/user"
+    bluesky = "https://bsky.app/profile/example.org"
+    instagram = "https://instagram.com/user"
+    mastodon = "https://mastodon.social/@user"
+
+  # podcast feed at /podcast/index.xml
+  [params.podcast]
+    title = "Show title"
+    description = "Show description"
+    author = "user"
+    email = "podcast@example.org"
+    image = "/images/cover.png"   # 1400–3000 px square, PNG or JPG, no transparency
+    explicit = false
+    [[params.podcast.categories]]
+      text = "Technology"
+
+# Menu entries by identifier. The label comes from the i18n key menu_<identifier>
+# (fallback: name), and the identifier picks the section colour.
+[menu]
+  [[menu.main]]
+    identifier = "source"
+    pageRef = "/source"
+    weight = 1
+```
+
+Set `hardWraps = true` under `[markup.goldmark.renderer]` if you publish poems, so their line breaks are kept. The example site also shows `[permalinks]`, `[outputs]` and the table-of-contents levels.
+
+### Search
+
+The `grep` search needs a Pagefind index next to the built site. Run it after every Hugo build:
+
+```bash
+hugo
+pagefind --site public
+```
+
+Without the index the `$_` panel still lists the sections; only the search is unavailable.
+
+## Content
+
+Section folder names are fixed by the theme's layouts: `source`, `podcast`, `filozofia`, `versek`, `research`. Every content type takes `title`, `date`, `tags` and an ASCII `slug` (a-z, 0-9, hyphens).
+
+**Sources** (`content/source/`)
+
+```yaml
+summary: "Short summary, shown in a box above the text"
+callout: "One closing sentence below the text"
+```
+
+**Research** (`content/research/`): same fields as sources; the body is usually a series of callouts:
+
+```markdown
+> [!summary] **Summary**
+>
+> The main point.
+```
+
+**Philosophy** (`content/filozofia/`)
+
+```yaml
+subtitle: "Subtitle"
+epigraph:
+  text: "A quotation"
+  author: "Its author"
+references:
+  - "Reference one"
+```
+
+**Poems** (`content/versek/`)
+
+```yaml
+note: "Optional note below the poem"
+```
+
+**Podcast** (`content/podcast/`)
+
+```yaml
+audioFile: "episode-001.mp3"   # static/audio/
+srtFile: "episode-001.srt"     # static/audio/, optional transcript
+image: "episode-001.png"       # static/images/, optional cover
+duration: "45:32"
+description: "Episode description"
+showNotes: "Links and sources"
+youtube: "VIDEO_ID"            # optional video instead of or beside the audio
+vimeo: "VIDEO_ID"              # optional
+```
+
+A bare file name is enough for `audioFile`, `srtFile` and `image`; a full path (`/audio/x.mp3`) or a URL also works. Keep audio file names and slugs ASCII: Apple Podcasts rejects accented URLs.
+
+**About** (`content/about/_index.md`) and the **manifesto** (`content/werkstatt/_index.md` with `layout: "werkstatt"`) have their own layouts.
+
+## Languages
+
+- A translation sits next to the original with the language code in the file name: `post.md`, `post.en.md`, `post.de.md`.
+- The default language lives at the root (`/filozofia/post/`), the others under a prefix (`/en/filozofia/post/`).
+- Interface strings come from `i18n/{hu,en,de}.yaml` at build time.
+- In templates, `partial "lang-url.html" "/about/"` returns the page in the current language when it exists, otherwise the given path.
+
+## Theme structure
+
+```
+assets/css/parts/NN-*.css   stylesheet parts, concatenated in file-name order (the number is the cascade order)
+assets/css/parts/01-tokens.css   all colours: theme colours and named fixed colours
+assets/js/                  scripts, each loaded where it is used
+layouts/                    templates; _default/_markup/render-blockquote.html renders callouts
+i18n/                       interface strings
+exampleSite/                sample site, also built by CI
+```
+
+## Colours
+
+| Section | Light | Dark |
+|---|---|---|
+| Sources | olive `#848B23` | `#a8c830` |
+| Podcast | rust `#A8361B` | `#ff6b4a` |
+| Philosophy | purple `#31185A` | `#8b5cf6` |
+| Poems | beige `#D7D4CD` | `#f5f1e8` |
+| Research | dark brown `#433C22` | `#433C22` in the menu, grey on the home page |
+
+Background: `#FAF8F4` light, `#0a0a0a` dark. Text: `#191202` light, `#f5f5f5` dark. Every colour is defined in `assets/css/parts/01-tokens.css`.
+
+## What is tied to brtkcs.com
+
+These are fixed in the theme today and cannot be changed from the site config:
+
+- the header logo reads `~/brtkcs`
+- the podcast "coming soon" box links to the Tinnitus Napló podcast
+- the About page always renders the certificate gallery (from `data/certs.yaml`), with empty headings when there is no data
+- the home page motto and the manifesto text are in the theme's `i18n` files
+- the footer shows a `CC BY-NC-SA 4.0` content licence
+- there is no `menu_about` translation, so an About menu entry needs a `name`
+
+## Licence
+
+The theme's code is under the MIT licence (`LICENSE`). The content licence in the footer applies to brtkcs.com, not to the theme.
