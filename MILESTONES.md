@@ -153,6 +153,15 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - [x] `posztok`-maradványok (2026-12-13): a forrás-cikk osztálya `section-source` (a tagek olívak); a menü `data-section`-je a menü `identifier`-e a nyelvfüggő név helyett, így a Források aláhúzása olív, és en/de nyelven sem vész el; a Versek aláhúzása világosban halvány sötétbarna
 - [x] Villanás lapváltáskor Firefoxban/Zenben, sötét módban (2026-12-13): a téma a `<body>` végén állt be, a Firefox előbb a világos oldalt rajzolta ki, és a `body` 0,3 s-os háttér-áttűnése minden betöltéskor fehérből sötétbe halványított; a téma most a `<head>` elején, az első kirajzolás előtt áll be. Mérés: Playwright Firefox videó, képkockánkénti fényerő; előtte 5/5 lapváltásnál ~215-ös villanás, utána 0 (a Chrome a köztes kirajzolást elrejti, ott nem látszott)
 - Mobilon egyszer elcsúszott fejléc (2026-12-13): Playwrighttal nem reprodukálható (sima és azonnali görgetés, a fejléc teteje 0 px), a kód mobilon nem mozgatja; képkészítési hibának tekintve lezárva
+- [ ] Papír és terminál (2026-12-14, ötletelés egy scratchpad-próbaoldalon): a felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel készült hatással; a színek alapvetően maradnak, finomítással
+  - papírszemcse a háttéren, tintaszerű Mono szöveg, tollal húzott vonalak és keretek (simán, csak picit, véletlenszerűen elcsúszva; nem pixeles, nem lóg ki)
+  - leporelló a kódblokkon: világosban csíkos lap lyukasztott széllel; sötétben csak a lyukasztott szél, külön lap és csík nélkül
+  - tollkeretet minden doboz kap; a Research megőrzi a mostanit, csak erre hasonlítson
+  - a cookie-sáv önálló doboz lesz
+  - a tagek pecsétek, a cikk elején és az összesítő oldalon (`/tags/`): halvány kopás, foltok nélkül; egységesen enyhén dőlnek (-1°)
+  - margójegyzet nem kell
+  - sötét mód: hasonlítson a világosra, legyen kíméletesebb a szemnek a mostaninál; alap `#0F1011`, szöveg `#DAD5C7`, kiemelők olív `#B4BA5C`, rozsda `#D98468`, lila `#B4A2DC`
+  - próbaoldal: site repó `tools/paper-terminal/index.html`
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Kódszerkezet (2026-12-13)
@@ -169,7 +178,8 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 ### Kifelé (2026-12-13)
 - [x] A téma `hugo.toml`-ja csak témaszintű beállítás (`module.hugoVersion` min 0.158.0 a `.Site.Language.Locale` miatt, nem extended; az első CI-futás a tévesen becsült 0.146.0-n bukott el); a régi site-másolat (menü, `baseURL`, analitika) kikerült, a brtkcs.com kimenete változatlan
 - [x] `exampleSite/`: angol alapnyelvű mintasite egy magyar oldallal, minden szekcióval és a téma által olvasott mezőkkel; fordítás a téma gyökeréből: `hugo -s exampleSite --themesDir ../..`
-- [ ] Döntés: marad a brtkcs.com témája, amit más is elvihet, vagy bárki által beállítható lesz. A mintasite szerint fixen beépítve:
+- [x] Döntés (2026-12-14): bárki által beállítható lesz, paraméterekkel és semleges alapértékkel a témában; a brtkcs.com a saját értékeit a site `hugo.toml`-jában (és `i18n`-jében) adja meg, ugyanazt a témát használva
+- [ ] A fixen beépített részek kivezetése paraméterbe; a demo oldal és a themes.gohugo.io-beküldés (`theme.toml`, `images/screenshot.png` és `tn.png`) a dizájnmunka után. A mintasite szerint fixen beépítve:
   - a logó mindig `~/brtkcs`
   - a podcast „hamarosan” doboza a Tinnitus Naplóra mutat
   - az About adatok nélkül is kirajzolja a tanúsítványgaléria üres címsorait
