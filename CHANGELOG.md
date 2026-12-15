@@ -6,6 +6,10 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ## [Unreleased]
 
+### Changed
+
+- Dark mode palette: background `#0F1011`, text `#DAD5C7`, secondary text `#A29D95`, accents olive `#B4BA5C`, rust `#D98468`, purple `#B4A2DC`. Softer on the eyes; every pair stays above 6.5:1 contrast. The PGP block uses the new olive in both themes.
+
 ### Fixed
 
 - Dark mode: the research menu underline was dark brown on black.

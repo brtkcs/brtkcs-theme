@@ -31,18 +31,18 @@
 }
 
 [data-theme="dark"] {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --text-primary: #f5f5f5;
-  --text-secondary: rgba(245, 245, 245, 0.7);
-  --border-color: rgba(245, 245, 245, 0.15);
-  --header-bg: rgba(10, 10, 10, 0.95);
+  --bg-primary: #0F1011;
+  --bg-secondary: #171816;
+  --text-primary: #DAD5C7;
+  --text-secondary: #A29D95;
+  --border-color: rgba(218, 213, 199, 0.15);
+  --header-bg: rgba(15, 16, 17, 0.95);
   
-  /* Élénkebb accent színek dark mode-ban */
-  --color-olive: #a8c830;
+  /* v1.5.0 dark palette, contrast on #0F1011: text 13.0, secondary 7.1, olive 9.2, rust 6.8, purple 8.3:1 */
+  --color-olive: #B4BA5C;
   --color-olive-text: var(--color-olive);
-  --color-rust: #ff6b4a;
-  --color-purple: #8b5cf6;
+  --color-rust: #D98468;
+  --color-purple: #B4A2DC;
   --color-beige: #f5f1e8;
 }
 
@@ -77,16 +77,16 @@
   --brown-45: rgba(67, 60, 34, 0.45);
   --cream-08: rgba(245, 241, 232, 0.08);
   --cream-35: rgba(245, 241, 232, 0.35);
-  /* dark-mode palette tints */
-  --violet-15: rgba(139, 92, 246, 0.15);
-  --coral-15: rgba(255, 107, 74, 0.15);
+  /* dark-mode palette tints (the dark accents at 15 %) */
+  --lavender-15: rgba(180, 162, 220, 0.15);
+  --terracotta-15: rgba(217, 132, 104, 0.15);
 
-  /* lime = the dark-mode olive, used fixed by the PGP block */
-  --lime: #a8c830;
-  --lime-15: rgba(168, 200, 48, 0.15);
-  --lime-25: rgba(168, 200, 48, 0.25);
-  --lime-30: rgba(168, 200, 48, 0.3);
-  --lime-50: rgba(168, 200, 48, 0.5);
+  /* olive-light = the dark-mode olive, used fixed by the PGP block in both themes */
+  --olive-light: #B4BA5C;
+  --olive-light-15: rgba(180, 186, 92, 0.15);
+  --olive-light-25: rgba(180, 186, 92, 0.25);
+  --olive-light-30: rgba(180, 186, 92, 0.3);
+  --olive-light-50: rgba(180, 186, 92, 0.5);
   --teal: #6ab0a3;
   --teal-10: rgba(106, 176, 163, 0.1);
   --teal-40: rgba(106, 176, 163, 0.4);

@@ -84,9 +84,9 @@
 
 /* Dark: the tints above come from the light-mode colours and vanish on black;
    use the dark-mode colours instead. :not(:hover) keeps the solid hover fill. */
-[data-theme="dark"] .section-source .tag:not(:hover) { background: var(--lime-15); }
-[data-theme="dark"] .section-podcast .tag:not(:hover) { background: var(--coral-15); }
-[data-theme="dark"] .section-filozofia .tag:not(:hover) { background: var(--violet-15); }
+[data-theme="dark"] .section-source .tag:not(:hover) { background: var(--olive-light-15); }
+[data-theme="dark"] .section-podcast .tag:not(:hover) { background: var(--terracotta-15); }
+[data-theme="dark"] .section-filozofia .tag:not(:hover) { background: var(--lavender-15); }
 
 /* Dark: dark-brown text was unreadable; beige text like the other sections' own colour */
 [data-theme="dark"] .section-versek .tag {

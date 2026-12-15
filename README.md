@@ -188,13 +188,13 @@ exampleSite/                sample site, also built by CI
 
 | Section | Light | Dark |
 |---|---|---|
-| Sources | olive `#848B23` | `#a8c830` |
-| Podcast | rust `#A8361B` | `#ff6b4a` |
-| Philosophy | purple `#31185A` | `#8b5cf6` |
+| Sources | olive `#848B23` | `#B4BA5C` |
+| Podcast | rust `#A8361B` | `#D98468` |
+| Philosophy | purple `#31185A` | `#B4A2DC` |
 | Poems | beige `#D7D4CD` | `#f5f1e8` |
-| Research | dark brown `#433C22` | `#433C22` in the menu, grey on the home page |
+| Research | dark brown `#433C22` | secondary text `#A29D95` |
 
-Background: `#FAF8F4` light, `#0a0a0a` dark. Text: `#191202` light, `#f5f5f5` dark. Every colour is defined in `assets/css/parts/01-tokens.css`.
+Background: `#FAF8F4` light, `#0F1011` dark. Text: `#191202` light, `#DAD5C7` dark; secondary text `#A29D95` dark. Every colour is defined in `assets/css/parts/01-tokens.css`.
 
 ## What is tied to brtkcs.com
 
