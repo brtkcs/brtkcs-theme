@@ -131,10 +131,13 @@
   display: none;
 }
 
+/* the tags page (cloud and map) may be wider than the text column */
+.content-body.section-tags { max-width: 960px; }
+
 .tag-map-svg {
   display: block;
   width: 100%;
-  height: 70vh;
+  height: min(70vh, 720px);   /* a tall screen made a tall, mostly empty box */
   min-height: 420px;
   border: 1px solid var(--border-color);
   border-radius: 8px;

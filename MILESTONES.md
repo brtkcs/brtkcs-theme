@@ -217,7 +217,9 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 6. (2026-12-15; eredmény: 144 képernyőkép DIFF, SIZE 0, nyomtatás 0; beh 10/10) Tollvonalak; a link-aláhúzás elvetve (lásd Elvetve)
 - [x] 7. (2026-12-15; eredmény: 8 kép változott, csak a research-cikk, calloutonként −2 px, Chrome mobilon −180 px átrendeződött tördelés miatt; nyomtatás 0; beh 10/10) Halvány callout-keret: általános: vékony halvány keret a belső gyűrű helyett, belső térköz, halványabb árnyék; research: csak a keret, 1 px, a saját színe félerősséggel. Az „egyenes” nem szögletes sarkot jelent, a lekerekítés marad (döntés, 2026-12-15); a research-cím alá nem kerül vonal (döntés, 2026-12-15)
 - [x] 8. (2026-12-15; eredmény: changed=0, mert a képeken a cookie el van fogadva; beh 10/10, „cookie notice” PASS; kézi próba helyi szerveren rendben, asztali és mobil, világos és sötét) Cookie-doboz: doboz a jobb alsó sarokban, felül terminálos sor (`~/brtkcs $ cat cookies.txt`), mobilon mindkét oldalról 1 rem-re rögzítve; a magyar szövegben a névelők után nem törő szóköz
-- [ ] 9. Szélesség-próba: hasáb és `/tags/#map`
+- [x] 9. (2026-12-16; eredmény: a 115%-os próbával azonos, kivéve a várt mobil főoldalt és mobil térképet; nyomtatás 0 a `base9`-hez képest; beh 10/10; a mobil About üres tanúsítványai a lusta képbetöltés időzítése, a lépés nem érintette) Betűméret és szélesség (döntés, 2026-12-16: 115%, a hasáb vele arányosan 759 px; a `/tags` oldal 960 px, a térkép legfeljebb 720 px magas)
+- [ ] 9c. Főoldali kártyák: nagyobb betűnél a négy keskeny kártyában a címek soronként egy-két szóra törnek; például három kártya egy sorban (2026-12-16)
+- [ ] 9d. Térkép: a gráf nem tölti ki a dobozt, kis csomó a közepén; a `tag-map.js` igazítsa a doboz méretéhez (2026-12-16)
 - [ ] 9b. A sötét bézs (`#f5f1e8`, Versek; világosabb az új szövegnél) és az OG-kép zöldje (`#a8c830`, `og-image.html`): egyelőre maradnak, a munka java után visszatérünk rájuk (2026-12-15)
 - [ ] 10. Kiadás: `CHANGELOG.md` v1.5.0, címke
 

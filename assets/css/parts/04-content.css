@@ -69,7 +69,11 @@
    are div.content-body, and there only the excerpt is prose. */
 article.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 1.0625rem;   /* 17px at 100%, 19.55px at 115% */
+}
+@media print {
+  /* print keeps the old size: rem is 11pt there (17-print.css) */
+  article.content-body:not(.section-versek):not(.section-research) :is(p, li, blockquote, td, th) { font-size: 17px; }
 }
 
 .content-body:not(.section-versek):not(.section-research) .post-list-excerpt {

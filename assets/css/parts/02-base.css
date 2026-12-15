@@ -9,9 +9,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* v1.5.0: text at 115% on screen (what readers did with browser zoom); rem follows the
+   browser's own font size setting. Print keeps its pt sizes (17-print.css). */
+@media screen {
+  html { font-size: 115%; }
+}
+
 body {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--text-primary);
   background-color: var(--bg-primary);

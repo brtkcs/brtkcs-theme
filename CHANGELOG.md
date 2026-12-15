@@ -15,11 +15,13 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - Pen strokes: a faint hand-drawn line under the header and as the content `hr`; screen only, plain in print. Links keep no underline.
 - Callouts: a thin, faint border in place of the inset ring, with inner padding and a fainter shadow; research callouts keep their look with a 1px frame in their accent at half strength. Screen only.
 - Cookie notice: a standalone box in the bottom-right corner instead of a full-width bar, with a terminal line on top (`~/brtkcs $ cat cookies.txt`); on mobile an even margin on both sides.
+- Text at 115% on screen, the column scaled with it (41.25rem, 759px at the default size); rem now follows the browser's font size setting. The tags page is 960px wide, the tag map at most 720px tall. Print keeps its sizes.
 - Dark mode palette: background `#0F1011`, text `#DAD5C7`, secondary text `#A29D95`, accents olive `#B4BA5C`, rust `#D98468`, purple `#B4A2DC`. Softer on the eyes; every pair stays above 6.5:1 contrast. The PGP block uses the new olive in both themes.
 - Code blocks look like continuous-feed paper (leporello): punched edges with perforation, holes on the line pitch; in dark mode only the edges show. They never scroll sideways: long lines wrap inside the block and continue indented. Syntax colours come from the theme palette through CSS classes; a new `render-codeblock.html` sets this for every block, so the site's `markup.highlight` style and `noClasses` no longer affect fenced code. Light code background `#EFEBE2`.
 
 ### Fixed
 
+- Home cards: with large text the date overflowed the card; it now drops below the title.
 - Dark mode: the research menu underline was dark brown on black.
 - Philosophy epigraph showed a second frame inside its box.
 
