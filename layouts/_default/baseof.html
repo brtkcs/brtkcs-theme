@@ -20,7 +20,7 @@
   {{ partial "cookie-notice.html" . }}
   
   {{ with resources.Get "js/site.js" | resources.Minify | resources.Fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
-  {{- /* only on pages with a code block (render-codeblock.html sets the mark) */}}
-  {{ if .Store.Get "codeCopy" }}{{ with resources.Get "js/code-copy.js" | resources.Minify | resources.Fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}
+  {{- /* only on pages with a code block (render-codeblock.html sets the mark) or a hand-written .code-copy button */}}
+  {{ if or (.Store.Get "codeCopy") (strings.Contains .Content "class=\"code-copy\"") }}{{ with resources.Get "js/code-copy.js" | resources.Minify | resources.Fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}
 </body>
 </html>

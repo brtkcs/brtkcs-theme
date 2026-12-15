@@ -211,7 +211,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 2. (2026-12-15; eredmény: 72 sötét kép változott, világos és nyomtatási 0; beh 9/10, „code fits” FAIL a 3. lépésig) Sötét paletta, a halvány árnyalatokkal (`--lime-15`, `--coral-15`, `--violet-15`) és a PGP-blokk fix színével
 - [x] 3. (2026-12-15; eredmény: 18 kép változott, mind a két kódos oldal és a kódos nyomtatás; beh 10/10, „code fits” PASS) Kódblokk: sablon, színek, tördelés, függő behúzás; a sablon a site `noClasses = true` beállítása mellett is osztályokat ad (ellenőrizve); világos kódháttér `#EFEBE2` (`--code-bg`), mert a `#D7D4CD`-n a rozsda 4,4:1 volt
 - [x] 4. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal, csak DIFF, méret nem; nyomtatás 0; beh 10/10; a kézi kattintás működik) Másológomb: `code-copy.js` csak kódos oldalon töltődik (`.Page.Store` jel a sablonból)
-- [ ] 4b. Az About OpenPGP-kulcsblokkján is csak a másoló ikon legyen, a kódblokkokkal egységesen (2026-12-15)
+- [x] 4b. (2026-12-15; eredmény: changed=0, mert a képeken a blokk zárva van; beh 10/10; kézi próba helyi szerveren rendben: csak ikon, pipa, teljes kulcs, nincs leporello) Az About OpenPGP-kulcsblokkján is csak a másoló ikon legyen, a kódblokkokkal egységesen (2026-12-15)
 - [x] 5. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal képernyőn, nyomtatás 0 a fehér háttér javítása után; beh 10/10) Leporello
 - [ ] 6. Tollvonalak
 - [ ] 7. Halvány callout-keret

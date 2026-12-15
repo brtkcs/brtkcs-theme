@@ -8,7 +8,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ### Added
 
-- Copy button on code blocks: an icon in the block's top margin, a tick for two seconds after copying. Hidden without JavaScript and in print; the script loads only on pages with a code block.
+- Copy button on code blocks: an icon in the block's top margin, a tick for two seconds after copying. A hand-written `<button class="code-copy">` next to a `<pre>` works the same way (brtkcs.com uses it on the About PGP key). Hidden without JavaScript and in print; the script loads only on pages with a code block.
 
 ### Changed
 

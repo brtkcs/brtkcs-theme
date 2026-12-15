@@ -81,32 +81,8 @@
   background: var(--pgp-bg-deep);
 }
 
-.pgp-copy-btn {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.3rem 0.7rem;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  background: var(--olive-light-15);
-  color: var(--olive-light);
-  border: 1px solid var(--olive-light-30);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-  z-index: 1;
-}
-
-.pgp-copy-btn:hover {
-  background: var(--olive-light-25);
-  border-color: var(--olive-light-50);
-}
-
-.pgp-copy-btn.copied {
-  color: var(--teal);
-  border-color: var(--teal-40);
-  background: var(--teal-10);
-}
+/* copy button: the shared .code-copy (04-content.css); no leporello edge here */
+.pgp-key-wrapper .code-copy { right: 0.25rem; }
 
 .pgp-key-wrapper pre {
   margin: 0;

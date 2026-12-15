@@ -20,7 +20,7 @@
     const label = btn.getAttribute('aria-label');
     let timer;
     btn.addEventListener('click', async () => {
-      const text = btn.parentElement.querySelector('code').textContent;
+      const text = btn.parentElement.querySelector('pre').textContent;   // code block or the About PGP key
       let ok = true;
       try { await navigator.clipboard.writeText(text); } catch (e) { ok = copyFallback(text); }
       if (!ok) return;
