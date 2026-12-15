@@ -169,6 +169,7 @@
   }
   
   .certs-grid.certs-featured {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    /* 140px: two columns still fit at 115% text (2rem side padding is 36.8px there) */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
