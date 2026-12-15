@@ -30,6 +30,9 @@
   --header-height: 70px;
   --container-max: 1200px;
   --content-max: 660px;
+  /* pen strokes (v1.5.0): hand-drawn wave as an SVG tile, no JS; colours are fixed in the SVG:
+     dark brown #433C22 at .55 */
+  --pen-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='6'%3E%3Cpath d='M0 3 C 90 2.4, 170 3.6, 260 3 S 420 2.5, 510 3.1 S 640 3.5, 730 2.8 S 850 2.9, 900 3' stroke='%23433C22' stroke-opacity='.55' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] {
@@ -47,6 +50,8 @@
   --color-rust: #D98468;
   --color-purple: #B4A2DC;
   --color-beige: #f5f1e8;
+  /* pen strokes (v1.5.0): text #DAD5C7 at .35 */
+  --pen-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='6'%3E%3Cpath d='M0 3 C 90 2.4, 170 3.6, 260 3 S 420 2.5, 510 3.1 S 640 3.5, 730 2.8 S 850 2.9, 900 3' stroke='%23DAD5C7' stroke-opacity='.35' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 

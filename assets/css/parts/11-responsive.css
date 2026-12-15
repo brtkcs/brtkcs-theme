@@ -27,6 +27,8 @@
     display: none;
   }
 
+  .header-container::after { left: 1rem; right: 1rem; }
+
   .header-container {
     height: var(--header-height);
     padding: 1rem;

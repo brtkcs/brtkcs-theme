@@ -168,3 +168,12 @@
 [data-theme="dark"] .sun-icon { display: none; }
 [data-theme="dark"] .moon-icon { display: block; }
 
+
+/* Pen line under the header (v1.5.0), aligned with the container's padding */
+.header-container { position: relative; }
+.header-container::after {
+  content: "";
+  position: absolute; left: 2rem; right: 2rem; bottom: 0; height: 6px;
+  background: var(--pen-rule) repeat-x;
+  pointer-events: none;
+}

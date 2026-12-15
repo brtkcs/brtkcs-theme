@@ -174,3 +174,10 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
 .content-body .code-copy.done { opacity: 1; }
 .content-body .code-copy.done .i-copy { display: none; }
 .content-body .code-copy.done .i-done { display: block; }
+
+/* Pen stroke as the content hr (v1.5.0, screen only; print keeps the plain rule).
+   Links keep no underline: a pen underline was tried and dropped (too heavy on short links). */
+@media screen {
+  /* the default 2px height stays (its margin collapses with the paragraphs'), the 6px wave tile shows its middle */
+  .content-body hr { border: 0; height: 2px; background: var(--pen-rule) left center / 900px 6px repeat-x; }
+}

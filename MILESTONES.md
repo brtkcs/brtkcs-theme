@@ -192,7 +192,7 @@ A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel h�
   - kódszínek a palettából: megjegyzés másodlagos szín, kulcsszó és beépített parancs lila, szöveg és változó olív, szám rozsda, a többi szövegszín; kontraszt a világos lapon (`#EFEBE2`): szöveg 15,6, megjegyzés 9,3, olív 5,7, rozsda 5,5, lila 12,5:1
 - Másológomb: csak ikon a kódblokk felső üres sorában, jobbra, 3 px-szel lejjebb; másolás után 2 mp-ig olív pipa; a vágólapkezelés a `share.js` mintája, tartalékkal; JS nélkül rejtve
 - Leporello: világosban lap, csíkok nélkül; sötétben csak a lyukasztott szél; 14 px-es szélsáv, a lyukak és a perforáció a szövegen kívül; a lyukak egy 24 px-es sorlépésen; világosban halványak, így maradnak
-- Tollvonalak: a fejléc alatt, az elválasztó, a link-aláhúzás; finom, alig hullámzó, nem pixeles, nem lóg ki; az aláhúzás csempéje kb. 600 px; JS-es rajzolás nincs
+- Tollvonalak: a fejléc alatt és az elválasztó; finom, alig hullámzó, nem pixeles, nem lóg ki; JS-es rajzolás nincs
 - Dobozok (callout): egyenes, vékony, éppen csak észrevehető keret, a cím alatt egyenes halvány vonal; a Research megőrzi a mostanit, csak erre hasonlítson
 - A cookie-sáv önálló doboz
 - A tagek maradnak a mostani stílusban
@@ -204,6 +204,7 @@ A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel h�
 - Tinta a szövegen (2026-12-15): a szöveg mindenhol olvasható legyen
 - Tollkeret a dobozokon (2026-12-15): Chrome-ban szakadt, Firefoxban nem látszott
 - Margójegyzet (2026-12-14)
+- Tollvonás a linkek alatt (2026-12-15): rövid linkeken nehéz, listában zsúfolt; a linkek aláhúzás nélkül maradnak
 
 ### Lépések
 Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés előtt egy mondat arról, mi változhat; a `diff.sh` kimenetét ezzel vetjük össze, és az elvárás meg az eredmény a commit üzenetébe kerül (például `expected: dark only / got: dark 37, light 0; beh PASS`). (2026-12-15)
@@ -213,7 +214,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 4. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal, csak DIFF, méret nem; nyomtatás 0; beh 10/10; a kézi kattintás működik) Másológomb: `code-copy.js` csak kódos oldalon töltődik (`.Page.Store` jel a sablonból)
 - [x] 4b. (2026-12-15; eredmény: changed=0, mert a képeken a blokk zárva van; beh 10/10; kézi próba helyi szerveren rendben: csak ikon, pipa, teljes kulcs, nincs leporello) Az About OpenPGP-kulcsblokkján is csak a másoló ikon legyen, a kódblokkokkal egységesen (2026-12-15)
 - [x] 5. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal képernyőn, nyomtatás 0 a fehér háttér javítása után; beh 10/10) Leporello
-- [ ] 6. Tollvonalak
+- [x] 6. (2026-12-15; eredmény: 144 képernyőkép DIFF, SIZE 0, nyomtatás 0; beh 10/10) Tollvonalak; a link-aláhúzás elvetve (lásd Elvetve)
 - [ ] 7. Halvány callout-keret
 - [ ] 8. Cookie-doboz
 - [ ] 9. Szélesség-próba: hasáb és `/tags/#map`
