@@ -1,15 +1,18 @@
 /* ===== Cookie Notice ===== */
+/* v1.5.0: a standalone box in the bottom-right corner instead of a full-width bar;
+   colours, text and button stay as before */
 .cookie-notice {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: min(22rem, calc(100% - 2rem));
   background: var(--bg-secondary);
-  border-top: 2px solid var(--border-color);
-  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
   z-index: 1000;
   display: none;
-  box-shadow: 0 -4px 12px var(--black-10);
+  box-shadow: 0 4px 12px var(--black-10);
 }
 
 .cookie-notice.show {
@@ -17,19 +20,30 @@
 }
 
 .cookie-content {
-  max-width: 800px;
-  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
 }
 
-.cookie-content p {
+.cookie-content p:not(.cookie-cmd) {
+  text-wrap: pretty;   /* more even line lengths in the narrow box */
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text-primary);
+}
+
+/* terminal line on top, like the $_ panel and the 404 page */
+.cookie-cmd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cookie-cmd .prompt {
+  color: var(--color-olive-text);
 }
 
 .cookie-btn {
@@ -49,14 +63,20 @@
   opacity: 0.9;
 }
 
+/* mobile: anchored on both sides, so the box keeps an even 1rem margin whatever its width */
 @media (max-width: 768px) {
+  .cookie-notice {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+  }
+
   .cookie-content {
-    flex-direction: column;
     text-align: center;
   }
-  
-  .cookie-btn {
-    width: 100%;
+
+  .cookie-cmd {
+    text-align: left;
   }
 }
-

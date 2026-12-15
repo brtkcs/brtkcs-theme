@@ -216,7 +216,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 5. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal képernyőn, nyomtatás 0 a fehér háttér javítása után; beh 10/10) Leporello
 - [x] 6. (2026-12-15; eredmény: 144 képernyőkép DIFF, SIZE 0, nyomtatás 0; beh 10/10) Tollvonalak; a link-aláhúzás elvetve (lásd Elvetve)
 - [x] 7. (2026-12-15; eredmény: 8 kép változott, csak a research-cikk, calloutonként −2 px, Chrome mobilon −180 px átrendeződött tördelés miatt; nyomtatás 0; beh 10/10) Halvány callout-keret: általános: vékony halvány keret a belső gyűrű helyett, belső térköz, halványabb árnyék; research: csak a keret, 1 px, a saját színe félerősséggel. Az „egyenes” nem szögletes sarkot jelent, a lekerekítés marad (döntés, 2026-12-15); a research-cím alá nem kerül vonal (döntés, 2026-12-15)
-- [ ] 8. Cookie-doboz
+- [x] 8. (2026-12-15; eredmény: changed=0, mert a képeken a cookie el van fogadva; beh 10/10, „cookie notice” PASS; kézi próba helyi szerveren rendben, asztali és mobil, világos és sötét) Cookie-doboz: doboz a jobb alsó sarokban, felül terminálos sor (`~/brtkcs $ cat cookies.txt`), mobilon mindkét oldalról 1 rem-re rögzítve; a magyar szövegben a névelők után nem törő szóköz
 - [ ] 9. Szélesség-próba: hasáb és `/tags/#map`
 - [ ] 9b. A sötét bézs (`#f5f1e8`, Versek; világosabb az új szövegnél) és az OG-kép zöldje (`#a8c830`, `og-image.html`): egyelőre maradnak, a munka java után visszatérünk rájuk (2026-12-15)
 - [ ] 10. Kiadás: `CHANGELOG.md` v1.5.0, címke
