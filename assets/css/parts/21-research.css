@@ -48,3 +48,15 @@
 [data-theme="dark"] .nav-link[data-section="research"]::after {
   background: var(--text-secondary);
 }
+
+/* v1.5.0, screen only: the research look stays (background, ▶, mono), with the new frame:
+   1px, the accent at half strength */
+@media screen {
+  .section-research .callout {
+    border: 1px solid color-mix(in srgb, var(--callout-accent, var(--accent)) 50%, transparent);
+  }
+  /* the shadow stays as before (the generic faint frame in 20-callouts.css would replace it) */
+  .section-research .callout { box-shadow: inset 0 0 0 1px var(--border-color), 0 2px 6px var(--black-08); }
+  [data-theme="dark"] .section-research .callout { box-shadow: inset 0 0 0 1px var(--white-10), 0 2px 6px var(--black-30); }
+  .section-research .callout-quote { border-style: dashed; }
+}

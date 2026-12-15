@@ -215,7 +215,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 4b. (2026-12-15; eredmény: changed=0, mert a képeken a blokk zárva van; beh 10/10; kézi próba helyi szerveren rendben: csak ikon, pipa, teljes kulcs, nincs leporello) Az About OpenPGP-kulcsblokkján is csak a másoló ikon legyen, a kódblokkokkal egységesen (2026-12-15)
 - [x] 5. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal képernyőn, nyomtatás 0 a fehér háttér javítása után; beh 10/10) Leporello
 - [x] 6. (2026-12-15; eredmény: 144 képernyőkép DIFF, SIZE 0, nyomtatás 0; beh 10/10) Tollvonalak; a link-aláhúzás elvetve (lásd Elvetve)
-- [ ] 7. Halvány callout-keret
+- [x] 7. (2026-12-15; eredmény: 8 kép változott, csak a research-cikk, calloutonként −2 px, Chrome mobilon −180 px átrendeződött tördelés miatt; nyomtatás 0; beh 10/10) Halvány callout-keret: általános: vékony halvány keret a belső gyűrű helyett, belső térköz, halványabb árnyék; research: csak a keret, 1 px, a saját színe félerősséggel. Az „egyenes” nem szögletes sarkot jelent, a lekerekítés marad (döntés, 2026-12-15); a research-cím alá nem kerül vonal (döntés, 2026-12-15)
 - [ ] 8. Cookie-doboz
 - [ ] 9. Szélesség-próba: hasáb és `/tags/#map`
 - [ ] 9b. A sötét bézs (`#f5f1e8`, Versek; világosabb az új szövegnél) és az OG-kép zöldje (`#a8c830`, `og-image.html`): egyelőre maradnak, a munka java után visszatérünk rájuk (2026-12-15)
