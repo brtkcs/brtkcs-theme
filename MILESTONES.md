@@ -206,8 +206,8 @@ A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel h�
 - Margójegyzet (2026-12-14)
 
 ### Lépések
-Lépésenként egy elem, utána `tools/check` és új alapkép.
-- [ ] 1. Firefox-képek a `tools/check`-be
+Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés előtt egy mondat arról, mi változhat; a `diff.sh` kimenetét ezzel vetjük össze, és az elvárás meg az eredmény a commit üzenetébe kerül (például `expected: dark only / got: dark 37, light 0; beh PASS`). (2026-12-15)
+- [x] 1. Ellenőrzés (2026-12-15; eredmény: Chrome 74 változatlan, Firefox 74 új; a „code fits” 15 kódos oldalból 18 találattal FAIL, ezt a 3. lépés javítja): Firefox-képek a `tools/check`-be; egy új próba a `beh.js`-ben: egyik kódblokk sem szélesebb a látható sávnál, mobilon sem. Kontraszt-szkript és másológomb-próba nincs: a kontrasztot a paletta változásakor számoljuk újra, a gombot kézzel nézzük
 - [ ] 2. Sötét paletta, a halvány árnyalatokkal (`--lime-15`, `--coral-15`, `--violet-15`) és a PGP-blokk fix színével
 - [ ] 3. Kódblokk: sablon, színek, tördelés, függő behúzás; előbb ellenőrizni, hogy a sablon a site beállítása nélkül is kikapcsolja a HTML-be írt színeket
 - [ ] 4. Másológomb
