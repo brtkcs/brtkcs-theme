@@ -131,3 +131,20 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
 .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sh, .chroma .se, .chroma .nv, .chroma .vg { color: var(--color-olive-text); }  /* strings, variables */
 .chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo { color: var(--color-rust); }  /* numbers */
 
+
+/* Copy button (v1.5.0): an icon in the block's empty top margin, a tick for 2 s after copying */
+.content-body .code-block { position: relative; }
+.content-body .code-copy {
+  position: absolute; top: 3px; right: 0.75rem; z-index: 1;
+  height: 1.5rem; padding: 0 0.5rem;
+  display: flex; align-items: center;
+  border: 0; background: none; cursor: pointer;
+  color: var(--text-secondary); opacity: 0.7;
+}
+.content-body .code-copy[hidden] { display: none; }
+.content-body .code-copy:hover,
+.content-body .code-copy:focus-visible { opacity: 1; color: var(--text-primary); }
+.content-body .code-copy .i-done { display: none; color: var(--color-olive-text); }
+.content-body .code-copy.done { opacity: 1; }
+.content-body .code-copy.done .i-copy { display: none; }
+.content-body .code-copy.done .i-done { display: block; }

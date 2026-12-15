@@ -210,7 +210,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 1. Ellenőrzés (2026-12-15; eredmény: Chrome 74 változatlan, Firefox 74 új; a „code fits” 15 kódos oldalból 18 találattal FAIL, ezt a 3. lépés javítja): Firefox-képek a `tools/check`-be; egy új próba a `beh.js`-ben: egyik kódblokk sem szélesebb a látható sávnál, mobilon sem. Kontraszt-szkript és másológomb-próba nincs: a kontrasztot a paletta változásakor számoljuk újra, a gombot kézzel nézzük
 - [x] 2. (2026-12-15; eredmény: 72 sötét kép változott, világos és nyomtatási 0; beh 9/10, „code fits” FAIL a 3. lépésig) Sötét paletta, a halvány árnyalatokkal (`--lime-15`, `--coral-15`, `--violet-15`) és a PGP-blokk fix színével
 - [x] 3. (2026-12-15; eredmény: 18 kép változott, mind a két kódos oldal és a kódos nyomtatás; beh 10/10, „code fits” PASS) Kódblokk: sablon, színek, tördelés, függő behúzás; a sablon a site `noClasses = true` beállítása mellett is osztályokat ad (ellenőrizve); világos kódháttér `#EFEBE2` (`--code-bg`), mert a `#D7D4CD`-n a rozsda 4,4:1 volt
-- [ ] 4. Másológomb
+- [x] 4. (2026-12-15; eredmény: 16 kép változott, csak a két kódos oldal, csak DIFF, méret nem; nyomtatás 0; beh 10/10; a kézi kattintás még nincs kipróbálva) Másológomb: `code-copy.js` csak kódos oldalon töltődik (`.Page.Store` jel a sablonból)
 - [ ] 5. Leporello
 - [ ] 6. Tollvonalak
 - [ ] 7. Halvány callout-keret

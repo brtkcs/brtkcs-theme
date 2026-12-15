@@ -164,6 +164,8 @@
   }
 
   /* A kódblokkon belüli code ne kapjon saját keretet (függőleges vonalkák a sorok szélén) */
+  .code-copy { display: none !important; }
+
   pre code {
     border: none !important;
     padding: 0;

@@ -3,5 +3,10 @@
   one .line per source line (needed for the hanging indent of wrapped lines) and the
   syntax colours from the theme palette (assets/css/parts/04-content.css), whatever the
   site's markup.highlight.noClasses says. Fence options ({hl_lines=2} etc.) pass through.
+  The copy button stays hidden without JS; the page is marked so baseof.html loads code-copy.js.
 */ -}}
+{{- .Page.Store.Set "codeCopy" true -}}
+<div class="code-block">
+<button type="button" class="code-copy" aria-label="{{ i18n "code_copy" }}" data-done="{{ i18n "code_copied" }}" hidden><svg class="i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-done" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
 {{- transform.Highlight .Inner (.Type | default "text") (merge .Options (dict "noClasses" false)) -}}
+</div>
