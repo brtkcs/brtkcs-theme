@@ -1,0 +1,7 @@
+{{- /*
+  Every fenced code block, with or without a language, through Hugo's highlighter with CSS classes:
+  one .line per source line (needed for the hanging indent of wrapped lines) and the
+  syntax colours from the theme palette (assets/css/parts/04-content.css), whatever the
+  site's markup.highlight.noClasses says. Fence options ({hl_lines=2} etc.) pass through.
+*/ -}}
+{{- transform.Highlight .Inner (.Type | default "text") (merge .Options (dict "noClasses" false)) -}}

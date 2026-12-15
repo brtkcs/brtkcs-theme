@@ -12,6 +12,8 @@
   /* Light mode */
   --bg-primary: #FAF8F4;
   --bg-secondary: var(--color-beige);
+  /* code blocks: lighter than bg-secondary, so olive and rust stay above 4.5:1 (5.7 and 5.5) */
+  --code-bg: #EFEBE2;
   --text-primary: var(--color-near-black);
   --text-secondary: var(--color-dark-brown);
   --border-color: rgba(67, 60, 34, 0.2);
@@ -33,6 +35,7 @@
 [data-theme="dark"] {
   --bg-primary: #0F1011;
   --bg-secondary: #171816;
+  --code-bg: var(--bg-secondary);
   --text-primary: #DAD5C7;
   --text-secondary: #A29D95;
   --border-color: rgba(218, 213, 199, 0.15);
