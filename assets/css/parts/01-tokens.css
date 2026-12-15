@@ -80,6 +80,9 @@
   --brown-45: rgba(67, 60, 34, 0.45);
   --cream-08: rgba(245, 241, 232, 0.08);
   --cream-35: rgba(245, 241, 232, 0.35);
+  /* sand = the dark-mode text #DAD5C7; used by the leporello edge in dark mode */
+  --sand-12: rgba(218, 213, 199, 0.12);
+  --sand-22: rgba(218, 213, 199, 0.22);
   /* dark-mode palette tints (the dark accents at 15 %) */
   --lavender-15: rgba(180, 162, 220, 0.15);
   --terracotta-15: rgba(217, 132, 104, 0.15);
