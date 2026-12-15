@@ -1,6 +1,8 @@
-# 🛠️ Werkstatt Theme - Milestones
+# Werkstatt Theme - Milestones
 
-## ✅ v1.1.0 - Elkészült (2026. január)
+Verziók: a kiadott verziók egyetlen helye a `CHANGELOG.md` (angolul, Keep a Changelog, SemVer); ez a fájl a tervet tartja, a kész munkáról csak hivatkozás marad. Szám: javítás → 1.x.y; új funkció vagy kinézet, a site-on nincs teendő → 1.x.0; a site beállításait vagy tartalmát érintő változás → x.0.0. A címkét Csaba teszi fel, aláírva (`git tag -s`). A régi verziók (1.1.0–1.4.0) magyar leírása lent marad.
+
+## v1.1.0 - Elkészült (2026. január)
 
 ### Alapstruktúra
 - [x] Hugo theme alapok (baseof, head, header, footer)
@@ -29,11 +31,11 @@
 
 ### Dokumentáció
 - [x] README teljes újraírás (telepítési útmutató)
-- [x] Hidden gem elrejtve 🥚
+- [x] Hidden gem elrejtve
 
 ---
 
-## ✅ v1.2.0 - Elkészült (2026. február)
+## v1.2.0 - Elkészült (2026. február)
 
 ### Refactor
 - [x] `posztok` → `source` átnevezés (layout, CSS, permalink, publi.sh)
@@ -43,13 +45,13 @@
 ### Új funkciók
 - [x] Transcript panel podcast epizódokhoz (SRT fájl alapú, `<details>`)
 - [x] OG meta tagek (Open Graph + Twitter Card, dinamikus)
-- [x] i18n — hu/en/de fordítások (yaml + JS nyelvváltó a headerben)
-- [x] 404 oldal — terminál stílusú, dark/light módban
-- [x] Print CSS — tiszta nyomtatás, forrás jelölés alul
+- [x] i18n: hu/en/de fordítások (yaml + JS nyelvváltó a headerben)
+- [x] 404 oldal: terminál stílusú, dark/light módban
+- [x] Print CSS: tiszta nyomtatás, forrás jelölés alul
 
 ---
 
-## ✅ v1.3.0 - Elkészült (2026. november)
+## v1.3.0 - Elkészült (2026. november)
 
 ### Podcast (Werkstatt Napló)
 - [x] RSS sablon a helyén (`layouts/podcast/rss.xml`), enclosure `length`-szel
@@ -73,7 +75,9 @@
 
 ---
 
-## 🚀 Jövőbeni fejlesztések
+## v1.4.0 - Elkészült (2026. november–december)
+
+A 2026-12-13-i kiadás angol összefoglalója a `CHANGELOG.md`-ben; az azóta készült javítások ott az `[Unreleased]` alatt.
 
 ### Terminál
 A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden új elem előbb azt kérdezi: hogyan mondaná ezt egy terminál?
@@ -98,7 +102,6 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
   - a nyelvjelző csak akkor látszik, ha van másik nyelvű változat; a téma-kapcsoló és a desktopos menü marad
 - [x] Nyomtatás mint `cat`: a cikk tetején `~/brtkcs/<szekció> $ cat <slug>.md`, a végén a teljes cím
 - [x] OG kép: terminál stílusú, build közben generált (Hugo images.Text, IBM Plex Mono TTF), kivonat a leírásban
-- [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
 
 ### Javítandó
 - [x] Tag-oldalak: a `/tags/x/` a `taxonomy.html`-lel renderelődött (Hugo 0.146+ template-rendszer); `term.html` és `taxonomy.html` a `layouts/` gyökerében
@@ -128,7 +131,6 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - [x] Főoldali díszvonalak (2026-12-13): az első jelmondatsor közepén (`top: 3rem`), rámutatáskor sem ugranak
 
 ### Funkciók
-- [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
 - [x] Olvasási idő kijelzés a prózai szekciókban (Források, Research, Filozófia); versnél és podcastnál nem kell, ott a hossz a mérvadó
 - [x] Navigációs gombok (időrendi következő/előző), egy sorban a megosztás gombbal; mobilon cím nélkül
 - [x] Mind-map: tag-térkép a `/tags/` oldalon (Felhő / Térkép), saját JS, csak tagek és cikkek
@@ -153,15 +155,6 @@ A site iránya (2026-11-29 óta): a felület parancssorként viselkedik. Minden 
 - [x] `posztok`-maradványok (2026-12-13): a forrás-cikk osztálya `section-source` (a tagek olívak); a menü `data-section`-je a menü `identifier`-e a nyelvfüggő név helyett, így a Források aláhúzása olív, és en/de nyelven sem vész el; a Versek aláhúzása világosban halvány sötétbarna
 - [x] Villanás lapváltáskor Firefoxban/Zenben, sötét módban (2026-12-13): a téma a `<body>` végén állt be, a Firefox előbb a világos oldalt rajzolta ki, és a `body` 0,3 s-os háttér-áttűnése minden betöltéskor fehérből sötétbe halványított; a téma most a `<head>` elején, az első kirajzolás előtt áll be. Mérés: Playwright Firefox videó, képkockánkénti fényerő; előtte 5/5 lapváltásnál ~215-ös villanás, utána 0 (a Chrome a köztes kirajzolást elrejti, ott nem látszott)
 - Mobilon egyszer elcsúszott fejléc (2026-12-13): Playwrighttal nem reprodukálható (sima és azonnali görgetés, a fejléc teteje 0 px), a kód mobilon nem mozgatja; képkészítési hibának tekintve lezárva
-- [ ] Papír és terminál (2026-12-14, ötletelés egy scratchpad-próbaoldalon): a felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel készült hatással; a színek alapvetően maradnak, finomítással
-  - papírszemcse a háttéren, tintaszerű Mono szöveg, tollal húzott vonalak és keretek (simán, csak picit, véletlenszerűen elcsúszva; nem pixeles, nem lóg ki)
-  - leporelló a kódblokkon: világosban csíkos lap lyukasztott széllel; sötétben csak a lyukasztott szél, külön lap és csík nélkül
-  - tollkeretet minden doboz kap; a Research megőrzi a mostanit, csak erre hasonlítson
-  - a cookie-sáv önálló doboz lesz
-  - a tagek pecsétek, a cikk elején és az összesítő oldalon (`/tags/`): halvány kopás, foltok nélkül; egységesen enyhén dőlnek (-1°)
-  - margójegyzet nem kell
-  - sötét mód: hasonlítson a világosra, legyen kíméletesebb a szemnek a mostaninál; alap `#0F1011`, szöveg `#DAD5C7`, kiemelők olív `#B4BA5C`, rozsda `#D98468`, lila `#B4A2DC`
-  - próbaoldal: site repó `tools/paper-terminal/index.html`
 - [x] Print CSS finomhangolás: nincs üres első oldal (az `article` oldaltörés-tiltása helyett csak a rövid blokkoké), a kódblokkban nincs belső keret, a mini-map nem nyomtatódik, a cím alatt egy vonal, a versek sorai nem duplázódnak
 
 ### Kódszerkezet (2026-12-13)
@@ -178,8 +171,59 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 ### Kifelé (2026-12-13)
 - [x] A téma `hugo.toml`-ja csak témaszintű beállítás (`module.hugoVersion` min 0.158.0 a `.Site.Language.Locale` miatt, nem extended; az első CI-futás a tévesen becsült 0.146.0-n bukott el); a régi site-másolat (menü, `baseURL`, analitika) kikerült, a brtkcs.com kimenete változatlan
 - [x] `exampleSite/`: angol alapnyelvű mintasite egy magyar oldallal, minden szekcióval és a téma által olvasott mezőkkel; fordítás a téma gyökeréből: `hugo -s exampleSite --themesDir ../..`
+- [x] CI (2026-12-13): GitHub Actions, `.github/workflows/build.yml`; a mintasite-ot 0.158.0-s és 0.164.0-s Hugóval fordítja, `--panicOnWarning`-gal, root nélkül
+- [x] README angolul, a mai állapotra javítva (a sötét mód kézi kapcsoló, nem automatikus; a `#191202` a világos szövegszín, nem a sötét háttér); a fix brtkcs-részek külön szakaszban
+
+---
+
+## v1.5.0 - Cél: papír és terminál
+
+A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel húzott hatással; a színek alapvetően maradnak, finomítással (2026-12-14). Próbaoldal: site repó `tools/paper-terminal/index.html`; képek a `snap.sh`-val (Chrome és Firefox; a WebKit Fedorán hiányzó rendszerkönyvtárak miatt nem indul).
+
+### Cél és elvek (2026-12-15)
+- tiszta, olvasható, jól kinéző oldal; az oldal és a `/tags/#map` ne legyen ennyire szűk
+- a téma nem lesz nehéz; a színek és az olvashatóság mindenhol rendben, sőt nagyszerű
+- a lehető legegyszerűbb megoldás, a lehető legnagyobb hatással; ez az egész témára érvényes
+- a site-on semmit nem kell átírni, különben nem v1.5.0
+
+### Elfogadott dizájn
+- Sötét mód: hasonlít a világosra, kíméletesebb a szemnek; alap `#0F1011`, szöveg `#DAD5C7`, másodlagos `#A29D95`, kiemelők olív `#B4BA5C`, rozsda `#D98468`, lila `#B4A2DC`. Kontraszt `#0F1011` alapon: szöveg 13,0, másodlagos 7,1, olív 9,2, rozsda 6,8, lila 8,3:1
+- Kódblokk: nincs oldalra görgetés, minden kifér a látható sávba; egysoros `render-codeblock.html` (`transform.Highlight`, `noClasses` kikapcsolva), így minden blokk soronként tagolt, nyelv nélkül is; a megtört sor 2 karakterrel beljebb folytatódik; a kötőjel utáni törés marad
+  - kódszínek a palettából: megjegyzés másodlagos szín, kulcsszó és beépített parancs lila, szöveg és változó olív, szám rozsda, a többi szövegszín; kontraszt a világos lapon (`#EFEBE2`): szöveg 15,6, megjegyzés 9,3, olív 5,7, rozsda 5,5, lila 12,5:1
+- Másológomb: csak ikon a kódblokk felső üres sorában, jobbra, 3 px-szel lejjebb; másolás után 2 mp-ig olív pipa; a vágólapkezelés a `share.js` mintája, tartalékkal; JS nélkül rejtve
+- Leporello: világosban lap, csíkok nélkül; sötétben csak a lyukasztott szél; 14 px-es szélsáv, a lyukak és a perforáció a szövegen kívül; a lyukak egy 24 px-es sorlépésen; világosban halványak, így maradnak
+- Tollvonalak: a fejléc alatt, az elválasztó, a link-aláhúzás; finom, alig hullámzó, nem pixeles, nem lóg ki; az aláhúzás csempéje kb. 600 px; JS-es rajzolás nincs
+- Dobozok (callout): egyenes, vékony, éppen csak észrevehető keret, a cím alatt egyenes halvány vonal; a Research megőrzi a mostanit, csak erre hasonlítson
+- A cookie-sáv önálló doboz
+- A tagek maradnak a mostani stílusban
+- A papír-hatások (tollvonal, leporello) állandóak, nincs rájuk kapcsoló
+
+### Elvetve
+- Pecsét tagek (2026-12-15)
+- Papírszemcse (2026-12-15): képen nem látszott, csak az alapszínt tolta el
+- Tinta a szövegen (2026-12-15): a szöveg mindenhol olvasható legyen
+- Tollkeret a dobozokon (2026-12-15): Chrome-ban szakadt, Firefoxban nem látszott
+- Margójegyzet (2026-12-14)
+
+### Lépések
+Lépésenként egy elem, utána `tools/check` és új alapkép.
+- [ ] 1. Firefox-képek a `tools/check`-be
+- [ ] 2. Sötét paletta, a halvány árnyalatokkal (`--lime-15`, `--coral-15`, `--violet-15`) és a PGP-blokk fix színével
+- [ ] 3. Kódblokk: sablon, színek, tördelés, függő behúzás; előbb ellenőrizni, hogy a sablon a site beállítása nélkül is kikapcsolja a HTML-be írt színeket
+- [ ] 4. Másológomb
+- [ ] 5. Leporello
+- [ ] 6. Tollvonalak
+- [ ] 7. Halvány callout-keret
+- [ ] 8. Cookie-doboz
+- [ ] 9. Szélesség-próba: hasáb és `/tags/#map`
+- [ ] 10. Kiadás: `CHANGELOG.md` v1.5.0, címke
+
+---
+
+## v2.0.0 - Beállítható téma
+
 - [x] Döntés (2026-12-14): bárki által beállítható lesz, paraméterekkel és semleges alapértékkel a témában; a brtkcs.com a saját értékeit a site `hugo.toml`-jában (és `i18n`-jében) adja meg, ugyanazt a témát használva
-- [ ] A fixen beépített részek kivezetése paraméterbe; a demo oldal és a themes.gohugo.io-beküldés (`theme.toml`, `images/screenshot.png` és `tn.png`) a dizájnmunka után. A mintasite szerint fixen beépítve:
+- [ ] A fixen beépített részek kivezetése paraméterbe. A mintasite szerint fixen beépítve:
   - a logó mindig `~/brtkcs`
   - a podcast „hamarosan” doboza a Tinnitus Naplóra mutat
   - az About adatok nélkül is kirajzolja a tanúsítványgaléria üres címsorait
@@ -187,13 +231,17 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
   - a lábléc licence fixen `CC BY-NC-SA 4.0`
   - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
   - a `menu_about`-nak nincs fordítása
-- [x] A filozófia-cikk mottójának (epigraph) doboza dupla keretes volt: az általános idézet árnyék-kerete (`box-shadow: inset`) a mottón belül is megjelent; `.content-body .epigraph blockquote` kikapcsolja, sötét módban is
-- [x] CI (2026-12-13): GitHub Actions, `.github/workflows/build.yml`; a mintasite-ot 0.158.0-s és 0.164.0-s Hugóval fordítja, `--panicOnWarning`-gal, root nélkül
-- [x] README angolul, a mai állapotra javítva (a sötét mód kézi kapcsoló, nem automatikus; a `#191202` a világos szövegszín, nem a sötét háttér); a fix brtkcs-részek külön szakaszban
-- [x] A Research menü-aláhúzása sötét módban `--text-secondary` (a sötétbarna fekete alapon alig látszott), mint a főoldali kártya vonala
+- [ ] Demo oldal
+- [ ] themes.gohugo.io-beküldés: `theme.toml`, `images/screenshot.png` (legalább 1500×1000) és `tn.png` (legalább 900×600), PR a hugoThemesSiteBuilder `themes.txt`-jébe
 
-### Megjegyzés
-- Komment rendszer **nem tervezett** — visszajelzés Bluesky / Mastodon megosztáson keresztül
+---
+
+## Nyitott, a verzióktól függetlenül
+- [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
+- [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
+
+## Megjegyzés
+- Komment rendszer **nem tervezett**: visszajelzés Bluesky / Mastodon megosztáson keresztül
 - Olvasási folyamatjelző **elvetve** (2026-11-29): valós hiányt nem pótol, csak új JS és fejlécelem lenne
 
 ---
