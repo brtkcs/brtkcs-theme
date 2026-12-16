@@ -236,6 +236,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
   - a lábléc licence fixen `CC BY-NC-SA 4.0`
   - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
   - a `menu_about`-nak nincs fordítása
+  - a megosztási kép (`og-image.html`) szövegei: `@brtkcs`, `~/werkstatt $ _`, `brtkcs.com`. Megoldás (döntés, 2026-12-16): a `@név` a `params.author`-ból (ha nincs, a sor kimarad), a domain a `baseURL`-ből, a prompt a logó-beállításból (ha nincs, csak `$ _`); a színek és az `og-base.png` a téma sajátjai maradnak, új paraméter nincs; más keret a site saját `assets/images/og-base.png`-jével, ezt a README-be leírni. A brtkcs.com képe pixelre azonos marad.
 - [ ] Demo oldal
 - [ ] themes.gohugo.io-beküldés: `theme.toml`, `images/screenshot.png` (legalább 1500×1000) és `tn.png` (legalább 900×600), PR a hugoThemesSiteBuilder `themes.txt`-jébe
 
