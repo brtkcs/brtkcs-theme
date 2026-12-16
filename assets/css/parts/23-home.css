@@ -127,9 +127,10 @@
   padding: 0 2rem 4rem;
 }
 
+/* v1.5.0: two columns (at 115% text three left about 265px per card, titles broke into one or two words a line) */
 .home-wrapper .section-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
   gap: 3rem;
 }
 
@@ -138,11 +139,10 @@
   border-radius: 8px;
   padding: 2rem;
   background: var(--bg-secondary);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease;
 }
 
 .home-wrapper .home-section:hover {
-  transform: translateY(-4px);
   box-shadow: 0 8px 24px var(--black-10);
 }
 
