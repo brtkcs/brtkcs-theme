@@ -221,7 +221,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 9c. (2026-12-16; eredmény: asztali gépen azonos a két oszlopos próbával, mobil 0 változás) Két oszlop (döntés), a kártya rámutatáskor nem mozdul, csak az árnyék marad (döntés). Eredetileg: Főoldali kártyák: nagyobb betűnél a négy keskeny kártyában a címek soronként egy-két szóra törnek; például három kártya egy sorban (2026-12-16)
 - [x] 9d. (2026-12-16; a 9. lépés 960 px-es, legfeljebb 720 px magas doboza után asztali gépen a gráf kitölti a dobozt, `tag-map.js`-módosítás nem kellett) Térkép: a gráf nem tölti ki a dobozt, kis csomó a közepén; a `tag-map.js` igazítsa a doboz méretéhez (2026-12-16)
 - [x] 9b. (2026-12-16; a sötét Versek-szín a szöveg színe `#DAD5C7` (döntés); az OG-kép az új olívra vált, alapképpel együtt, és új elrendezést kap: `@brtkcs` a fejlécsávban, szekció és dátum, `$ cat …`, cím, lent `~/werkstatt $ _` és `brtkcs.com` (döntés); a bézs képellenőrzése a kiadás előtti teljes képsorra marad) A sötét bézs (`#f5f1e8`, Versek; világosabb az új szövegnél) és az OG-kép zöldje (`#a8c830`, `og-image.html`): egyelőre maradnak, a munka java után visszatérünk rájuk (2026-12-15)
-- [ ] 10. Kiadás: `CHANGELOG.md` v1.5.0, címke; előtte teljes képsor a `base9`-hez képest (a 115% mobilon szűkítheti a rácsokat, a `step9` teljes futása félbemaradt) (2026-12-16)
+- [x] 10. (2026-12-16; teljes képsor `v150`: a research-oldalak mobilon kilógtak, javítva (`fix10`); beh 10/10) Kiadás: `CHANGELOG.md` v1.5.0, címke; előtte teljes képsor a `base9`-hez képest (a 115% mobilon szűkítheti a rácsokat, a `step9` teljes futása félbemaradt) (2026-12-16)
 
 ---
 
