@@ -90,9 +90,9 @@
 
 /* Dark: dark-brown text was unreadable; beige text like the other sections' own colour */
 [data-theme="dark"] .section-versek .tag {
-  background: var(--cream-08);
+  background: var(--sand-08);
   color: var(--color-beige);
-  border-color: var(--cream-35);
+  border-color: var(--sand-35);
 }
 [data-theme="dark"] .section-versek .tag:hover {
   background: var(--color-beige);
