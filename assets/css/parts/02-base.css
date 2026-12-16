@@ -27,3 +27,9 @@ body {
   min-height: 100vh;
 }
 
+/* a single word longer than the line (e.g. a long Hungarian compound at 115% on mobile)
+   breaks instead of pushing the page sideways; other headings are unchanged */
+h1, h2, h3, h4 {
+  overflow-wrap: break-word;
+}
+

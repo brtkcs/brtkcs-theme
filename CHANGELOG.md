@@ -25,6 +25,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 ### Fixed
 
 - Home cards: with large text the date overflowed the card; it now drops below the title.
+- Headings: a single word longer than the line breaks instead of pushing the page sideways (research pages overflowed on mobile at 115%).
 - Dark mode: the research menu underline was dark brown on black.
 - Philosophy epigraph showed a second frame inside its box.
 
