@@ -219,7 +219,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [x] 8. (2026-12-15; eredmény: changed=0, mert a képeken a cookie el van fogadva; beh 10/10, „cookie notice” PASS; kézi próba helyi szerveren rendben, asztali és mobil, világos és sötét) Cookie-doboz: doboz a jobb alsó sarokban, felül terminálos sor (`~/brtkcs $ cat cookies.txt`), mobilon mindkét oldalról 1 rem-re rögzítve; a magyar szövegben a névelők után nem törő szóköz
 - [x] 9. (2026-12-16; eredmény: a 115%-os próbával azonos, kivéve a várt mobil főoldalt és mobil térképet; nyomtatás 0 a `base9`-hez képest; beh 10/10; a mobil About üres tanúsítványai a lusta képbetöltés időzítése, a lépés nem érintette) Betűméret és szélesség (döntés, 2026-12-16: 115%, a hasáb vele arányosan 759 px; a `/tags` oldal 960 px, a térkép legfeljebb 720 px magas)
 - [x] 9c. (2026-12-16; eredmény: asztali gépen azonos a két oszlopos próbával, mobil 0 változás) Két oszlop (döntés), a kártya rámutatáskor nem mozdul, csak az árnyék marad (döntés). Eredetileg: Főoldali kártyák: nagyobb betűnél a négy keskeny kártyában a címek soronként egy-két szóra törnek; például három kártya egy sorban (2026-12-16)
-- [ ] 9d. Térkép: a gráf nem tölti ki a dobozt, kis csomó a közepén; a `tag-map.js` igazítsa a doboz méretéhez (2026-12-16)
+- [x] 9d. (2026-12-16; a 9. lépés 960 px-es, legfeljebb 720 px magas doboza után asztali gépen a gráf kitölti a dobozt, `tag-map.js`-módosítás nem kellett) Térkép: a gráf nem tölti ki a dobozt, kis csomó a közepén; a `tag-map.js` igazítsa a doboz méretéhez (2026-12-16)
 - [ ] 9b. A sötét bézs (`#f5f1e8`, Versek; világosabb az új szövegnél) és az OG-kép zöldje (`#a8c830`, `og-image.html`): egyelőre maradnak, a munka java után visszatérünk rájuk (2026-12-15)
 - [ ] 10. Kiadás: `CHANGELOG.md` v1.5.0, címke; előtte teljes képsor a `base9`-hez képest (a 115% mobilon szűkítheti a rácsokat, a `step9` teljes futása félbemaradt) (2026-12-16)
 
@@ -244,6 +244,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 ## Nyitott, a verzióktól függetlenül
 - [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
 - [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
+- [ ] Mobil térkép (`/tags/#map`): 360 px-es dobozban a címkék egymásra csúsznak, csak két ujjas nagyítással olvasható (a 9. lépés előtt is így volt); jobb ötlet kell, mint az alapból nagyítva induló nézet (2026-12-16)
 
 ## Megjegyzés
 - Komment rendszer **nem tervezett**: visszajelzés Bluesky / Mastodon megosztáson keresztül
