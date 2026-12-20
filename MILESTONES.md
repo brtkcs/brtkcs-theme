@@ -247,7 +247,6 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 - [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
 - [ ] Mobil térkép (`/tags/#map`): 360 px-es dobozban a címkék egymásra csúsznak, csak két ujjas nagyítással olvasható (a 9. lépés előtt is így volt); jobb ötlet kell, mint az alapból nagyítva induló nézet (2026-12-16)
 - [ ] „Nikotinalternatívák” cím mobilon kötőjel nélkül törik („Nikotinalternat / ívák”); ha zavar: `&shy;` a címbe a vaultban, előtte kipróbálni a megosztási képen és a keresésben (2026-12-16)
-- [ ] `tools/check` (site repó): látható haladás futás közben, hogy hol tart éppen a képsor és a viselkedéspróba (2026-12-20)
 
 ## Megjegyzés
 - Komment rendszer **nem tervezett**: visszajelzés Bluesky / Mastodon megosztáson keresztül
