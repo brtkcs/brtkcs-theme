@@ -8,7 +8,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ### Added
 
-- Harbor profile: `params.social.harbor` puts an invisible `<link rel="me">` in the head of every page.
+- Harbor profile: `params.social.harbor` adds a lighthouse icon to the footer and an invisible `<link rel="me">` to the head of every page.
 
 ## [1.5.0] - 2026-12-16
 

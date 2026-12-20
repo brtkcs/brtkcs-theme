@@ -33,6 +33,13 @@
               </svg>
             </a>
           {{ end }}
+          {{ with .harbor }}
+            <a href="{{ . }}" target="_blank" rel="noopener me" aria-label="Harbor">
+              <svg width="20" height="20" viewBox="19 35 218 218" fill="currentColor">
+                <path fill-rule="evenodd" d="M128 35L167 62V71H152V105H166V118H155L158.5 147C135 150 113 156.5 95 164.5L101 118H90V105H104V71H89V62ZM111 71V105H145V71ZM128 82A5.5 5.5 0 1 1 128 93A5.5 5.5 0 1 1 128 82ZM161 161C136 165 113 171 93 180.5L88 220C112 210 138 203 165 199.5ZM167 213C138 217.5 110 225 86.5 236L84.5 252H171.5Z"/>
+              </svg>
+            </a>
+          {{ end }}
         {{ end }}
       </div>
       
