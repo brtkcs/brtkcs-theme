@@ -33,6 +33,24 @@
   box-shadow: inset 0 0 0 1px var(--white-08), 0 2px 8px var(--black-30);
 }
 
+/* Olive line inside the quote box, with round ends (same as in the Obsidian snippet).
+   Screen only: print has its own left rule. The epigraph keeps its purple edge. */
+@media screen {
+  .content-body blockquote:not(.epigraph *) {
+    position: relative;
+  }
+  .content-body blockquote:not(.epigraph *)::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-olive);
+  }
+}
+
 /* Tables */
 .content-body table {
   width: 100%;

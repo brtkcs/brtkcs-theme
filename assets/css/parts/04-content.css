@@ -108,6 +108,17 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
   font-size: 0.9em;
 }
 
+/* Inline code on a faint olive tint, easier to spot than the neutral grey
+   (same idea as in the Obsidian snippet). Screen only. */
+@media screen {
+  .content-body :not(pre) > code {
+    background: var(--olive-10);
+    padding: 0.05rem 0.25rem;
+    overflow-wrap: break-word;   /* a long unbroken string must not widen the page on mobile */
+  }
+  [data-theme="dark"] .content-body :not(pre) > code { background: var(--olive-light-10); }
+}
+
 /* Code blocks (v1.5.0): no sideways scrolling, long lines wrap inside the block on a
    1.5rem line pitch; render-codeblock.html gives every source line its own .line. */
 .content-body pre {
@@ -122,16 +133,17 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
    Light: a sheet with punched edges. Dark: no sheet, only the punched edges. */
 .content-body .code-block pre {
   --line: 1.5rem;
+  --pad: 0.5rem;   /* narrow margin above and below, no empty line */
   --edge: 14px;
   --hole: radial-gradient(circle, var(--bg-primary) 0 2.6px, transparent 3px);
   --perf: repeating-linear-gradient(to bottom, var(--brown-45) 0 3px, transparent 3px 6px);
-  padding: var(--line) 1rem;
+  padding: var(--pad) 1rem;
   border: solid transparent;
   border-width: 0 var(--edge);
   border-radius: 0;
   background:
-    var(--hole) left 3px top var(--line) / 8px var(--line) repeat-y border-box,
-    var(--hole) right 3px top var(--line) / 8px var(--line) repeat-y border-box,
+    var(--hole) left 3px top var(--pad) / 8px var(--line) repeat-y border-box,
+    var(--hole) right 3px top var(--pad) / 8px var(--line) repeat-y border-box,
     var(--perf) left calc(var(--edge) - 1px) top 0 / 1px 100% no-repeat border-box,
     var(--perf) right calc(var(--edge) - 1px) top 0 / 1px 100% no-repeat border-box,
     var(--code-bg) border-box;
@@ -140,8 +152,8 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
   --hole: radial-gradient(circle, transparent 0 2px, var(--sand-22) 2.3px 2.9px, transparent 3.2px);
   --perf: repeating-linear-gradient(to bottom, var(--sand-12) 0 3px, transparent 3px 6px);
   background:
-    var(--hole) left 3px top var(--line) / 8px var(--line) repeat-y border-box,
-    var(--hole) right 3px top var(--line) / 8px var(--line) repeat-y border-box,
+    var(--hole) left 3px top var(--pad) / 8px var(--line) repeat-y border-box,
+    var(--hole) right 3px top var(--pad) / 8px var(--line) repeat-y border-box,
     var(--perf) left calc(var(--edge) - 1px) top 0 / 1px 100% no-repeat border-box,
     var(--perf) right calc(var(--edge) - 1px) top 0 / 1px 100% no-repeat border-box;
 }
@@ -162,7 +174,7 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
 .chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo { color: var(--color-rust); }  /* numbers */
 
 
-/* Copy button (v1.5.0): an icon in the block's empty top margin, a tick for 2 s after copying */
+/* Copy button: an icon at the end of the first line, which wraps before it; a tick for 2 s after copying */
 .content-body .code-block { position: relative; }
 .content-body .code-copy {
   position: absolute; top: 3px; right: calc(14px + 0.25rem); z-index: 1;   /* inside the leporello edge */
@@ -170,6 +182,10 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
   display: flex; align-items: center;
   border: 0; background: none; cursor: pointer;
   color: var(--text-secondary); opacity: 0.7;
+}
+.content-body .code-block .code-copy { top: 0.5rem; }   /* = --pad; the PGP block keeps 3px */
+@media screen {
+  .content-body .code-block .line:first-child { padding-right: 2rem; }
 }
 .content-body .code-copy[hidden] { display: none; }
 .content-body .code-copy:hover,

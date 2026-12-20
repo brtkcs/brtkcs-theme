@@ -10,6 +10,16 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 - Harbor profile: `params.social.harbor` adds a lighthouse icon to the footer and an invisible `<link rel="me">` to the head of every page.
 
+### Changed
+
+- Quote boxes have an olive line with round ends on the left, on screen. The epigraph keeps its purple edge.
+- Inline code has a faint olive background and less padding, on screen.
+- Code blocks: a narrow margin replaces the empty line above and below the code. The copy button sits at the end of the first line, which wraps before it.
+
+### Fixed
+
+- A long inline code string without spaces wraps instead of widening the page on mobile.
+
 ## [1.5.0] - 2026-12-16
 
 ### Added
