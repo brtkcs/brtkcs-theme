@@ -6,6 +6,10 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ## [Unreleased]
 
+### Added
+
+- Harbor profile: `params.social.harbor` puts an invisible `<link rel="me">` in the head of every page.
+
 ## [1.5.0] - 2026-12-16
 
 ### Added

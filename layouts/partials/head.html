@@ -10,6 +10,7 @@
 {{ if .Description }}{{ $desc = .Description }}{{ else if .IsPage }}{{ with partial "excerpt.html" . }}{{ $desc = . }}{{ end }}{{ end }}
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
+{{ with .Site.Params.social.harbor }}<link rel="me" href="{{ . }}">{{ end }}
 
 <!-- Nyelvi változatok a keresőknek (listaoldalnál csak a tartalommal bíró nyelvek) -->
 {{ $alts := slice }}
