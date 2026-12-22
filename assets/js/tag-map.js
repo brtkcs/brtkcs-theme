@@ -55,6 +55,21 @@
     return { nodes, links, neighbors, index };
   }
 
+  // A feliratok betűje a mérés előtt, a feliratok szövegével: a document.fonts.ready csak a már kért
+  // betűfájlokat várja meg, az ékezetes betűk fájlja (latin-ext: ő, ű) viszont csak a feliratok létrejötte
+  // után kérődik. Firefoxban így a mérés néha még a tartalékbetűvel futott, és más lett az elrendezés.
+  // A rejtett feliratok (cikkek) kimaradnak: azok nem számítanak a mérésben.
+  function loadLabelFonts(texts) {
+    const byFont = new Map();
+    texts.forEach(t => {
+      const cs = getComputedStyle(t);
+      if (cs.display === 'none') return;
+      const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      byFont.set(font, (byFont.get(font) || '') + t.textContent);
+    });
+    return Promise.all([...byFont].map(([font, text]) => document.fonts.load(font, text).catch(() => {})));
+  }
+
   // Ütközési doboz a pont körül: a kör, és ha a felirat látszik (tag), a felirat is.
   // A cikkek címe csak kiemeléskor jelenik meg, ezért ott csak a kör számít.
   // texts[i]: a csomópont felirata, a térkép stílusával megjelenítve (különben a mérés más lenne)
@@ -223,6 +238,7 @@
       labels[i].classList.toggle(name, on);
     }
 
+    await loadLabelFonts(labels.map(lg => lg.firstChild));
     measure(nodes, labels.map(lg => lg.firstChild));
     const sim = makeSim(nodes, links, H / W);
     sim.run();
@@ -326,6 +342,9 @@
       if (done) viewAnim = false; else requestAnimationFrame(stepView);
     }
     function fit(animate) {
+      setView(fitGoal(), animate);
+    }
+    function fitGoal() {
       // A bal alsó súgó sávját kihagyja, hogy ne takarjon pontot
       const hint = [...wrap.querySelectorAll('.tag-map-hint')].find(h => h.offsetHeight);
       const hb = hint ? hint.offsetHeight + 8 : 0;
@@ -341,7 +360,7 @@
         });
         k = Math.min(W / (x1 - x0 + 40), (H - hb) / (y1 - y0 + 40), 2.5);
       }
-      setView({ k, x: -k * (x0 + x1) / 2, y: -k * (y0 + y1) / 2 - hb / 2 }, animate);
+      return { k, x: -k * (x0 + x1) / 2, y: -k * (y0 + y1) / 2 - hb / 2 };
     }
     // A célnézetből számol, így gyors egymás utáni görgetések is pontosan összeadódnak
     function zoomAt(px, py, factor) {
@@ -523,6 +542,19 @@
       gr.addEventListener('blur', () => { armed = null; blur(); });
     });
 
+    // Ha a kezdő nézet a MIN_K alá kicsinyít (mobilon), a pontok és feliratok s-szer nagyobbak, mint a
+    // szimuláció dobozai, és összeérnek: ilyenkor az átfedések feloldása a felnagyított dobozokkal fut újra.
+    // A szétnyomás után a nézet kicsit tovább kicsinyít, ezért pár kör, amíg az s beáll. Asztali gépen s = 1.
+    for (let it = 0, used = 1; it < 3; it++) {
+      const s = Math.max(1, MIN_K / fitGoal().k);
+      if (s <= used * 1.01) break;
+      used = s;
+      const orig = nodes.map(n => n.box);
+      nodes.forEach(n => { n.box = { x0: n.box.x0 * s, x1: n.box.x1 * s, y0: n.box.y0 * s, y1: n.box.y1 * s }; });
+      sim.settle();
+      nodes.forEach((n, i) => { n.box = orig[i]; });
+    }
+
     draw();
     fit();
 
@@ -575,6 +607,7 @@
       probe.appendChild(lg);
       return t;
     });
+    await loadLabelFonts(texts);
     measure(nodes, texts);
     probe.remove();
     makeSim(nodes, links).run();

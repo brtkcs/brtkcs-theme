@@ -20,6 +20,8 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 ### Fixed
 
 - A long inline code string without spaces wraps instead of widening the page on mobile.
+- Tag map on phones: labels no longer touch neighbouring points and labels when the view is zoomed out.
+- Tag map and mini-map: the layout is the same on every load. Firefox sometimes measured the labels before the font for accented letters (ő, ű) had loaded.
 
 ## [1.5.0] - 2026-12-16
 
