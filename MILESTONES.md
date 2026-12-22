@@ -245,7 +245,9 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 ## Nyitott, a verzióktól függetlenül
 - [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
 - [ ] Podcast show notes: a megemlített epizódok (a pods-blitzen sima szöveg, pl. „103. epizód: A mentális gumiszalag – …”) a weboldalon belüli linkként vigyenek az epizód oldalára; a cím maradjon, csak kattintható legyen
-- [ ] Mobil térkép (`/tags/#map`): 360 px-es dobozban a címkék egymásra csúsznak, csak két ujjas nagyítással olvasható (a 9. lépés előtt is így volt); jobb ötlet kell, mint az alapból nagyítva induló nézet (2026-12-16)
+- [x] Mobil térkép (`/tags/#map`) (2026-12-22; eredmény: csak a mobilos térképképek változtak, a gráf kb. 225 px helyett kb. 460 px magas, középen áll; a Chrome asztali képek bitre azonosak): álló dobozban a vízszintes középre húzás a⁶-szoros, a függőleges 1/a-szoros (a = a doboz magassága / szélessége; a kitevők helyi szimulációból, 375×667 – 412×915 px-es telefonokra); mobilon a doboz a képernyő 65%-a (döntés); a gráf bal felén a felirat a pont bal oldalára kerül, kiemeléskor is (döntés). Elvetve: csak a 15 leggyakoribb címke felirata (túl sok névtelen pont), a pontok középre igazítása (a gráf 20%-kal kisebb lett, a kép mégis féloldalas maradt). Eredetileg: 360 px-es dobozban a címkék egymásra csúsznak, csak két ujjas nagyítással olvasható; jobb ötlet kell, mint az alapból nagyítva induló nézet (2026-12-16)
+- [ ] Firefox asztali térkép (`/tags/#map`): két változatlan futás között is más elrendezést ad (a `post160` és a `pre` képe eltér), így a `diff.sh` ott hamis változást jelez; a Chrome-képek és a Firefox mobilos képei stabilak. Okot keresni (2026-12-22)
+- [ ] Mobil térkép, maradék: pár felirat még összeér a szomszédjával (Chrome: `shell-script`, `nihilizmus`; Firefox: `networking` és `befolyásolás`, `dotfiles` és `sso`) (2026-12-22)
 
 ## Megjegyzés
 - „Nikotinalternatívák” cím törése mobilon („Nikotinalternat / ívák”): **marad így** (2026-12-21)

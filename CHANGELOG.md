@@ -15,6 +15,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - Quote boxes have an olive line with round ends on the left, on screen. The epigraph keeps its purple edge.
 - Inline code has a faint olive background and less padding, on screen.
 - Code blocks: a narrow margin replaces the empty line above and below the code. The copy button sits at the end of the first line, which wraps before it.
+- Tag map on phones: the box is 65% of the screen height instead of 55%; the graph spreads vertically to fill it, and labels on the left half sit left of their point, so the map is centred. Desktop is unchanged.
 
 ### Fixed
 

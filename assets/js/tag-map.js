@@ -74,8 +74,14 @@
 
   // ===== Szimuláció: taszítás, rugók az élek mentén, enyhe középre húzás, ütközés =====
   // alphaTarget: húzás közben a szimuláció nem hűl ki, a szomszédok végig követnek
-  function makeSim(nodes, links) {
+  // aspect: a doboz magassága / szélessége (a). Álló dobozban (mobil) a vízszintes középre húzás a⁶-szoros,
+  // a függőleges 1/a-szoros, így a gráf függőlegesen terül szét és kitölti a dobozt. Fekvő dobozban nincs hatása.
+  // A kitevők a 375×667 – 412×915 px-es telefonokon mért elrendezésből (a ≈ 1,45–1,85); kisebb kitevőnél
+  // a taszítás kiegyenlítette a húzást, nagyobbnál a gráf túl keskeny és sűrű lett.
+  function makeSim(nodes, links, aspect) {
     const sim = { alpha: 1, alphaTarget: 0 };
+    const a = Math.max(1, aspect || 1);
+    const pullX = 0.006 * a ** 6, pullY = 0.006 / a;
     // Átfedő dobozok szétnyomása a kisebb átfedés irányában; a rögzített (húzott) pont nem mozdul
     function collide(strength) {
       for (let i = 0; i < nodes.length; i++) {
@@ -119,8 +125,8 @@
         b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
       });
       nodes.forEach(n => {
-        n.vx -= n.x * 0.006 * alpha;
-        n.vy -= n.y * 0.006 * alpha;
+        n.vx -= n.x * pullX * alpha;
+        n.vy -= n.y * pullY * alpha;
         if (n.fixed) { n.vx = n.vy = 0; return; }
         n.vx = Math.max(-20, Math.min(20, n.vx * 0.6));
         n.vy = Math.max(-20, Math.min(20, n.vy * 0.6));
@@ -130,9 +136,12 @@
       sim.alpha += (sim.alphaTarget - sim.alpha) * 0.01;   // célérték 0 mellett azonos az alpha *= 0.99-cel
     };
     // Előre kiszámolt elrendezés, ugrálás nélkül; a végén csak az átfedések feloldása
+    sim.settle = function () {
+      for (let i = 0; i < 50; i++) collide(1);
+    };
     sim.run = function () {
       for (let i = 0; i < 300; i++) sim.tick();
-      for (let i = 0; i < 50; i++) collide(1);
+      sim.settle();
     };
     return sim;
   }
@@ -215,21 +224,41 @@
     }
 
     measure(nodes, labels.map(lg => lg.firstChild));
-    const sim = makeSim(nodes, links);
+    const sim = makeSim(nodes, links, H / W);
     sim.run();
 
-    // ===== Rajz =====
-    // A kiemelt felirat a doboz jobb szélénél a pont bal oldalára kerül, hogy ne vágódjon le
-    function placeLabel(i) {
+    // Felirat a pont jobb ('start') vagy bal ('end') oldalán
+    function setSide(i, anchor) {
       const t = labels[i].querySelector('text');
-      const x = nodes[i].r + 3;
-      const set = (anchor, xv) => {
-        t.setAttribute('text-anchor', anchor);
-        t.setAttribute('x', xv);
-        t.querySelectorAll('tspan').forEach(s => s.setAttribute('x', xv));
-      };
-      set('start', x);
-      if (t.getBoundingClientRect().right > svg.getBoundingClientRect().right - 4) set('end', -x);
+      const xv = anchor === 'end' ? -(nodes[i].r + 3) : nodes[i].r + 3;
+      t.setAttribute('text-anchor', anchor);
+      t.setAttribute('x', xv);
+      t.querySelectorAll('tspan').forEach(s => s.setAttribute('x', xv));
+      return t;
+    }
+
+    // Álló dobozban (mobil) a gráf bal felén a felirat a pont bal oldalára kerül, így a kép szimmetrikus;
+    // a felirat és az ütközési doboz tükröződik, utána az új átfedések feloldása. Fekvő dobozban nincs hatása.
+    if (H > W) {
+      nodes.forEach((n, i) => {
+        if (n.x >= 0 || !n.lbl) return;
+        n.left = true;
+        n.lbl = { x0: -n.lbl.x1, x1: -n.lbl.x0, y0: n.lbl.y0, y1: n.lbl.y1 };
+        n.box = { x0: -n.box.x1, x1: -n.box.x0, y0: n.box.y0, y1: n.box.y1 };
+        setSide(i, 'end');
+      });
+      sim.settle();
+    }
+
+    // ===== Rajz =====
+    // A kiemelt felirat a saját oldalán áll; ha ott a doboz szélébe ütközne, a pont másik oldalára kerül
+    function placeLabel(i) {
+      const box = svg.getBoundingClientRect();
+      if (nodes[i].left) {
+        if (setSide(i, 'end').getBoundingClientRect().left < box.left + 4) setSide(i, 'start');
+      } else {
+        if (setSide(i, 'start').getBoundingClientRect().right > box.right - 4) setSide(i, 'end');
+      }
     }
 
     // Kicsinyített nézetben a pontok és feliratok nem mennek egy olvasható méret alá

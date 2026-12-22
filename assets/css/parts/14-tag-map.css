@@ -204,8 +204,8 @@
 /* Mobilon alacsonyabb doboz: fölötte és alatta marad hely az oldal görgetésére */
 @media (max-width: 768px) {
   .tag-map-svg {
-    height: 55vh;
-    height: 55svh;
+    height: 65vh;
+    height: 65svh;
     min-height: 320px;
   }
 }
