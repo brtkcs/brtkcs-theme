@@ -243,7 +243,26 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 ---
 
 ## Nyitott, a verzióktól függetlenül
-- [ ] Mini-shell (külön munkamenet saját grill-lel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel; ide jönnek a `grep` kapcsolói (`-r szekcio/`, `--tag=`, `-l`)
+- [ ] Mini-shell: egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel. Elfogadott terv (/grill mini-shell K1–K26, 2026-12-22):
+  - sima szöveg = keresés: ha az első szó nem ismert parancs, a szöveg `grep`-ként fut (K1)
+  - parancsok az első változatban: `ls`, `cd`, `grep`, `help`; később jöhet `cat`, `clear`, `history`, játékos parancsok (K2)
+  - a meglévő `$_` panelben él (K3); csak az utolsó parancs kimenete látszik, előzménysor nincs (K4)
+  - érintőképernyőn üres promptnál a koppintható `ls`-lista, mint most (K5); JS nélkül csak az `ls`-lista (K6)
+  - a parancsok angolul, az üzenetek hu/en/de `i18n`-ből (K7)
+  - `cd` navigál; célok: a szekciók, `about`, `tags`, `werkstatt`, `~`, paraméter nélkül a főoldal, `..` eggyel feljebb (K8)
+  - `cd art` (külső link) nem hagyja el az oldalt: terminálszerű válasz, alatta kattintható link (K9)
+  - `ls` szekcióban vagy cikkben a szekció cikkei, a legújabb elöl, 10 darab és `-- még N --`; a főoldalon a szekciók; `ls filozofia` bárhonnan (K10)
+  - az `ls` sorai kattintásra, illetve nyíllal kijelölve Enterre nyílnak, mint a keresési találatok (K11)
+  - `grep` paraméter nélkül mindig az egész oldalon (K12); szűkítés útvonallal (`grep szó filozofia/`), továbbá `--tag=címke` és `-l` (K13)
+  - Tab asztali gépen kiegészíti a `cd` és az `ls` célját, több lehetőségnél kiírja őket (K14); csak akkor, ha van szöveg és van mire, különben a szokásos továbblépés; a nyilak a találatokat léptetik, parancselőzmény nincs (K17)
+  - hibaüzenetek bash-szerűek, a 404-oldallal egyezően: `bash: cd: valami: No such file or directory` (K15)
+  - `help`: tömör, soronként egy parancs a kapcsolóival, plusz egy-egy sor a sima szöveges keresésről és a `/` billentyűről (K16)
+  - a keresés, az `ls` és a `help` gépelés közben fut, a `cd` csak Enterre (K18)
+  - szabad prompt (`~/brtkcs/filozofia $ _`); keresésnél egy halvány sor mutatja a megfelelő parancsot (`grep -ri "szó" ~`) (K19)
+  - helyőrző az üres promptban például `keresés vagy help`, `i18n`-ből (K24)
+  - `ls tags` a címkék darabszámmal, gyakoriság szerint; `cd tags/<címke>` a címke oldalára; a Tab és a `--tag=` ugyanezt a listát használja (K25)
+  - `ls about` és hasonló oldalakra a név kattinthatóan, hiba nélkül (K26)
+  - megvalósításhoz pótolni: Pagefind-szűrők a szekcióra és a címkékre (most nincs `data-pagefind-filter`); egy kis listafájl a cikkekről (cím, URL, szekció, dátum), mert a címketérkép JSON-ja csak a címkézett cikkeket tartalmazza, dátum nélkül
 - [x] Podcast show notes (2026-12-22; eredmény: próbabuildben négy eset rendben: fájlnév, cím `|szöveg`-gel, `#címsor`, nem létező epizód): a megemlített epizódok a weboldalon belüli linkként vigyenek az epizód oldalára, a cím maradjon. Megoldás (döntés): az új, saját podcastban Obsidian-hivatkozás, `[[Epizód címe]]`; a cél a vault fájlneve vagy az epizód címe, látszik a `|szöveg`, különben az epizód címe; kint nem lévő epizódnál a beírt szöveg marad, link nélkül. A jelölés a vault `README.md` Podcast részében is le van írva
 - [x] Mobil térkép (`/tags/#map`) (2026-12-22; eredmény: csak a mobilos térképképek változtak, a gráf kb. 225 px helyett kb. 460 px magas, középen áll; a Chrome asztali képek bitre azonosak): álló dobozban a vízszintes középre húzás a⁶-szoros, a függőleges 1/a-szoros (a = a doboz magassága / szélessége; a kitevők helyi szimulációból, 375×667 – 412×915 px-es telefonokra); mobilon a doboz a képernyő 65%-a (döntés); a gráf bal felén a felirat a pont bal oldalára kerül, kiemeléskor is (döntés). Elvetve: csak a 15 leggyakoribb címke felirata (túl sok névtelen pont), a pontok középre igazítása (a gráf 20%-kal kisebb lett, a kép mégis féloldalas maradt). Eredetileg: 360 px-es dobozban a címkék egymásra csúsznak, csak két ujjas nagyítással olvasható; jobb ötlet kell, mint az alapból nagyítva induló nézet (2026-12-16)
 - [x] Firefox asztali térkép (2026-12-22; eredmény: 8 friss Firefox-betöltésből 1 elrendezés, előtte 2; a Chrome-képek bitre azonosak): két változatlan futás között is más elrendezést adott, így a `diff.sh` hamis változást jelzett. Ok: a `document.fonts.ready` csak a már kért betűfájlokat várja meg; az ő, ű betűk fájlja (latin-ext) csak a feliratok létrejötte után kérődik, és Firefoxban a mérés néha még a tartalékbetűvel futott (mérés: a ritkább elrendezés pontosan a `ext=false` futásokban jött ki). Javítás: a mérés előtt `document.fonts.load` a feliratok betűjével és szövegével, a nagy térképen és a mini-mapen is
