@@ -1,4 +1,4 @@
-/* ===== Tag-térkép (Felhő / Térkép váltó) ===== */
+/* ===== Tag map (cloud / map switch) ===== */
 .tags-view-switch {
   display: flex;
   gap: 0.5rem;
@@ -21,8 +21,8 @@
   font-weight: 600;
 }
 
-/* Cikk alja egy sorban: balra a régebbi, középen a megosztás, jobbra az újabb.
-   A .post-nav "display: contents", így a linkjei közvetlenül a rács elemei. */
+/* The article footer on one line: older on the left, share in the middle, newer on the right.
+   .post-nav is "display: contents", so its links are direct grid items. */
 .post-end {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -75,7 +75,7 @@
   color: var(--color-olive-text);
 }
 
-/* Előző/következő bejegyzés */
+/* Previous/next post */
 .post-nav-link {
   display: flex;
   flex-direction: column;
@@ -95,13 +95,13 @@
   color: var(--text-secondary);
 }
 
-/* Halk cím: megmutatja, hová visz, de nem versenyez a cikk végével */
+/* Quiet title: shows where it leads, but does not compete with the end of the article */
 .post-nav-title {
   font-size: 0.85rem;
   font-weight: 400;
   line-height: 1.4;
   color: var(--text-secondary);
-  /* 0.7-nél 4.4:1 volt a háttéren; 0.75-tel 5.0:1 (sötét módban 5.4:1) */
+  /* at 0.7 it was 4.4:1 on the background; at 0.75 it is 5.0:1 (5.4:1 in dark mode) */
   opacity: 0.75;
 }
 
@@ -111,7 +111,7 @@
   opacity: 1;
 }
 
-/* Mobilon egy sorban, cím nélkül: ← régebbi · ↗ megosztás · újabb → */
+/* On mobile on one line, without titles: ← older · ↗ share · newer → */
 @media (max-width: 600px) {
   .post-end {
     gap: 1rem;
@@ -172,8 +172,8 @@
   cursor: pointer;
 }
 
-/* Súgó a térképen belül, alul középen, halványan; nem fogja meg az érintést.
-   A .tag-map előtag a tartalmi bekezdések alsó margóját írja felül. */
+/* Help inside the map, bottom centre, faint; it does not catch touches.
+   The .tag-map prefix overrides the bottom margin of content paragraphs. */
 .tag-map .tag-map-hint {
   position: absolute;
   left: 50%;
@@ -194,14 +194,14 @@
   pointer-events: none;
 }
 
-/* Érintőképernyőn más a kezelés, más a súgó */
+/* On touch screens the controls differ, and so does the help */
 .tag-map-hint.hint-touch { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .tag-map-hint.hint-pointer { display: none; }
   .tag-map-hint.hint-touch { display: block; }
 }
 
-/* Mobilon alacsonyabb doboz: fölötte és alatta marad hely az oldal görgetésére */
+/* A lower box on mobile: room above and below it to scroll the page */
 @media (max-width: 768px) {
   .tag-map-svg {
     height: 65vh;
@@ -219,7 +219,7 @@
   cursor: pointer;
 }
 
-/* Koppintásra ne rajzoljon fókuszkeretet; billentyűzettel (Tab) maradjon */
+/* No focus ring on tap; keep it for the keyboard (Tab) */
 .tag-map-svg .node:focus:not(:focus-visible) {
   outline: none;
 }
@@ -234,14 +234,14 @@
   font-size: 11px;
   fill: var(--text-secondary);
   pointer-events: none;
-  /* Háttérszínű kontúr: az alatta futó vonal vagy pont nem olvad bele a betűkbe */
+  /* Outline in the background colour: a line or point underneath does not blend into the letters */
   stroke: var(--bg-primary);
   stroke-width: 3px;
   stroke-linejoin: round;
   paint-order: stroke;
 }
 
-/* Tag: üres karika, a címke mindig látszik */
+/* Tag: an empty ring, the label always shows */
 .tag-map-svg .node-tag circle {
   fill: var(--bg-primary);
   stroke: var(--text-primary);
@@ -253,9 +253,9 @@
   font-weight: 600;
 }
 
-/* Cikk: a szekció színe, a cím csak kiemeléskor */
+/* Article: the section colour, the title only when highlighted */
 .tag-map-svg .node-post text { display: none; }
-/* Kicsinyítve ütköző tag-felirat (a JS rejti); kiemeléskor a lenti szabály visszahozza */
+/* A tag label that collides when zoomed out (hidden by the JS); the rule below brings it back when highlighted */
 .tag-map-svg .node.lbl-off text { display: none; }
 .tag-map-svg .node-post circle { fill: var(--color-olive); }
 .tag-map-svg .sec-podcast circle { fill: var(--color-rust); }
@@ -270,8 +270,8 @@
 .tag-map-svg .map-links line.hl { stroke: var(--text-secondary); stroke-width: 1.5; }
 .tag-map-svg.has-focus .node.hl text { display: block; }
 
-/* ===== Mini-map a cikk alján =====
-   A nagy térkép stílusát örökli (.tag-map-svg); itt csak a méret és a halványítás más. */
+/* ===== Mini-map at the bottom of the article =====
+   It inherits the large map's style (.tag-map-svg); only the size and the fading differ here. */
 .mini-map {
   display: block;
   margin: 2.5rem 0 1rem;
@@ -288,7 +288,7 @@
   touch-action: auto;
 }
 
-/* Háttér: egyszínű apró pöttyök karika nélkül, alig látható vonalakkal; csak a kiemelt rész hangos */
+/* Background: tiny plain dots without rings, barely visible lines; only the highlighted part is loud */
 .tag-map-svg.mini-map-svg .node:not(.hl) circle {
   fill: var(--text-secondary);
   stroke: none;

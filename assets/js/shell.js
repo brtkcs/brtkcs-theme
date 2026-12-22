@@ -1,8 +1,8 @@
-// $_ panel: mini-shell egy terminálablakban. Üres promptnál az ls-lista; a parancsértelmező az első szót
-// nézi: "help" a súgó, "ls" és "cd" a szekciók, "grep <szó>" keresés, minden más szöveg is keresés (Pagefind). A panel egy
-// <details> (.sh); a bezárást (Escape, mellé kattintás) a site.js intézi, itt a parancsok, a címsor
-// gombjai és a `/` billentyű. A Pagefind (/pagefind/) a publi.sh-ban, a Hugo-build után készül;
-// csak első nyitáskor töltődik be.
+// $_ panel: a mini-shell in a terminal window. An empty prompt shows the ls list; the parser looks at
+// the first word: "help" is the help, "ls" and "cd" the sections, "grep <word>" searches, any other text searches too (Pagefind). The panel is a
+// <details> (.sh); site.js closes it (Escape, click outside), this file handles the commands, the title bar
+// buttons and the `/` key. Pagefind (/pagefind/) is built in publi.sh after the Hugo build;
+// it loads only on the first opening.
 (() => {
   const sh = document.querySelector('.sh');
   if (!sh) return;
@@ -18,7 +18,7 @@
   const buttons = panel.querySelector('.sh-buttons');
   const PAGE = 10;
   const msg = (key, n) => panel.dataset[key].replace('%d', n);
-  // Érintőképernyőn a nyitás ne hozza fel a billentyűzetet: ott az ls-lista a gyakoribb cél
+  // On touch screens opening must not bring up the keyboard: the ls list is the more common target there
   const autoFocus = window.matchMedia('(hover: hover)').matches;
 
   let pagefind = null;
@@ -28,8 +28,8 @@
   let seq = 0;
   let timer;
   let focusNext = false;
-  let mode = 'grep'; // a lista tartalma: 'grep' (Pagefind-találatok) vagy 'ls'
-  let listOnly = false; // grep -l: csak a fájlnevek
+  let mode = 'grep'; // list content: 'grep' (Pagefind hits) or 'ls'
+  let listOnly = false; // grep -l: file names only
 
   line.hidden = false;
   buttons.hidden = false;
@@ -42,20 +42,20 @@
     return pagefind;
   }
 
-  // Az input a beírt szöveg (üresen a helyőrző) szélességét veszi fel, így a kurzor közvetlenül utána áll
+  // The input takes the width of the typed text (the placeholder when empty), so the cursor sits right after it
   function fit() {
     input.style.width = (input.value.length || input.placeholder.length) + 'ch';
     line.classList.toggle('empty', input.value === '');
   }
 
-  // A blokk-kurzor csak akkor látszik, ha a szövegkurzor a sor végén áll; szöveg közben a böngészőé
+  // The block cursor shows only when the caret is at the end of the line; mid-text the browser's caret shows
   function caret() {
     const end = input.value.length;
     line.classList.toggle('at-end',
       document.activeElement === input && input.selectionStart === end && input.selectionEnd === end);
   }
 
-  // Parancsértelmező: az első szó dönt; ismeretlen első szó = keresés a teljes szövegre
+  // Parser: the first word decides; an unknown first word means a search for the whole text
   function parse(text) {
     const words = text.trim().split(/\s+/).filter(Boolean);
     if (!words.length) return { cmd: '' };
@@ -63,8 +63,8 @@
     if (words[0] === 'cd') return { cmd: 'cd', arg: words[1] || '' };
     if (words[0] === 'ls') return { cmd: 'ls', arg: words.slice(1).find((w) => !w.startsWith('-')) || '' };
     if (words[0] === 'grep') {
-      // Kapcsolók (K13): -l csak a fájlnevek; --tag=címke; "/"-re végződő vagy "~/"-rel kezdődő szó az útvonal
-      // (szekció vagy tags/címke). A többi kapcsoló (-r, -i) a valódi grep-ből jön, itt nincs hatása.
+      // Options (K13): -l file names only; --tag=tag; a word ending in "/" or starting with "~/" is the path
+      // (a section or tags/tag). The other options (-r, -i) come from the real grep and have no effect here.
       const p = { cmd: 'grep', q: '', l: false, tag: '', path: '' };
       const q = [];
       words.slice(1).forEach((w) => {
@@ -80,7 +80,7 @@
     return { cmd: 'grep', q: words.join(' '), l: false, tag: '', path: '' };
   }
 
-  // A grep útvonala és címkéje mint Pagefind-szűrő (a fejléc data-pagefind-filter elemei)
+  // The grep path and tag as Pagefind filters (the data-pagefind-filter elements in the header)
   function filters(p) {
     const f = {};
     const name = p.path ? resolve(p.path, lsReady || {}) : '';
@@ -90,7 +90,7 @@
     return { f, name };
   }
 
-  // "/source/2026/03/cikk/#címsor" -> "source/2026/03/cikk#címsor"
+  // "/source/2026/03/article/#heading" -> "source/2026/03/article#heading"
   function path(url) {
     const u = new URL(url, location.origin);
     return decodeURIComponent(u.pathname).replace(/^\/|\/$/g, '') + decodeURIComponent(u.hash);
@@ -136,7 +136,7 @@
       a.tabIndex = -1;
       li.append(a);
       list.append(li);
-      // ls-sor: a cím, a főoldalon az ls-lista elemének másolata (perjel, külső cél)
+      // ls row: the title; on the home page a copy of the ls list item (slash, external target)
       if (d.ls) {
         a.href = d.url;
         if (d.nodes) a.append(...Array.from(d.nodes, (n) => n.cloneNode(true)));
@@ -149,7 +149,7 @@
         }
         return;
       }
-      // Egy sor fájlonként: a címsor-részlet, amelyben a szó szerepel, különben az oldal maga; -l-lel csak az oldal
+      // One row per file: the heading section that contains the word, otherwise the page itself; with -l only the page
       const hit = listOnly ? d : (d.sub_results || []).find((s) => s.excerpt.includes('<mark>')) || d;
       a.href = hit.url;
       const p = document.createElement('span');
@@ -159,7 +159,7 @@
       if (listOnly) return;
       const ex = document.createElement('span');
       ex.className = 'grep-excerpt';
-      ex.innerHTML = hit.excerpt; // a Pagefind kivonata: escape-elt szöveg <mark>-kal
+      ex.innerHTML = hit.excerpt; // Pagefind's excerpt: escaped text with <mark>
       a.append(ex);
     });
 
@@ -173,13 +173,13 @@
       list.append(li);
     }
 
-    // Az ls, mint a valódi, nem ír összesítőt
+    // ls, like the real one, prints no summary
     if (mode === 'ls') status.textContent = '';
     else status.textContent = results.length ? msg('matches', results.length) : msg('none');
     select(Math.min(sel, items().length - 1));
   }
 
-  // Szűrővel szó nélkül is keres (grep --tag=vers: a címke minden oldala); szűrő nélkül legalább 2 betű kell
+  // With a filter it searches without a word too (grep --tag=vers: every page of the tag); without a filter it needs at least 2 letters
   async function search(q, f = {}, l = false) {
     const my = ++seq;
     const any = Object.keys(f).length > 0;
@@ -195,19 +195,19 @@
     render();
   }
 
-  // ls: a cikklista (ls-index.html, nyelvenként egy JSON) a panel első nyitásakor töltődik le
+  // ls: the article list (ls-index.html, one JSON per language) loads on the first opening of the panel
   let lsIndex = null;
-  let lsReady = null; // ugyanaz megérkezve: a Tab-nak azonnal kell döntenie, nem várhat
+  let lsReady = null; // the same once arrived: Tab must decide at once and cannot wait
   function lsData() {
     lsIndex = lsIndex || fetch(panel.dataset.ls).then((r) => r.json()).catch(() => ({}))
       .then((d) => (lsReady = d));
     return lsIndex;
   }
 
-  // Tab: a cd és az ls célját egészíti ki (szekciók, about, tags, werkstatt, tags/<címke>, címkeoldalon a
-  // puszta címkenév is), a grep mögött a --tag= értékét és a keresőszó utáni útvonalat. Egy találatnál
-  // kiegészít, többnél a közös előtagig, és ha az sem visz előre, kiírja a lehetőségeket. Ha nincs mit,
-  // false: a Tab a szokásos módon továbblép (K14, K17).
+  // Tab: completes the target of cd and ls (sections, about, tags, werkstatt, tags/<tag>, on a tag page the
+  // bare tag name too), after grep the --tag= value and the path after the search word. With one match it
+  // completes, with several up to the common prefix, and if that does not get further, it lists the options. With nothing
+  // to complete, false: Tab moves on as usual (K14, K17).
   function complete() {
     const v = input.value.match(/^(.*?)(--tag=)?(~?\/)?(\S*)$/);
     const words = v[1].trim().split(/\s+/).filter(Boolean);
@@ -229,7 +229,7 @@
     } else {
       names = Object.keys(dirs).map((k) => (typeof dirs[k] === 'string' ? k + '/' : k));
       if (cwd.startsWith('tags') && !pre) names = names.concat(tags.map((s) => s + '/'));
-      // A grep útvonala csak hely lehet, külső link nem
+      // A grep path can only be a place, not an external link
       if (words[0] === 'grep') names = names.filter((n) => n.endsWith('/'));
     }
     const hits = [...new Set(names)].filter((n) => n.startsWith(word)).sort();
@@ -248,7 +248,7 @@
       p.className = 'sh-complete';
       hits.forEach((h) => {
         const s = document.createElement('span');
-        s.textContent = h.slice(word.lastIndexOf('/') + 1); // mint a bash: csak az utolsó tag
+        s.textContent = h.slice(word.lastIndexOf('/') + 1); // like bash: only the last part
         p.append(s);
       });
       out.replaceChildren(p);
@@ -256,8 +256,8 @@
     return true;
   }
 
-  // Útvonal → név: a "~/" vagy "/" előtag és a záró "/" nem számít; "~" a főoldal (""), ".." az aktuális
-  // hely szülője (tags/x → tags, szekció → főoldal). A címkék alatt a puszta címkenév is elég (tags/ elé).
+  // Path -> name: a "~/" or "/" prefix and a trailing "/" do not count; "~" is the home page (""), ".." the parent
+  // of the current place (tags/x -> tags, section -> home page). Under tags the bare tag name is enough (tags/ is added).
   const cwd = panel.dataset.cwd;
   function resolve(arg, idx) {
     if (arg === '') return cwd;
@@ -272,10 +272,10 @@
     return (idx.tags || []).find((t) => t.s === name);
   }
 
-  // ls: paraméter nélkül az aktuális hely (cikkben a szekció, címkeoldalon a címke), a főoldalon a szekciók;
-  // "ls tags" a címkék darabszámmal, gyakoriság szerint; "ls tags/x" a címke cikkei. Cikk nélküli helynél
-  // (about, werkstatt, külső link) a név kattinthatóan. Ismeretlen névnél a hiba csak Enterre, hogy gépelés
-  // közben ne villogjon.
+  // ls: without an argument the current place (the section in an article, the tag on a tag page), on the home page the sections;
+  // "ls tags" the tags with counts, by frequency; "ls tags/x" the articles of the tag. For a place without articles
+  // (about, werkstatt, external link) the name, clickable. For an unknown name the error shows only on Enter, so it does
+  // not flash while typing.
   async function ls(arg, final) {
     const my = ++seq;
     const idx = await lsData();
@@ -314,9 +314,9 @@
     render();
   }
 
-  // cd: csak Enterre. Cél: szekció, about, tags, werkstatt (a build adja, data-dirs), tags/<címke>, ~ vagy
-  // üres a főoldal, .. eggyel feljebb. Külső menüpontnál nem navigál, hanem kiírja, hová mutat, kattintható
-  // linkkel; ismeretlen célnál bash-szerű hiba.
+  // cd: only on Enter. Target: a section, about, tags, werkstatt (from the build, data-dirs), tags/<tag>; ~ or
+  // empty is the home page, .. one level up. For an external menu item it does not navigate but says where it points, with a clickable
+  // link; for an unknown target a bash-like error.
   const dirs = JSON.parse(panel.dataset.dirs || '{}');
   async function cd(arg) {
     const my = ++seq;
@@ -350,7 +350,7 @@
     out.replaceChildren(p);
   }
 
-  // Gépelés közben fut: a keresés kis késleltetéssel, a súgó és az ls azonnal, a cd semmit (csak Enterre)
+  // Runs while typing: the search after a short delay, help and ls at once, cd nothing (only on Enter)
   function run() {
     const p = parse(input.value);
     out.replaceChildren();
@@ -363,7 +363,7 @@
       clear();
       out.append(help.content.cloneNode(true));
     } else if (p.cmd === 'grep') {
-      // A beírt szöveg mint teljes parancs, halványan: így tanítja a grep alakját
+      // The typed text as a full command, faint: this teaches the form of grep
       const { f, name } = filters(p);
       if (p.q.length >= 2 || (p.q === '' && Object.keys(f).length)) {
         const tag = p.tag ? ` --tag=${p.tag}` : '';
@@ -402,7 +402,7 @@
     }
   });
 
-  // Címsor: piros bezár, sárga összecsukja a címsorra és a promptra, zöld nagyít; a kettő kizárja egymást
+  // Title bar: red closes, yellow collapses to the title bar and the prompt, green maximizes; the two exclude each other
   buttons.addEventListener('click', (e) => {
     const b = e.target.closest('.sh-btn');
     if (!b) return;

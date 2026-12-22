@@ -1,6 +1,6 @@
-{{- /* Előző/következő bejegyzés a saját szekción és nyelven belül, tisztán dátum szerint.
-       Bal oldalt a régebbi, jobb oldalt az újabb. A .PrevInSection/.NextInSection
-       a weight mezőt is figyelembe veszi, ezért itt saját, dátum szerinti lista dönt. */ -}}
+{{- /* Previous/next post within its own section and language, strictly by date.
+       Older on the left, newer on the right. .PrevInSection/.NextInSection
+       also take the weight field into account, so an own list sorted by date decides here. */ -}}
 {{- $pages := .CurrentSection.RegularPages.ByDate -}}
 {{- $older := false -}}
 {{- $newer := false -}}

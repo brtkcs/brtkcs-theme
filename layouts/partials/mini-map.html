@@ -1,5 +1,5 @@
-{{/* Mini-map a cikk alján: a teljes tag-térkép kicsiben, kiemelve a cikk és a tagjei.
-     JS nélkül rejtve marad (a fejlécben ott a tag-lista); a doboz link a nagy térképre, erre a cikkre fókuszálva. */}}
+{{/* Mini-map at the bottom of the article: the whole tag map, small, with the article and its tags highlighted.
+     Hidden without JS (the header has the tag list); the box links to the large map, focused on this article. */}}
 {{ if .Params.tags }}
 {{ with site.GetPage "/tags" }}
 {{ $graph := partialCached "tag-graph.html" . site.Language.Lang }}

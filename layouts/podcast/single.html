@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="content-wrapper {{ if and (strings.Contains .TableOfContents "<a ") (gt .WordCount 400) }}has-toc{{ end }}">
   <article class="content-body section-podcast">
-    {{/* Epizódkép: csak fájlnév → /images/ (publi.sh oda másolja) */}}
+    {{/* Episode image: a bare file name → /images/ (publi.sh copies it there) */}}
     {{ $img := "" }}
     {{ with .Params.image }}
       {{ $img = . }}
@@ -10,7 +10,7 @@
       {{ end }}
     {{ end }}
 
-    {{/* Egy doboz: kép balra, mellette cím, adatok és lejátszó */}}
+    {{/* One box: image on the left, beside it the title, details and player */}}
     <div class="episode-media{{ if $img }} has-cover{{ end }}{{ if or .Params.youtube .Params.vimeo }} has-video{{ end }}">
       {{ with $img }}
       <img class="episode-cover" src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
@@ -57,7 +57,7 @@
     <p class="episode-description">{{ . }}</p>
     {{ end }}
 
-    {{/* SRT a static/ alól (publi.sh oda másolja): "x.srt" → audio/x.srt; "audio/x.srt" és "/audio/x.srt" is jó */}}
+    {{/* SRT from static/ (publi.sh copies it there): "x.srt" → audio/x.srt; "audio/x.srt" and "/audio/x.srt" work too */}}
     {{ $srtPath := "" }}
     {{ with .Params.srtFile }}
       {{ $srt := strings.TrimPrefix "/" . }}
@@ -101,11 +101,11 @@
       {{ .Content }}
     </div>
 
-    {{/* A sablon alapértéke "-": ilyenkor nincs show notes */}}
+    {{/* The archetype default is "-": then there are no show notes */}}
     {{ with .Params.showNotes }}{{ if ne (trim . " \n") "-" }}
-    {{/* Obsidian-hivatkozás másik epizódra: [[cél]] vagy [[cél|szöveg]]; a cél a vault fájlneve
-         (a publi.sh megtartja) vagy az epizód címe, a #címsor rész nem számít. Látszik a |szöveg,
-         különben az epizód címe. Ha nincs ilyen kint lévő epizód, a beírt szöveg marad, link nélkül. */}}
+    {{/* Obsidian link to another episode: [[target]] or [[target|text]]; the target is the vault file name
+         (publi.sh keeps it) or the episode title, a #heading part does not count. The |text shows,
+         otherwise the episode title. If no such published episode exists, the typed text stays, without a link. */}}
     {{ $notes := . }}
     {{ $eps := where site.RegularPages "Section" "podcast" }}
     {{ range findRE `\[\[[^\[\]]+\]\]` $notes | uniq }}

@@ -1,8 +1,8 @@
-/* ===== Számozott listák javítása =====
-   Univerzális reset miatt ol/li padding-left: 0, list-style-position: outside —
-   ez a listaszámokat (1. 2. 3.) a doboz/tartalom bal széle elé tolja, ahol
-   nincs hely, és kilógnak. A buborékos listáknál (•) ez nem tűnik fel, mert
-   keskeny jel, de a számoknál igen. Globális javítás, nem csak research-re.
+/* ===== Numbered list fix =====
+   Because of the universal reset ol/li have padding-left: 0, list-style-position: outside;
+   this pushes the list numbers (1. 2. 3.) in front of the left edge of the box/content, where
+   there is no room, and they stick out. With bullet lists (•) this goes unnoticed, as the
+   mark is narrow, but with numbers it shows. A global fix, not only for research.
 */
 .content-body ol {
   padding-left: 1.4em;
@@ -14,10 +14,10 @@
   padding-left: 1.4em;
 }
 
-/* ===== Lista utáni térköz =====
-   Az univerzális reset a listák margóját is nullázza, a bekezdések viszont
-   visszakapják az alsó térközt. Emiatt a lista utáni bekezdés rátapadt a
-   listára. Beágyazott listánál nem kell térköz, ott a szülő li zár.
+/* ===== Space after lists =====
+   The universal reset also zeroes the list margins, while paragraphs get their
+   bottom space back. So a paragraph after a list stuck to the
+   list. A nested list needs no space, the parent li closes it there.
 */
 .content-body ul,
 .content-body ol {

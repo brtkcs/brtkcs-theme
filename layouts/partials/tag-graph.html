@@ -1,7 +1,7 @@
-{{/* Tag-térkép adata ({nodes, edges}) külön, gyorsítótárazható JSON-fájlként.
-     A /tags/ oldal nagy térképe és a cikkek mini-mapje is ezt tölti; nyelvenként egy fájl.
-     Hívás: partialCached "tag-graph.html" . site.Language.Lang → erőforrás (.RelPermalink)
-     A csomópontok sorrendje számít: az elrendezés ebből indul, ezért mindkét térkép ugyanazt látja. */}}
+{{/* Tag map data ({nodes, edges}) as a separate, cacheable JSON file.
+     Both the large map on /tags/ and the mini-map of articles load it; one file per language.
+     Call: partialCached "tag-graph.html" . site.Language.Lang → resource (.RelPermalink)
+     The node order matters: the layout starts from it, so both maps see the same. */}}
 {{ $nodes := slice }}
 {{ $edges := slice }}
 {{ $seen := dict }}

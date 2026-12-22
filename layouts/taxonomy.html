@@ -6,7 +6,7 @@
     {{ if .Pages }}
     {{ $isTags := eq .Data.Plural "tags" }}
 
-    {{/* Felhő / Térkép váltó: JS nélkül rejtve marad, ilyenkor csak a felhő látszik */}}
+    {{/* Cloud / map switch: hidden without JS, then only the cloud shows */}}
     {{ if $isTags }}
     <div class="tags-view-switch" hidden>
       <a href="#" class="view-btn active" data-view="cloud">{{ i18n "view_cloud" }}</a>
@@ -23,7 +23,7 @@
     </div>
 
     {{ if $isTags }}
-    {{/* Térkép-adat: tagek és cikkek csomópontként, cikk–tag élekkel; külön fájl, a mini-map is ezt használja */}}
+    {{/* Map data: tags and articles as nodes, with article–tag edges; a separate file, the mini-map uses it too */}}
     {{ $graph := partialCached "tag-graph.html" . site.Language.Lang }}
 
     <div class="tag-map" id="tag-map" data-src="{{ $graph.RelPermalink }}" hidden>

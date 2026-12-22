@@ -13,7 +13,7 @@
     });
   }
 
-  // $_ panel (ls és grep): mellé koppintva vagy Escape-re bezárul
+  // $_ panel: closes on a tap outside it or on Escape
   const lsMenu = document.querySelector('.sh');
   if (lsMenu) {
     document.addEventListener('click', (e) => {
@@ -27,7 +27,7 @@
     });
   }
 
-  // $ grep találatából érkezve a keresett szó kiemelve; a script csak ilyenkor töltődik be
+  // Arriving from a grep hit, the searched word is highlighted; the script loads only then
   if (new URLSearchParams(location.search).has('pagefind-highlight')) {
     import('/pagefind/pagefind-highlight.js').then(() =>
       new PagefindHighlight({ highlightParam: 'pagefind-highlight', addStyles: false }));
@@ -40,14 +40,14 @@
   function updateHeader() {
     const currentScroll = window.pageYOffset;
     
-    // Transzparens az oldal tetején
+    // Transparent at the top of the page
     if (currentScroll <= 50) {
       header.classList.add('at-top');
       header.classList.remove('scroll-up', 'scroll-down');
     } else {
       header.classList.remove('at-top');
       
-      // Auto-hide csak desktop-on
+      // Auto-hide on desktop only
       if (window.innerWidth > 900) {
         if (currentScroll > lastScroll && currentScroll > 100) {
           header.classList.add('scroll-down');

@@ -7,7 +7,7 @@
   const box = document.querySelector('.transcript-content');
   let active = null;
 
-  // Az aktuális blokk kiemelése lejátszás közben
+  // Highlight the current block during playback
   audio.addEventListener('timeupdate', () => {
     let current = null;
     for (const cue of cues) {
@@ -18,13 +18,13 @@
     if (active) active.classList.remove('is-active');
     if (current) {
       current.classList.add('is-active');
-      // Csak a panelen belül görgetünk, az oldalt nem rántjuk el
+      // Scroll only inside the panel, never jerk the page
       box.scrollTop = current.offsetTop - box.clientHeight / 3;
     }
     active = current;
   });
 
-  // Időbélyegre kattintva oda ugrik; a play gombon keresztül, hogy az ikon is váltson
+  // A click on a timestamp jumps there; through the play button, so the icon switches too
   cues.forEach(cue => {
     cue.querySelector('.transcript-time').addEventListener('click', () => {
       audio.currentTime = Number(cue.dataset.start);

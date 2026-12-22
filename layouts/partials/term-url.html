@@ -1,7 +1,7 @@
-{{- /* Tag/kategória URL-je az aktuális nyelven: a term oldal tényleges címe
-       (ékezetes termnél a content/<tax>/<term>/_index.md url-je), különben a szokásos útvonal.
-       Hívás: partial "term-url.html" (dict "tax" "tags" "term" .) */ -}}
-{{- /* GetPage-hez kódolatlan útvonal kell: az urlize az ékezetet %C3%A9-re kódolná */ -}}
+{{- /* URL of a tag/category in the current language: the actual address of the term page
+       (for a term with accents the url of content/<tax>/<term>/_index.md), otherwise the usual path.
+       Call: partial "term-url.html" (dict "tax" "tags" "term" .) */ -}}
+{{- /* GetPage needs an unencoded path: urlize would encode an accent as %C3%A9 */ -}}
 {{- $key := .term | lower | replaceRE `\s+` "-" -}}
 {{- $url := printf "%s/%s/" .tax (.term | urlize) | relLangURL -}}
 {{- with site.GetPage (printf "/%s/%s" .tax $key) -}}

@@ -150,7 +150,7 @@
   color: var(--white);
 }
 
-/* A galéria a .content-body-ban van: a lila .content-body h3 szín itt felülírva */
+/* The gallery is inside .content-body: the purple .content-body h3 colour is overridden here */
 .cert-lightbox .lightbox-info h3 {
   font-size: 1.2rem;
   margin: 0;

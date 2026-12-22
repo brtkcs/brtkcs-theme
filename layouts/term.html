@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="content-wrapper">
   <div class="content-body section-tags">
-    {{/* A tag eredeti alakja (a .Title nagybetűsítene: "Sophia.exe") */}}
+    {{/* The original form of the tag (.Title would capitalize it: "Sophia.exe") */}}
     <h1>{{ .Data.Term }}</h1>
     
     <p class="tag-count">{{ i18n "tag_count" (len .Pages) }}</p>

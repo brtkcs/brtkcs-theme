@@ -1,7 +1,7 @@
-// Tag-térkép: tagek és cikkek erőalapú gráfként, sima SVG, külső könyvtár nélkül.
-// Adat: a tag-graph.html partial által kiírt JSON ({nodes, edges}), a data-src címről.
-// Két felület használja: a /tags/ oldal nagy térképe és a cikkek alján a mini-map.
-// Az elrendezés determinisztikus, így a kettő ugyanazt a képet mutatja.
+// Tag map: tags and articles as a force-directed graph, plain SVG, no external library.
+// Data: the JSON written by the tag-graph.html partial ({nodes, edges}), from the data-src URL.
+// Two views use it: the large map on the /tags/ page and the mini-map at the bottom of articles.
+// The layout is deterministic, so both show the same picture.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -11,13 +11,13 @@
     return n;
   }
 
-  // Egy oldalon egyszer töltődik le, utána a böngésző gyorsítótárából jön
+  // Downloaded once per page, then served from the browser's cache
   const graphs = {};
   function loadGraph(url) {
     return graphs[url] || (graphs[url] = fetch(url).then(r => r.json()));
   }
 
-  // Hosszú cím szavanként több sorba tördelve, a pont magasságára függőlegesen középre igazítva
+  // A long title wrapped word by word into several lines, vertically centred on the point
   function wrapLabel(t, label, max) {
     const rows = [];
     label.split(/\s+/).forEach(w => {
@@ -39,7 +39,7 @@
   }
   const nodeClass = n => `node node-${n.kind}${n.section ? ' sec-' + n.section : ''}`;
 
-  // Determinisztikus kezdőállás (spirál), így minden betöltéskor ugyanaz a kép
+  // Deterministic starting position (spiral), so every load gives the same picture
   function initGraph(data) {
     const nodes = data.nodes.map((n, i) => {
       const a = i * 2.4, r = 14 * Math.sqrt(i + 1);
@@ -55,10 +55,10 @@
     return { nodes, links, neighbors, index };
   }
 
-  // A feliratok betűje a mérés előtt, a feliratok szövegével: a document.fonts.ready csak a már kért
-  // betűfájlokat várja meg, az ékezetes betűk fájlja (latin-ext: ő, ű) viszont csak a feliratok létrejötte
-  // után kérődik. Firefoxban így a mérés néha még a tartalékbetűvel futott, és más lett az elrendezés.
-  // A rejtett feliratok (cikkek) kimaradnak: azok nem számítanak a mérésben.
+  // Load the label font before measuring, with the label texts: document.fonts.ready waits only for font
+  // files already requested, but the file for accented letters (latin-ext: ő, ű) is requested only after the
+  // labels exist. In Firefox the measuring then sometimes ran with the fallback font and the layout differed.
+  // Hidden labels (articles) are skipped: they do not count in the measuring.
   function loadLabelFonts(texts) {
     const byFont = new Map();
     texts.forEach(t => {
@@ -70,9 +70,9 @@
     return Promise.all([...byFont].map(([font, text]) => document.fonts.load(font, text).catch(() => {})));
   }
 
-  // Ütközési doboz a pont körül: a kör, és ha a felirat látszik (tag), a felirat is.
-  // A cikkek címe csak kiemeléskor jelenik meg, ezért ott csak a kör számít.
-  // texts[i]: a csomópont felirata, a térkép stílusával megjelenítve (különben a mérés más lenne)
+  // Collision box around the point: the circle and, if the label shows (tag), the label too.
+  // Article titles appear only when highlighted, so there only the circle counts.
+  // texts[i]: the label of the node, rendered with the map style (otherwise the measuring would differ)
   function measure(nodes, texts) {
     const PAD = 2;
     nodes.forEach((n, i) => {
@@ -87,17 +87,17 @@
     });
   }
 
-  // ===== Szimuláció: taszítás, rugók az élek mentén, enyhe középre húzás, ütközés =====
-  // alphaTarget: húzás közben a szimuláció nem hűl ki, a szomszédok végig követnek
-  // aspect: a doboz magassága / szélessége (a). Álló dobozban (mobil) a vízszintes középre húzás a⁶-szoros,
-  // a függőleges 1/a-szoros, így a gráf függőlegesen terül szét és kitölti a dobozt. Fekvő dobozban nincs hatása.
-  // A kitevők a 375×667 – 412×915 px-es telefonokon mért elrendezésből (a ≈ 1,45–1,85); kisebb kitevőnél
-  // a taszítás kiegyenlítette a húzást, nagyobbnál a gráf túl keskeny és sűrű lett.
+  // ===== Simulation: repulsion, springs along the edges, a slight pull to the centre, collision =====
+  // alphaTarget: while dragging the simulation does not cool down, the neighbours keep following
+  // aspect: box height / width (a). In a portrait box (mobile) the horizontal pull to the centre is a⁶ times,
+  // the vertical 1/a times, so the graph spreads vertically and fills the box. In a landscape box it has no effect.
+  // The exponents come from layouts measured on 375×667 to 412×915 px phones (a ≈ 1.45–1.85); with smaller exponents
+  // the repulsion cancelled the pull, with larger ones the graph became too narrow and dense.
   function makeSim(nodes, links, aspect) {
     const sim = { alpha: 1, alphaTarget: 0 };
     const a = Math.max(1, aspect || 1);
     const pullX = 0.006 * a ** 6, pullY = 0.006 / a;
-    // Átfedő dobozok szétnyomása a kisebb átfedés irányában; a rögzített (húzott) pont nem mozdul
+    // Push overlapping boxes apart along the smaller overlap; a pinned (dragged) point does not move
     function collide(strength) {
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -148,9 +148,9 @@
         n.x += n.vx; n.y += n.vy;
       });
       collide(0.5);
-      sim.alpha += (sim.alphaTarget - sim.alpha) * 0.01;   // célérték 0 mellett azonos az alpha *= 0.99-cel
+      sim.alpha += (sim.alphaTarget - sim.alpha) * 0.01;   // with a target of 0 this equals alpha *= 0.99
     };
-    // Előre kiszámolt elrendezés, ugrálás nélkül; a végén csak az átfedések feloldása
+    // Precomputed layout, no jumping; at the end only the overlaps are resolved
     sim.settle = function () {
       for (let i = 0; i < 50; i++) collide(1);
     };
@@ -164,7 +164,7 @@
   initTagsPage();
   initMiniMaps();
 
-  // ===== Nagy térkép a /tags/ oldalon =====
+  // ===== Large map on the /tags/ page =====
   function initTagsPage() {
   const wrap = document.getElementById('tag-map');
   const cloud = document.getElementById('tags-cloud');
@@ -174,7 +174,7 @@
   const svg = wrap.querySelector('svg');
   let built = false;
 
-  // ===== Felhő / Térkép váltó (a #map az URL-ben megosztható) =====
+  // ===== Cloud / map switch (#map in the URL can be shared) =====
   sw.hidden = false;
   function show(view) {
     const isMap = view === 'map';
@@ -193,13 +193,13 @@
   if (location.hash === '#map') show('map');
 
   async function build() {
-    // A betűtípusnak betöltve kell lennie, különben a feliratok mérete, így az elrendezés is más lenne
+    // The font must be loaded, otherwise the label sizes, and with them the layout, would differ
     const [data] = await Promise.all([loadGraph(wrap.dataset.src), document.fonts.ready]);
     const { nodes, links, neighbors, index } = initGraph(data);
 
-    // ===== Csomópontok (a szimuláció előtt, hogy a feliratok mérhetők legyenek) =====
-    // A viewBox a doboz valódi pixelméretét követi, így álló (mobil) dobozban
-    // sem zsugorodik keskeny csíkká a gráf. A közepe a 0,0 pont marad.
+    // ===== Nodes (before the simulation, so the labels can be measured) =====
+    // The viewBox follows the real pixel size of the box, so in a portrait (mobile) box
+    // the graph does not shrink to a narrow strip either. Its centre stays at 0,0.
     let W = 1000, H = 700;
     function sizeViewBox() {
       const r = svg.getBoundingClientRect();
@@ -211,13 +211,13 @@
     const g = el('g');
     const lineLayer = el('g', { class: 'map-links' });
     const nodeLayer = el('g', { class: 'map-nodes' });
-    // A feliratok külön, legfelső rétegben: pont nem takarhat bele egy feliratba
+    // Labels sit in a separate top layer: no point may cover a label
     const labelLayer = el('g', { class: 'map-labels' });
     g.append(lineLayer, nodeLayer, labelLayer);
     svg.appendChild(g);
 
     const lines = links.map(() => lineLayer.appendChild(el('line')));
-    // A felirat-csoport ugyanazokat az osztályokat kapja, mint a pont, így a CSS mindkettőre hat
+    // The label group gets the same classes as the point, so the CSS applies to both
     const labels = [];
     const groups = nodes.map(n => {
       const cls = nodeClass(n);
@@ -243,7 +243,7 @@
     const sim = makeSim(nodes, links, H / W);
     sim.run();
 
-    // Felirat a pont jobb ('start') vagy bal ('end') oldalán
+    // Label on the right ('start') or left ('end') side of the point
     function setSide(i, anchor) {
       const t = labels[i].querySelector('text');
       const xv = anchor === 'end' ? -(nodes[i].r + 3) : nodes[i].r + 3;
@@ -253,8 +253,8 @@
       return t;
     }
 
-    // Álló dobozban (mobil) a gráf bal felén a felirat a pont bal oldalára kerül, így a kép szimmetrikus;
-    // a felirat és az ütközési doboz tükröződik, utána az új átfedések feloldása. Fekvő dobozban nincs hatása.
+    // In a portrait box (mobile) labels on the left half of the graph go to the left of their point, so the picture is symmetric;
+    // the label and its collision box are mirrored, then the new overlaps are resolved. In a landscape box it has no effect.
     if (H > W) {
       nodes.forEach((n, i) => {
         if (n.x >= 0 || !n.lbl) return;
@@ -266,8 +266,8 @@
       sim.settle();
     }
 
-    // ===== Rajz =====
-    // A kiemelt felirat a saját oldalán áll; ha ott a doboz szélébe ütközne, a pont másik oldalára kerül
+    // ===== Drawing =====
+    // A highlighted label stays on its side; if it would hit the edge of the box there, it moves to the other side of the point
     function placeLabel(i) {
       const box = svg.getBoundingClientRect();
       if (nodes[i].left) {
@@ -277,8 +277,8 @@
       }
     }
 
-    // Kicsinyített nézetben a pontok és feliratok nem mennek egy olvasható méret alá
-    // (telefonon a teljes gráf csak így fér ki használhatóan); a vonalak rendesen skálázódnak.
+    // When zoomed out, points and labels do not go below a readable size
+    // (only this way does the whole graph fit usably on a phone); the lines scale normally.
     const MIN_K = 0.75;
     let nodeScale = 1;
     function drawNodes() {
@@ -289,14 +289,14 @@
       });
       cullLabels();
     }
-    // Ha a feliratok a pontokhoz képest nagyobbak (kicsinyítve, főleg mobilon), összeérhetnek:
-    // a több cikket viselő tag felirata marad, az ütköző kisebbé elrejtődik. Nagyításkor visszajönnek.
+    // If labels are large compared with the points (zoomed out, mostly on mobile), they can touch:
+    // the label of the tag with more articles stays, the smaller one it collides with is hidden. They come back when zooming in.
     const labelOrder = nodes.map((n, i) => i).filter(i => nodes[i].kind === 'tag' && nodes[i].lbl)
       .sort((a, b) => (nodes[b].count || 0) - (nodes[a].count || 0));
     function cullLabels() {
       const s = nodeScale;
-      // Akadály csak a már kirakott felirat; a pontok alatta vannak, a kontúr elválasztja őket
-      // 3 egységnyi térköz kell két felirat közé, hogy ne fussanak össze egy sorrá
+      // Only labels already placed are obstacles; the points are underneath, the outline separates them
+      // 3 units of space are needed between two labels, so they do not run together into one line
       const over = (r, o) => Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0) > -3 && Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0) > -1;
       const shown = [];
       labelOrder.forEach(i => {
@@ -316,8 +316,8 @@
       drawNodes();
     }
 
-    // ===== Nézet: eltolás és nagyítás =====
-    // A nagyítás célértéket állít, a nézet képkockánként finoman közelít hozzá.
+    // ===== View: pan and zoom =====
+    // Zooming sets a target, and the view approaches it smoothly frame by frame.
     const view = { x: 0, y: 0, k: 1 };
     const goal = { x: 0, y: 0, k: 1 };
     let viewAnim = false;
@@ -345,11 +345,11 @@
       setView(fitGoal(), animate);
     }
     function fitGoal() {
-      // A bal alsó súgó sávját kihagyja, hogy ne takarjon pontot
+      // Leaves out the strip of the help in the bottom left, so it does not cover a point
       const hint = [...wrap.querySelectorAll('.tag-map-hint')].find(h => h.offsetHeight);
       const hb = hint ? hint.offsetHeight + 8 : 0;
-      // A feliratokkal együtt mért kiterjedés, hogy a szélső felirat se vágódjon le.
-      // A felirat kicsinyítve nem megy a MIN_K méret alá, ezért a nagyítás pár lépésben áll be.
+      // The extent measured with the labels, so the outermost label is not cut off either.
+      // Zoomed out, a label does not go below the MIN_K size, so the zoom settles in a few steps.
       let k = 1, x0, y0, x1, y1;
       for (let it = 0; it < 4; it++) {
         const s = Math.max(1, MIN_K / k);
@@ -362,21 +362,21 @@
       }
       return { k, x: -k * (x0 + x1) / 2, y: -k * (y0 + y1) / 2 - hb / 2 };
     }
-    // A célnézetből számol, így gyors egymás utáni görgetések is pontosan összeadódnak
+    // Computes from the target view, so quick successive scrolls add up exactly
     function zoomAt(px, py, factor) {
       const k = Math.max(0.2, Math.min(5, goal.k * factor));
       setView({ k, x: px - (px - goal.x) * (k / goal.k), y: py - (py - goal.y) * (k / goal.k) }, true);
     }
-    // Képernyő-koordináta → viewBox-koordináta
+    // Screen coordinates → viewBox coordinates
     function toSvg(e) {
       const p = svg.createSVGPoint();
       p.x = e.clientX; p.y = e.clientY;
       return p.matrixTransform(svg.getScreenCTM().inverse());
     }
-    // viewBox-koordináta → gráf-koordináta
+    // viewBox coordinates → graph coordinates
     function toGraph(p) { return { x: (p.x - view.x) / view.k, y: (p.y - view.y) / view.k }; }
 
-    // ===== Animáció húzáskor =====
+    // ===== Animation while dragging =====
     let running = false, dragging = null;
     function loop() {
       sim.tick(); draw();
@@ -389,11 +389,11 @@
       if (!running) { running = true; requestAnimationFrame(loop); }
     }
 
-    // ===== Egér/érintés: pont húzása, háttér eltolása, kétujjas nagyítás, koppintás =====
-    const pts = new Map();          // aktív mutatók (ujjak/egér): pointerId → viewBox-pont
+    // ===== Mouse/touch: dragging a point, panning the background, two-finger zoom, tap =====
+    const pts = new Map();          // active pointers (fingers/mouse): pointerId → viewBox point
     let pan = null, pinch = null, moved = 0, down = null, dragStarted = false;
     function startPan(p) {
-      Object.assign(view, goal);   // futó nagyítás-animáció közben se ugorjon
+      Object.assign(view, goal);   // do not jump during a running zoom animation either
       pan = { x: p.x - view.x, y: p.y - view.y };
     }
     function pinchState() {
@@ -402,14 +402,14 @@
     }
     svg.addEventListener('pointerdown', e => {
       const p = toSvg(e);
-      if (e.isPrimary) { pts.clear(); pinch = null; }   // elveszett felengedés ne ragadjon be
+      if (e.isPrimary) { pts.clear(); pinch = null; }   // a lost release must not get stuck
       pts.set(e.pointerId, p);
       svg.setPointerCapture(e.pointerId);
       if (pts.size === 2) {
-        // Második ujj: a pont-húzás vagy eltolás helyett kétujjas nagyítás és mozgatás
+        // Second finger: two-finger zoom and move instead of dragging a point or panning
         if (dragging !== null) { nodes[dragging].fixed = false; dragging = null; sim.alphaTarget = 0; }
         pan = null;
-        moved = Infinity;          // ebből már nem lesz koppintás
+        moved = Infinity;          // this can no longer become a tap
         Object.assign(view, goal);
         const s = pinchState();
         pinch = { d: s.d, k: view.k, gm: toGraph(s.m) };
@@ -420,8 +420,8 @@
       moved = 0;
       down = { x: e.clientX, y: e.clientY };
       if (a) {
-        // A szimuláció csak valódi húzásnál indul: sima kattintásra a gráf nem mozdul,
-        // így a második kattintás is ugyanott találja a pontot
+        // The simulation starts only on a real drag: a plain click does not move the graph,
+        // so a second click finds the point in the same place
         dragging = groups.indexOf(a);
         nodes[dragging].fixed = true;
         dragStarted = false;
@@ -434,14 +434,14 @@
       const p = toSvg(e);
       pts.set(e.pointerId, p);
       if (pinch) {
-        // A két ujj közti gráfpont az ujjak közepén marad, a távolság aránya nagyít
+        // The graph point between the two fingers stays at their midpoint, the ratio of distances zooms
         const s = pinchState();
         const k = Math.max(0.2, Math.min(5, pinch.k * s.d / pinch.d));
         setView({ k, x: s.m.x - pinch.gm.x * k, y: s.m.y - pinch.gm.y * k }, false);
         return;
       }
       if (dragging === null && !pan) return;
-      // Képernyőn mért elmozdulás a lenyomás helyétől (érintésnél a movementX nem mindenhol megbízható)
+      // Movement measured on screen from the press position (on touch, movementX is not reliable everywhere)
       moved = Math.max(moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
       if (dragging !== null) {
         if (!dragStarted) {
@@ -458,17 +458,17 @@
     function release() {
       if (dragging !== null) nodes[dragging].fixed = false;
       dragging = null; pan = null;
-      sim.alphaTarget = 0;   // elengedés után a gráf fokozatosan megnyugszik
+      sim.alphaTarget = 0;   // after release the graph calms down gradually
     }
-    // A pointer capture miatt a click a térképre megy, nem a pontra: a megnyitást
-    // itt végezzük, ha a ponton lenyomva-elengedve nem volt húzás.
-    // Érintésnél az első koppintás csak kiemel (nincs hover), a második nyit.
+    // Because of pointer capture the click goes to the map, not to the point: opening is
+    // done here, if the point was pressed and released without a drag.
+    // On touch the first tap only highlights (there is no hover), the second opens.
     svg.addEventListener('pointerup', e => {
       if (!pts.delete(e.pointerId)) return;
       if (pinch) {
         if (pts.size < 2) {
           pinch = null;
-          // Ha egy ujj fent maradt, onnan sima eltolás folytatódik, ugrás nélkül
+          // If one finger stays down, a plain pan continues from there without a jump
           if (pts.size === 1) startPan([...pts.values()][0]);
         }
         return;
@@ -477,11 +477,11 @@
       if (dragging !== null && tap) {
         const i = dragging, url = nodes[i].url;
         release();
-        if (armed !== i) { armed = i; focus(i); return; }   // első kattintás/koppintás: kijelölés
+        if (armed !== i) { armed = i; focus(i); return; }   // first click/tap: select
         location.href = url;
         return;
       }
-      if (pan && tap) { armed = null; blur(); }   // üres helyre kattintás: kijelölés off
+      if (pan && tap) { armed = null; blur(); }   // click on empty space: deselect
       release();
     });
     svg.addEventListener('pointercancel', e => {
@@ -489,8 +489,8 @@
       if (pts.size < 2) pinch = null;
       release();
     });
-    // Egérrel/érintéssel a pointerup nyit; a natív link csak billentyűzetről (Enter) menjen,
-    // különben egyes böngészőkben kétszer nyílna, vagy húzás után is megnyílna.
+    // With mouse/touch pointerup opens; the native link should only work from the keyboard (Enter),
+    // otherwise some browsers would open it twice, or open it after a drag too.
     svg.addEventListener('click', e => {
       if (e.detail !== 0 && e.target.closest('.node')) e.preventDefault();
     }, true);
@@ -498,7 +498,7 @@
     svg.addEventListener('wheel', e => {
       e.preventDefault();
       const p = toSvg(e);
-      // Arányos nagyítás: touchpadon apró lépések, egérgörgőn egy kattanás ~18%
+      // Proportional zoom: tiny steps on a touchpad, ~18% per notch on a mouse wheel
       const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1);
       zoomAt(p.x, p.y, Math.exp(-Math.max(-100, Math.min(100, dy)) * 0.002));
     }, { passive: false });
@@ -510,8 +510,8 @@
       else zoomAt(0, 0, z.dataset.zoom === 'in' ? 1.3 : 1 / 1.3);
     });
 
-    // ===== Kiemelés: a pont és a szomszédai, a többi elhalványul =====
-    // armed: az egyszer már kattintott/koppintott pont; a második kattintás ezt nyitja meg
+    // ===== Highlight: the point and its neighbours, the rest fades =====
+    // armed: the point already clicked/tapped once; the second click opens it
     let focused = null, armed = null;
     function focus(i) {
       blur();
@@ -529,8 +529,8 @@
       nodes.forEach((n, i) => mark(i, 'hl', false));
       lines.forEach(li => li.classList.remove('hl'));
     }
-    // Hover csak egérrel; érintésnél a koppintás kezeli a kiemelést.
-    // Egérrel elhagyva a pontot a kijelölt pont kiemelése tér vissza.
+    // Hover only with a mouse; on touch the tap handles highlighting.
+    // Leaving the point with the mouse brings back the highlight of the selected point.
     groups.forEach((gr, i) => {
       gr.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && dragging === null) focus(i); });
       gr.addEventListener('pointerleave', e => {
@@ -538,13 +538,13 @@
         if (armed !== null) focus(armed); else blur();
       });
       gr.addEventListener('focus', () => focus(i));
-      // Ha a fókusz máshová kerül (pl. gombra), a kijelölés is megszűnik: újra két kattintás kell
+      // If focus moves elsewhere (e.g. to a button), the selection ends too: two clicks are needed again
       gr.addEventListener('blur', () => { armed = null; blur(); });
     });
 
-    // Ha a kezdő nézet a MIN_K alá kicsinyít (mobilon), a pontok és feliratok s-szer nagyobbak, mint a
-    // szimuláció dobozai, és összeérnek: ilyenkor az átfedések feloldása a felnagyított dobozokkal fut újra.
-    // A szétnyomás után a nézet kicsit tovább kicsinyít, ezért pár kör, amíg az s beáll. Asztali gépen s = 1.
+    // If the initial view zooms out below MIN_K (on mobile), points and labels are s times larger than the
+    // simulation's boxes and touch: then the overlaps are resolved again with the enlarged boxes.
+    // After pushing apart, the view zooms out a little more, so a few rounds until s settles. On desktop s = 1.
     for (let it = 0, used = 1; it < 3; it++) {
       const s = Math.max(1, MIN_K / fitGoal().k);
       if (s <= used * 1.01) break;
@@ -558,8 +558,8 @@
     draw();
     fit();
 
-    // /tags/?focus=<cikk útvonala>#map: a mini-mapről érkezve a cikk középen áll, kiemelve;
-    // egy további kattintás megnyitja
+    // /tags/?focus=<article path>#map: arriving from the mini-map the article sits in the centre, highlighted;
+    // one more click opens it
     const f = new URLSearchParams(location.search).get('focus');
     const fi = f ? index.get('p:' + f) : undefined;
     if (fi !== undefined) {
@@ -571,9 +571,9 @@
   }
   }
 
-  // ===== Mini-map a cikkek alján =====
-  // A teljes térkép kicsiben, halványan; csak a cikk és a tagjei emelkednek ki, névvel.
-  // Nem interaktív: az egész doboz egy link a nagy térképre. Csak a képernyő közelében épül fel.
+  // ===== Mini-map at the bottom of articles =====
+  // The whole map, small and faint; only the article and its tags stand out, with names.
+  // Not interactive: the whole box is a link to the large map. Built only near the viewport.
   function initMiniMaps() {
     const boxes = document.querySelectorAll('.mini-map[data-src]');
     if (!boxes.length) return;
@@ -597,7 +597,7 @@
     const me = index.get(box.dataset.node);
     if (me === undefined) { box.hidden = true; return; }
 
-    // Mérés ugyanazzal a stílussal, mint a nagy térképen, hogy az elrendezés is ugyanaz legyen
+    // Measuring with the same style as on the large map, so the layout is the same too
     const probe = el('g');
     svg.appendChild(probe);
     const texts = nodes.map(n => {
@@ -621,7 +621,7 @@
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const P = n => ({ x: (n.x - cx) * k, y: (n.y - cy) * k });
 
-    // Kiemelve: a cikk és a tagjei; a többi pont és vonal halvány háttér
+    // Highlighted: the article and its tags; the other points and lines are a faint background
     const hl = new Set([me, ...neighbors[me]]);
     const lineLayer = el('g', { class: 'map-links' });
     const nodeLayer = el('g', { class: 'map-nodes' });
@@ -631,7 +631,7 @@
       const on = l.s === me || l.t === me;
       lineLayer.appendChild(el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: on ? 'hl' : '' }));
     });
-    // A pontok a térképpel együtt kicsinyednek (legalább 1,5 px sugárral), a feliratok olvasható méretűek maradnak
+    // Points shrink with the map (radius at least 1.5 px), labels stay at a readable size
     const dotR = (n, i) => i === me ? 4.5 : Math.max(1.5, n.r * k * (hl.has(i) ? 1.6 : 1));
     const items = [];
     nodes.forEach((n, i) => {
@@ -650,9 +650,9 @@
     svg.classList.add('has-focus');
     svg.append(lineLayer, nodeLayer, labelLayer);
 
-    // A kicsinyített térképen a kiemelt feliratok összeérnének: mindegyik az első szabad helyre
-    // kerül (jobbra, balra, fölé, alá). Előbb a cikk, aztán a tagek méret szerint; ami sehol
-    // nem fér el, az rejtve marad (a nagy térképen ott van).
+    // On the zoomed-out map the highlighted labels would touch: each goes to the first free spot
+    // (right, left, above, below). First the article, then the tags by size; whatever does not
+    // fit anywhere stays hidden (it is there on the large map).
     items.sort((a, b) => (a.i === me ? -1 : b.i === me ? 1 : (nodes[b.i].count || 0) - (nodes[a.i].count || 0)));
     const placed = [];
     const over = (r, o) => Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0) > -3 && Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0) > -1;

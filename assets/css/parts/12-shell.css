@@ -1,5 +1,5 @@
-/* ===== $_ : mini-shell egy terminálablakban (<details class="sh">) ===== */
-/* A logó mint prompt: a ~/brtkcs + WERKSTATT blokk áll, mellette nő a szekció */
+/* ===== $_ : a mini-shell in a terminal window (<details class="sh">) ===== */
+/* The logo as a prompt: the ~/brtkcs + WERKSTATT block stays, the section grows beside it */
 .header-left {
   display: flex;
   align-items: flex-start;
@@ -46,14 +46,14 @@
   border-color: var(--color-olive);
 }
 
-/* Desktopon a téma-kapcsoló mellé kerül */
+/* On desktop it sits next to the theme toggle */
 @media (min-width: 901px) {
   .sh { order: 2; }
   .header-right { order: 3; }
 }
 
-/* A panel átlátszó sáv a fejléc alatt; benne úszik az ablak. A sáv nem fogja meg a kattintást,
-   így az ablak mellé kattintva a site.js bezárja a panelt. */
+/* The panel is a transparent strip under the header; the window floats in it. The strip does not catch clicks,
+   so a click beside the window lets site.js close the panel. */
 .sh-panel {
   position: fixed;
   left: 0;
@@ -66,7 +66,7 @@
   font-family: var(--font-mono);
 }
 
-/* Az ablak: asztalon a cikkhasáb szélessége, mobilon a lap kerete (a sáv margója) */
+/* The window: the article column on desktop, the page frame on mobile (the strip's margin) */
 .sh-window {
   pointer-events: auto;
   max-width: var(--content-max);
@@ -78,7 +78,7 @@
   box-shadow: 0 12px 28px var(--black-06);
 }
 
-/* Címsor, mint a 404-oldalon: három pont és a cím */
+/* Title bar, as on the 404 page: three dots and the title */
 .sh-bar {
   display: flex;
   align-items: center;
@@ -106,7 +106,7 @@
   cursor: pointer;
 }
 
-/* A pont kicsi marad, az érintési felület nagyobb: asztalon 24, érintőképernyőn 32 px */
+/* The dot stays small, the touch area is larger: 24 px on desktop, 32 px on touch screens */
 .sh-btn::before {
   content: "";
   position: absolute;
@@ -137,7 +137,7 @@
   text-overflow: ellipsis;
 }
 
-/* A gombok szélessége a cím túloldalán is, hogy a cím középen álljon */
+/* The width of the buttons on the other side of the title too, so the title stays centred */
 .sh-buttons:not([hidden]) + .sh-title {
   margin-right: calc(30px + 1rem);
 }
@@ -146,7 +146,7 @@
   padding: 1rem 1.25rem 1.25rem;
 }
 
-/* Összecsukva csak a címsor és a prompt; nagyítva szélesebb, és a képernyő aljáig ér */
+/* Collapsed: only the title bar and the prompt; maximized: wider and down to the bottom of the screen */
 .sh-panel.is-min .sh-inner > :not(.sh-line) {
   display: none;
 }
@@ -156,7 +156,7 @@
   min-height: calc(100vh - var(--header-height) - 1.75rem);
 }
 
-/* JS nélkül az "ls" sor áll a prompt helyén; JS-sel a szabad prompt */
+/* Without JS the "ls" line stands in place of the prompt; with JS the free prompt */
 .ls-cmd {
   margin: 0;
   font-size: 0.95rem;
@@ -200,7 +200,7 @@
   opacity: 0.5;
 }
 
-/* Blokk-kurzor a sor végén; üres promptnál a helyőrző előtt áll */
+/* Block cursor at the end of the line; with an empty prompt it sits before the placeholder */
 .sh-cursor {
   display: none;
   width: 0.6em;
@@ -230,7 +230,7 @@
   .sh-cursor { animation: none; }
 }
 
-/* A beírt szöveg mint teljes grep-parancs, halványan */
+/* The typed text as a full grep command, faint */
 .sh-echo {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
@@ -264,7 +264,7 @@
   margin: 0;
 }
 
-/* Keskeny képernyőn a leírás a parancs alá kerül, különben szavanként törne */
+/* On narrow screens the description goes under the command, otherwise it would break word by word */
 @media (max-width: 600px) {
   .sh-help-list {
     grid-template-columns: 1fr;
@@ -289,14 +289,14 @@
   color: var(--color-olive-text);
 }
 
-/* Tab: a lehetséges kiegészítések egymás mellett, mint a bash-ben */
+/* Tab: the possible completions side by side, as in bash */
 .sh-complete {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 3ch;
 }
 
-/* Hibaüzenet, mint a 404-oldalon */
+/* Error message, as on the 404 page */
 .sh-err {
   color: var(--color-rust);
 }
@@ -390,7 +390,7 @@
   display: none;
 }
 
-/* Kiemelés a találatban és a céloldalon (pagefind-highlight.js) */
+/* Highlight in the hit and on the target page (pagefind-highlight.js) */
 .grep-excerpt mark,
 mark.pagefind-highlight {
   background: var(--olive-30);

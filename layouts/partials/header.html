@@ -1,12 +1,12 @@
-{{/* A logó mint prompt: ~/brtkcs, utána az aktuális szekció (cikknél is csak a szekció), nyelvi előtag nélkül */}}
+{{/* The logo as a prompt: ~/brtkcs, then the current section (only the section in an article too), without the language prefix */}}
 {{ $cwd := "" }}
 {{ $cwdURL := "" }}
 {{ with .Section }}
   {{ $cwd = . }}
   {{ with $.Site.GetPage (printf "/%s" .) }}{{ $cwdURL = .RelPermalink }}{{ end }}
 {{ end }}
-{{/* Pagefind-szűrők a mini-shell grep kapcsolóihoz (grep szó filozofia/, --tag=vers). A Pagefind a
-     data-pagefind-body-n kívül is beolvassa őket; a név ugyanaz, mint a shell útvonalában. */}}
+{{/* Pagefind filters for the mini-shell grep options (grep word filozofia/, --tag=vers). Pagefind reads them
+     outside data-pagefind-body too; the name is the same as in the shell path. */}}
 {{ if or $cwd (.GetTerms "tags") }}
 <div hidden>
   {{ with $cwd }}<span data-pagefind-filter="section:{{ . }}"></span>{{ end }}
@@ -23,11 +23,11 @@
       {{ with $cwd }}<a href="{{ $cwdURL }}" class="logo-cwd"><span class="logo-slash">/</span>{{ . }}</a>{{ end }}
     </div>
 
-    {{/* $_ : mini-shell egy terminálablakban. JS nélkül a <details> megnyílik, és az ls-lista működik;
-         a címsor gombjait és a promptot a shell.js teszi láthatóvá. */}}
+    {{/* $_ : a mini-shell in a terminal window. Without JS the <details> opens and the ls list works;
+         shell.js shows the title bar buttons and the prompt. */}}
     {{ $path := printf "~/brtkcs%s" (cond (ne $cwd "") (printf "/%s" $cwd) "") }}
-    {{/* A cd céljai: név → cím. A név az URL utolsó tagja (a nyelvi előtag nélkül), így a shell útvonala
-         ugyanaz, mint a böngészőé; külső menüpontnál a menü azonosítója, értéke {"link": URL}. */}}
+    {{/* The cd targets: name → URL. The name is the last part of the URL (without the language prefix), so the shell path
+         matches the browser's; for an external menu item the menu identifier, with the value {"link": URL}. */}}
     {{ $dirs := dict }}
     {{ range .Site.Menus.main }}
       {{ if strings.HasPrefix .URL "http" }}
@@ -42,7 +42,7 @@
         {{ $dirs = merge $dirs (dict (path.Base (strings.TrimSuffix "/" .RelPermalink)) .RelPermalink) }}
       {{ end }}
     {{ end }}
-    {{/* cd ..: cikkből (vagy címkeoldalról) a szekció listájára, a szekcióból a főoldalra */}}
+    {{/* cd ..: from an article (or a tag page) to the section list, from a section to the home page */}}
     {{ $up := .Site.Home.RelPermalink }}
     {{ if and $cwdURL (ne .RelPermalink $cwdURL) }}{{ $up = $cwdURL }}{{ end }}
     <details class="sh">
@@ -92,7 +92,7 @@
     </details>
 
     <nav class="main-nav">
-      {{/* Belső pont (pageRef) csak akkor, ha a szekció ezen a nyelven létezik */}}
+      {{/* Internal item (pageRef) only if the section exists in this language */}}
       {{ range .Site.Menus.main }}
         {{ if or .Page (strings.HasPrefix .URL "http") }}
         <a href="{{ .URL }}" class="nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }}" data-section="{{ .Identifier }}">
@@ -103,8 +103,8 @@
     </nav>
 
     <div class="header-right">
-      {{/* Nyelvváltó: csak ha van másik nyelvű változat. Listaoldalaknak (főoldal, tagek) minden nyelven
-           van változata, ott csak akkor számít, ha az adott nyelven van tartalom. */}}
+      {{/* Language switch: only if there is a version in another language. List pages (home, tags) exist in every
+           language, there it counts only if that language has content. */}}
       {{ $others := 0 }}
       {{ range .AllTranslations }}
         {{ if and (ne .Lang $.Lang) (or .IsPage (gt (len .Site.RegularPages) 0)) }}{{ $others = add $others 1 }}{{ end }}

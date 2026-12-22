@@ -85,11 +85,11 @@
   background: var(--bg-secondary);
 }
 
-/* Mobilon a túl széles táblázat saját vízszintes görgetést kap, mint a kódblokk,
-   és nem szélesíti ki az oldalt */
-/* Görgetési árnyék: csak azon az oldalon látszik, amerre még van tartalom.
-   A takaró sávok a tartalommal együtt mozognak (local), az árnyékok a dobozhoz
-   rögzülnek (scroll); a takarónak a táblázat mögötti háttér színét kell kapnia. */
+/* On mobile a table that is too wide gets its own horizontal scrolling, like the code block,
+   and does not widen the page */
+/* Scroll shadow: shows only on the side where there is more content.
+   The covering strips move with the content (local), the shadows stay fixed to the box
+   (scroll); the cover needs the background colour behind the table. */
 @media (max-width: 600px) {
   .content-body table {
     --scroll-bg: var(--bg-primary);

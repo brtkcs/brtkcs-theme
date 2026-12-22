@@ -1,10 +1,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{{/* Tag-oldalon a tag eredeti alakja, nem a nagybetűsített .Title; a tag-összesítő címe az oldal nyelvén */}}
+{{/* On a tag page the original form of the tag, not the capitalized .Title; the title of the tag overview in the page language */}}
 {{ $pageTitle := .Title }}
 {{ if eq .Kind "term" }}{{ $pageTitle = .Data.Term }}{{ end }}
 {{ if eq .Kind "taxonomy" }}{{ $pageTitle = i18n (printf "taxonomy_%s" .Data.Plural) | default .Title }}{{ end }}
-{{/* Leírás: a cikk description-je vagy kivonata, egyébként a site leírása */}}
+{{/* Description: the article's description or summary, otherwise the site description */}}
 {{ $desc := .Site.Params.description }}
 {{ if and (eq .Section "podcast") site.Params.podcast.description }}{{ $desc = site.Params.podcast.description }}{{ end }}
 {{ if .Description }}{{ $desc = .Description }}{{ else if .IsPage }}{{ with partial "excerpt.html" . }}{{ $desc = . }}{{ end }}{{ end }}
@@ -12,7 +12,7 @@
 <meta name="description" content="{{ $desc }}">
 {{ with .Site.Params.social.harbor }}<link rel="me" href="{{ . }}">{{ end }}
 
-<!-- Nyelvi változatok a keresőknek (listaoldalnál csak a tartalommal bíró nyelvek) -->
+<!-- Language versions for search engines (on list pages only the languages with content) -->
 {{ $alts := slice }}
 {{ range .AllTranslations }}
   {{ if or .IsPage (gt (len .Site.RegularPages) 0) }}{{ $alts = $alts | append . }}{{ end }}
@@ -29,7 +29,7 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
-{{/* Kép: saját kép, podcast-borító, vagy generált terminál-kártya (lásd og-image.html) */}}
+{{/* Image: own image, podcast cover, or a generated terminal card (see og-image.html) */}}
 {{ $og := partial "og-image.html" . }}
 <meta property="og:image" content="{{ $og.url }}">
 {{ if $og.generated }}
@@ -37,7 +37,7 @@
 <meta property="og:image:height" content="630">
 {{ end }}
 <meta property="og:image:alt" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }}{{ end }}">
-{{/* Az Open Graph nyelv_ORSZÁG alakot vár */}}
+{{/* Open Graph expects the lang_COUNTRY form */}}
 <meta property="og:locale" content="{{ index (dict "hu" "hu_HU" "en" "en_US" "de" "de_DE") .Site.Language.Lang | default .Site.Language.Lang }}">
 {{ if and .IsPage (not .Date.IsZero) }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +46,7 @@
 <meta name="twitter:description" content="{{ $desc }}">
 
 <!-- Local Fonts -->
-{{/* A Plex Sans csak a nyomtatásban és néhány díszítő sorban kell: nincs előtöltve */}}
+{{/* Plex Sans is needed only in print and a few decorative lines: not preloaded */}}
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>

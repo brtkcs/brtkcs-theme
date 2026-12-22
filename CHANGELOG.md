@@ -6,6 +6,10 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ## [Unreleased]
 
+### Changed
+
+- Code comments in JavaScript, CSS and templates are in English; the built site is unchanged.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added

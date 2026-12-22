@@ -181,7 +181,7 @@
   color: var(--accent);
 }
 
-/* Szekció-specifikus border színek */
+/* Section-specific border colours */
 .home-wrapper .section-source .section-header {
   border-bottom-color: var(--color-olive);
 }

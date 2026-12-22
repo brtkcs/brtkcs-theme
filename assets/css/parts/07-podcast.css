@@ -163,7 +163,7 @@
   min-width: 0;
 }
 
-/* A dobozban a cím kisebb, hogy elférjen a borító mellett */
+/* In the box the title is smaller, so it fits beside the cover */
 .episode-media .post-header {
   margin: 0 0 1rem;
 }
@@ -177,7 +177,7 @@
   margin: 0 0 2rem;
 }
 
-/* A dobozban a lejátszónak nem kell saját kerete */
+/* In the box the player needs no frame of its own */
 .episode-media .media-player,
 .episode-media .podcast-player {
   margin: 0;
@@ -189,7 +189,7 @@
   padding: 0;
 }
 
-/* Keskeny helyen a csúszka saját sorba kerül a gombok fölé */
+/* Where space is narrow the slider moves to its own line above the buttons */
 .episode-media.has-cover .player-controls {
   flex-wrap: wrap;
 }
@@ -212,9 +212,9 @@
   }
 }
 
-/* Mobilon a dobozban: a hossz ne törjön, a gombok egy sorban maradjanak.
-   A globális .volume-control { width: 100% } itt felülírva; a hangerő-csúszka
-   helyett a telefon gombjai, a némítás megmarad. */
+/* On mobile in the box: the length must not break, the buttons stay on one line.
+   The global .volume-control { width: 100% } is overridden here; instead of the volume slider
+   the phone's own buttons are used, mute stays. */
 @media (max-width: 768px) {
   .episode-media .post-duration {
     white-space: nowrap;
@@ -245,7 +245,7 @@
   }
 }
 
-/* Nagyon keskeny kijelzőn a teljes hossz csak a meta-sorban látszik */
+/* On very narrow screens the full length shows only in the meta line */
 @media (max-width: 359px) {
   .episode-media .duration-display {
     display: none;

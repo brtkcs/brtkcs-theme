@@ -20,7 +20,7 @@
   transform: translateY(0);
 }
 
-/* Transzparens header az oldal tetején */
+/* Header transparent at the top of the page */
 .site-header.at-top {
   background: transparent;
   backdrop-filter: none;
@@ -130,7 +130,7 @@
   width: 100%;
 }
 
-/* Szekció-specifikus színek */
+/* Section-specific colours */
 .nav-link[data-section="source"]::after { background: var(--color-olive); }
 .nav-link[data-section="podcast"]::after { background: var(--color-rust); }
 .nav-link[data-section="filozofia"]::after { background: var(--color-purple); }

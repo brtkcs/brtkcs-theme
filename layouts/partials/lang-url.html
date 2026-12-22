@@ -1,5 +1,5 @@
-{{- /* Belső link az aktuális nyelven: "/about/" → "/en/about/", ha az oldal létezik
-       ezen a nyelven; különben az eredeti (magyar) útvonal. */ -}}
+{{- /* Internal link in the current language: "/about/" → "/en/about/" if the page exists
+       in this language; otherwise the original (Hungarian) path. */ -}}
 {{- $url := . -}}
 {{- with site.GetPage (strings.TrimSuffix "/" .) -}}
   {{- $url = .RelPermalink -}}

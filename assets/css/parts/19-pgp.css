@@ -97,7 +97,7 @@
   font-family: var(--font-mono);
 }
 
-/* Manifesto link — szövegbe olvadó */
+/* Manifesto link: blends into the text */
 .manifesto-section a {
   color: inherit;
   text-decoration: none;

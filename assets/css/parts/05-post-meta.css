@@ -1,5 +1,5 @@
 /* ===== Post Meta ===== */
-/* A tagek, ha nem férnek ki, egészben új sorba kerülnek; a dátum és a hossz nem törik */
+/* Tags that do not fit move to a new line whole; the date and the length do not break */
 .post-meta {
   display: flex;
   flex-wrap: wrap;
@@ -41,7 +41,7 @@
   border-color: var(--accent);
 }
 
-/* Szekció-specifikus tag színek */
+/* Section-specific tag colours */
 .section-source .tag { 
   background: var(--olive-15);
   color: var(--color-olive-text);
@@ -99,7 +99,7 @@
   color: var(--color-near-black);
 }
 
-/* Tags oldal stílus */
+/* Tags page */
 .section-tags .tag {
   background: var(--bg-secondary);
   color: var(--text-primary);

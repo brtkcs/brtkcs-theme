@@ -1,7 +1,7 @@
-{{- /* OG-kép: dict "url" (abszolút) és "generated" (true, ha 1200×630-as generált kép).
-       1. A cikk saját képe (image:, csak fájlnév → /images/)
-       2. Podcast-szekció: a műsor borítója ([params.podcast] image)
-       3. Különben build közben generált, terminál stílusú 1200×630 PNG */ -}}
+{{- /* OG image: dict "url" (absolute) and "generated" (true for a generated 1200×630 image).
+       1. The article's own image (image:, a bare file name → /images/)
+       2. Podcast section: the show's cover ([params.podcast] image)
+       3. Otherwise a terminal-style 1200×630 PNG generated during the build */ -}}
 {{- $url := "" -}}
 {{- $generated := false -}}
 {{- $own := .Params.image -}}
@@ -17,30 +17,30 @@
   {{- $regular := resources.Get "fonts/IBMPlexMono-Regular.ttf" -}}
   {{- $bold := resources.Get "fonts/IBMPlexMono-SemiBold.ttf" -}}
 
-  {{- /* Színek: fekete háttér, olív kiemelés (v1.5.0: a sötét paletta olívja, az og-base.png kerete is), fehér cím */ -}}
+  {{- /* Colours: black background, olive accent (v1.5.0: the dark palette olive, also the frame of og-base.png), white title */ -}}
   {{- $green := "#B4BA5C" -}}
 
-  {{- /* Cím: tag-oldalon a tag eredeti alakja, főoldalon a site címe */ -}}
+  {{- /* Title: on a tag page the original form of the tag, on the home page the site title */ -}}
   {{- $title := .Title -}}
   {{- if eq .Kind "term" }}{{ $title = .Data.Term }}{{ end -}}
   {{- if eq .Kind "taxonomy" }}{{ $title = i18n (printf "taxonomy_%s" .Data.Plural) | default .Title }}{{ end -}}
   {{- if .IsHome }}{{ $title = site.Title }}{{ end -}}
 
-  {{- /* Prompt: az oldal útvonala, mintha egy fájlt nyitnánk meg */ -}}
-  {{- /* Az útvonalban nincs szóköz, ezért karakterre vágjuk (a truncate szóhatáron vágna) */ -}}
+  {{- /* Prompt: the page path, as if opening a file */ -}}
+  {{- /* The path has no spaces, so it is cut by characters (truncate would cut at a word boundary) */ -}}
   {{- $path := strings.Trim .RelPermalink "/" -}}
   {{- if gt (strings.RuneCount $path) 56 }}{{ $path = printf "%s…" (substr $path 0 56) }}{{ end -}}
   {{- $prompt := cond .IsHome "$ ls" (printf "$ cat %s" $path) -}}
 
-  {{- /* Fölötte a szekció, cikknél a dátummal (főoldalon üres) */ -}}
+  {{- /* Above it the section, with the date for an article (empty on the home page) */ -}}
   {{- $meta := .Section -}}
   {{- if .IsPage }}{{ $meta = printf "%s · %s" .Section (.Date.Format "2006-01-02") }}{{ end -}}
 
-  {{- /* Betűméret a cím hosszához, hogy ne érjen a láblécig */ -}}
+  {{- /* Font size by title length, so it does not reach the footer */ -}}
   {{- $len := strings.RuneCount $title -}}
   {{- $size := cond (le $len 40) 58 (cond (le $len 70) 48 40) -}}
 
-  {{- /* Sorok: @brtkcs a fejlécsávban; szekció és dátum, $ cat, cím; lent a prompt és a domain */ -}}
+  {{- /* Lines: @brtkcs in the title bar; section and date, $ cat, title; the prompt and the domain at the bottom */ -}}
   {{- $img := $base | images.Filter
       (images.Text "@brtkcs" (dict "font" $regular "size" 22 "color" "#A29D95" "x" 600 "y" 58 "alignx" "center"))
       (images.Text $meta (dict "font" $regular "size" 22 "color" "#A29D95" "x" 72 "y" 140))

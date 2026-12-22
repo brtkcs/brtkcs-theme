@@ -10,7 +10,7 @@
   {{ partial "header.html" . }}
   
   <main class="main-content">
-    {{/* Csak nyomtatásban: a cikk mint `cat`, a végén a forrás címe */}}
+    {{/* Print only: the article like `cat`, the source address at the end */}}
     {{ if .IsPage }}<p class="print-cat" aria-hidden="true">~/brtkcs/{{ .Section }} $ cat {{ path.Base .RelPermalink }}.md</p>{{ end }}
     {{ block "main" . }}{{ end }}
     <p class="print-eof" aria-hidden="true">{{ .Permalink }}</p>

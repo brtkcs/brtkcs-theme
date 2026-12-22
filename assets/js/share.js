@@ -1,5 +1,5 @@
-// Megosztás gomb: Web Share API, ha van (főleg mobil), különben link másolása.
-// A vágólap API csak https-en működik, ezért van egy régi, textarea-alapú tartalék is.
+// Share button: Web Share API where available (mostly mobile), otherwise copy the link.
+// The clipboard API works only over https, so there is an old textarea-based fallback too.
 (function () {
   const box = document.querySelector('.post-share');
   if (!box) return;
@@ -32,14 +32,14 @@
     const { title, url, copied } = btn.dataset;
     if (navigator.share) {
       try { await navigator.share({ title, url }); return; }
-      catch (e) { if (e.name === 'AbortError') return; }   // a menü bezárása nem hiba
+      catch (e) { if (e.name === 'AbortError') return; }   // closing the menu is not an error
     }
     try {
       await navigator.clipboard.writeText(url);
       done(copied);
     } catch (e) {
       if (copyFallback(url)) done(copied);
-      else window.prompt('', url);   // végső tartalék: a link kézzel másolható
+      else window.prompt('', url);   // last resort: the link can be copied by hand
     }
   });
 })();

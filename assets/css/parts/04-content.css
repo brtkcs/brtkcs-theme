@@ -14,7 +14,7 @@
 
 .content-wrapper.has-toc {
   grid-template-columns: 1fr 280px;
-  /* Tartalom + TOC együtt középen */
+  /* Content and TOC centred together */
   max-width: calc(var(--content-max) + 280px + 3rem);
 }
 
@@ -22,14 +22,14 @@
   max-width: var(--content-max);
 }
 
-/* Rácselemként a cikk ne szélesedjen a legszélesebb tartalmához (pl. hosszú kódsor):
-   enélkül TOC-os cikkeknél mobilon az egész oldal kiszélesedik, és a böngésző kicsinyít.
-   A kódblokk így a saját vízszintes görgetésével fér el. */
+/* As a grid item the article must not grow to its widest content (e.g. a long code line):
+   without this, articles with a TOC widened the whole page on mobile and the browser zoomed out.
+   The code block then fits with its own horizontal scrolling. */
 .content-wrapper > .content-body {
   min-width: 0;
 }
 
-/* TOC nélkül a tartalom középen, ne maradjon üres sáv jobbra */
+/* Without a TOC the content is centred, with no empty strip on the right */
 .content-wrapper:not(.has-toc) > .content-body {
   margin-inline: auto;
   width: 100%;
@@ -80,8 +80,8 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
   font-family: var(--font-sans);
 }
 
-/* Linkek rámutatáskor színt váltanak, aláhúzás nincs sehol: az alsó vonal blokk-linkeknél
-   (navigáció, mini-map, epizódlista) a teljes doboz alatt jelent meg, és egyik helyen sem illett */
+/* Links change colour on hover and have no underline anywhere: on block links (navigation,
+   mini-map, episode list) the bottom line appeared under the whole box and fitted nowhere */
 .content-body a {
   color: var(--color-olive-text);
   text-decoration: none;

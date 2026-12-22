@@ -1,6 +1,6 @@
 /* ===== Print CSS ===== */
 @media print {
-  /* Position fix — ez okozza a szétcsúszást */
+  /* Position fix: this is what caused the layout to fall apart */
   *,
   *::before,
   *::after {
@@ -12,7 +12,7 @@
     text-shadow: none !important;
   }
 
-  /* Elrejtett elemek */
+  /* Hidden elements */
   .site-header,
   .site-footer,
   .main-nav,
@@ -40,8 +40,8 @@
     font-family: 'IBM Plex Sans', sans-serif;
   }
 
-  /* Betűk: a szöveg Plex Sans, a címek és a kód Plex Mono, minden szekcióban
-     (a research saját JetBrains Monója itt nem érvényes; a --font-mono ott át van írva, ezért név szerint) */
+  /* Fonts: body text in Plex Sans, titles and code in Plex Mono, in every section
+     (research's own JetBrains Mono does not apply here; --font-mono is overridden there, hence by name) */
   .content-body,
   .content-body * {
     font-family: 'IBM Plex Sans', sans-serif !important;
@@ -105,7 +105,7 @@
     widows: 3;
   }
 
-  /* Linkek — belső linkek URL nélkül */
+  /* Links: internal links without URL */
   a[href]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
@@ -118,14 +118,14 @@
     content: "";
   }
 
-  /* Versek */
-  /* A sorokat a <br>-ek tördelik; pre-line mellett minden sorvég duplán számított */
+  /* Poems (Versek) */
+  /* The <br>s break the lines; with pre-line every line end counted twice */
   .section-versek .post-content {
     font-size: 12pt;
     line-height: 2;
   }
 
-  /* Idézet / epigraph */
+  /* Quote / epigraph */
   blockquote,
   .epigraph {
     border-left: 2px solid var(--print-rule) !important;
@@ -134,7 +134,7 @@
     margin: 1.5rem 0;
   }
 
-  /* Oldaltörés: a rövid blokkok egyben maradnak; a cikk egészére nem, mert az üres első oldalt hagyott */
+  /* Page breaks: short blocks stay together; not the whole article, as that left an empty first page */
   pre,
   blockquote,
   figure,
@@ -142,7 +142,7 @@
     page-break-inside: avoid;
   }
 
-  /* Kód blokkok */
+  /* Code blocks */
   pre, code {
     font-size: 9pt;
     border: 1px solid var(--print-border) !important;
@@ -151,7 +151,7 @@
     word-break: break-word;
   }
 
-  /* Papíron kisebb térköz a kódblokk körül és belül (a képernyős 1.5rem itt sok) */
+  /* On paper less space around and inside the code block (the screen's 1.5rem is too much here) */
   .content-body pre {
     padding: 0.6rem 0.8rem !important;
     margin: 1rem 0 !important;
@@ -159,12 +159,12 @@
     background: none !important;   /* white paper; the leporello edge is for the screen only */
   }
 
-  /* A research-calloutok "▶" dísze nincs a Plex betűkben, papíron elmarad */
+  /* The "▶" ornament of research callouts is not in the Plex fonts, so it is left out on paper */
   .section-research .callout-title::before {
     content: none !important;
   }
 
-  /* A kódblokkon belüli code ne kapjon saját keretet (függőleges vonalkák a sorok szélén) */
+  /* code inside a code block gets no frame of its own (vertical ticks at the line edges) */
   .code-copy { display: none !important; }
 
   pre code {
@@ -172,14 +172,14 @@
     padding: 0;
   }
 
-  /* Post meta: alsó vonal nélkül, a fejléc vonala zárja (különben dupla vonal) */
+  /* Post meta: no bottom line, the header line closes it (otherwise a double line) */
   .post-meta {
     font-size: 10pt;
     color: var(--print-muted) !important;
     margin-bottom: 0;
   }
 
-  /* Calloutok: hosszú doboz törhet, a keret oldalhatáron megismétlődik, nem nyitott dobozként folytatódik */
+  /* Callouts: a long box may break, the frame repeats at the page break instead of continuing as an open box */
   .content-body .callout {
     page-break-inside: auto;
     overflow: visible !important;
@@ -187,7 +187,7 @@
     box-decoration-break: clone;
   }
 
-  /* Oklevelek papíron: képek helyett névlista ("IBM IT Support · IBM / Coursera • 2025-09-06") */
+  /* Certificates on paper: a list of names instead of images ("IBM IT Support · IBM / Coursera • 2025-09-06") */
   .certs-intro,
   .cert-card img,
   .cert-lightbox {
@@ -224,7 +224,7 @@
     content: " · ";
   }
 
-  /* Nyomtatás mint `cat`: fent a parancs, lent a forrás címe, nem feltűnően */
+  /* Printing like `cat`: the command at the top, the source address at the bottom, unobtrusive */
   .print-cat,
   .print-eof {
     display: block !important;

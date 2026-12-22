@@ -1,10 +1,10 @@
-{{/* A mini-shell ls-adata, nyelvenként egy gyorsítótárazható JSON-fájl; a shell.js csak az első ls-kor tölti le.
-       pages: [{"t": cím, "u": URL}, …], a legújabb elöl
-       sec:   {"filozofia": [sorszám a pages-ben, …]}; csak a cikket tartalmazó szekciók, a többi (about,
-              werkstatt, üres szekció) az ls-ben fájl
-       tags:  [{"s": név (az URL utolsó tagja), "u": URL, "p": [sorszám, …]}, …], gyakoriság szerint
-     A szekciók és a címkék sorszámmal hivatkoznak a cikkekre, így egy cikk címe csak egyszer szerepel.
-     Hívás: partialCached "ls-index.html" . site.Language.Lang → erőforrás (.RelPermalink) */}}
+{{/* The mini-shell ls data, one cacheable JSON file per language; shell.js loads it on the first opening of the panel.
+       pages: [{"t": title, "u": URL}, …], newest first
+       sec:   {"filozofia": [index into pages, …]}; only sections with articles, the others (about,
+              werkstatt, empty sections) are files in ls
+       tags:  [{"s": name (the last part of the URL), "u": URL, "p": [index, …]}, …], by frequency
+     Sections and tags refer to articles by index, so each article title appears only once.
+     Call: partialCached "ls-index.html" . site.Language.Lang → resource (.RelPermalink) */}}
 {{ $pages := slice }}
 {{ $ix := dict }}
 {{ range site.RegularPages.ByDate.Reverse }}
@@ -24,8 +24,8 @@
   {{ end }}
 {{ end }}
 
-{{/* A címkéhez a címke oldalával egyezően a címkézett szekcióoldal (werkstatt/, werkstatt/dark/) is tartozik;
-     ezek itt kerülnek a pages végére */}}
+{{/* Like on the tag page, a tagged section page (werkstatt/, werkstatt/dark/) belongs to the tag too;
+     these are added to the end of pages here */}}
 {{ $tags := slice }}
 {{ with site.Taxonomies.tags }}
   {{ range .ByCount }}

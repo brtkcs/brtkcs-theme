@@ -1,4 +1,4 @@
-{{/* Podcast player partial - Audio és/vagy YouTube támogatással */}}
+{{/* Podcast player partial, with audio and/or YouTube support */}}
 
 {{ if or .Params.audioFile .Params.youtube }}
 <div class="media-player">
@@ -7,7 +7,7 @@
   {{ if .Params.youtube }}
   <div class="video-container">
     {{ $ytID := .Params.youtube }}
-    {{/* Ha teljes URL van megadva, kinyerjük az ID-t */}}
+    {{/* If a full URL is given, extract the ID */}}
     {{ if strings.Contains $ytID "youtube.com" }}
       {{ $ytID = index (split (index (split $ytID "v=") 1) "&") 0 }}
     {{ else if strings.Contains $ytID "youtu.be" }}
@@ -41,7 +41,7 @@
   <div class="podcast-player">
     <div class="player-container">
       {{ $audioSrc := .Params.audioFile }}
-      {{/* Ha csak fájlnév van, /audio/ prefix hozzáadása */}}
+      {{/* If it is a bare file name, add the /audio/ prefix */}}
       {{ if not (strings.HasPrefix $audioSrc "/") }}
         {{ if not (strings.HasPrefix $audioSrc "http") }}
           {{ $audioSrc = printf "/audio/%s" $audioSrc }}
@@ -90,7 +90,7 @@
           <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="100">
         </div>
         
-        {{/* Letöltés gomb */}}
+        {{/* Download button */}}
         <a href="{{ $audioSrc }}" download class="download-button" aria-label="{{ i18n "download" }}" title="{{ i18n "download_episode" }}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>

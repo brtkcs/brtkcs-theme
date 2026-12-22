@@ -1,9 +1,9 @@
-/* ===== Callouts (Obsidian-alertek) ===== */
+/* ===== Callouts (Obsidian alerts) ===== */
 /*
-   Renderelés: themes/brtkcs/layouts/_default/_markup/render-blockquote.html
-   Jelenleg címként működnek: a callout-sor önmagában áll, a törzs alatta,
-   a callouton kívül. Ha később doboz kell, a markdownban a törzs sorait is
-   '> ' prefixszel kell ellátni — a .callout-body stílus már készen áll rá.
+   Rendering: themes/brtkcs/layouts/_default/_markup/render-blockquote.html
+   For now they work as headings: the callout line stands alone, the body below it,
+   outside the callout. If a box is needed later, the body lines in the Markdown must
+   get the '> ' prefix too; the .callout-body style is ready for it.
 */
 
 /* Base box and title (moved from 18-werkstatt-content.css; the rules below
@@ -46,7 +46,7 @@
   gap: 0.5rem;
 }
 
-/* A cím elé rövid színes jelölés */
+/* A short coloured mark before the title */
 .content-body .callout-title::before {
   content: "";
   flex: 0 0 auto;
@@ -55,7 +55,7 @@
   background: var(--callout-accent, var(--accent));
 }
 
-/* A cím belsejében lévő félkövér ne duplázza a hangsúlyt */
+/* Bold text inside the title must not double the emphasis */
 .content-body .callout-title strong {
   font-weight: 600;
 }
@@ -72,7 +72,7 @@
   margin-bottom: 0;
 }
 
-/* Típusonkénti akcentus */
+/* Accent per type */
 .content-body .callout-summary { --callout-accent: var(--color-olive); }
 .content-body .callout-info    { --callout-accent: var(--color-dark-brown); }
 .content-body .callout-success { --callout-accent: var(--color-olive); }
@@ -89,7 +89,7 @@
   --callout-accent: var(--text-secondary);
 }
 
-/* Ha később dobozos formára váltasz, ezt kapcsold be:
+/* To switch to boxed callouts later, enable this:
 .content-body .callout {
   background: var(--bg-secondary);
   border-radius: 8px;

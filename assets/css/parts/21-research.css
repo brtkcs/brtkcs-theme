@@ -1,6 +1,6 @@
-/* ===== Research szekció — dedikált monospace felület =====
-   Csak a .section-research alá skálázva; a többi szekció
-   callout-stílusa változatlan marad.
+/* ===== Research section: a dedicated monospace surface =====
+   Scoped under .section-research only; the callout style of the other
+   sections stays unchanged.
 */
 
 .section-research {

@@ -1,6 +1,6 @@
 /* ===== CSS Variables ===== */
 :root {
-  /* Színpaletta */
+  /* Colour palette */
   --color-beige: #D7D4CD;
   --color-olive: #848B23;
   --color-rust: #A8361B;
@@ -19,10 +19,10 @@
   --border-color: rgba(67, 60, 34, 0.2);
   --header-bg: rgba(255, 255, 255, 0.95);
   --accent: var(--color-olive);
-  /* Kis olív szöveg: a #848B23 kis méretben 4.5:1 alatt van a világos háttereken */
+  /* Small olive text: #848B23 is below 4.5:1 on the light backgrounds at small sizes */
   --color-olive-text: #5A5F19;
 
-  /* Tipográfia */
+  /* Typography */
   --font-mono: 'IBM Plex Mono', monospace;
   --font-sans: 'IBM Plex Sans', sans-serif;
   
