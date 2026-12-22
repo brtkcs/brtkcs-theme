@@ -1,4 +1,5 @@
-{{/* The logo as a prompt: ~/brtkcs, then the current section (only the section in an article too), without the language prefix */}}
+{{/* The logo as a prompt: ~/<name> (partials/logo.html), then the current section (only the section in an article too), without the language prefix */}}
+{{- $logo := partialCached "logo.html" . }}
 {{ $cwd := "" }}
 {{ $cwdURL := "" }}
 {{ with .Section }}
@@ -17,15 +18,15 @@
   <div class="header-container">
     <div class="header-left">
       <a href="{{ .Site.Home.RelPermalink }}" class="site-logo">
-        <span class="logo-name"><span class="logo-tilde">~</span><span class="logo-slash">/</span>brtkcs</span>
-        <span class="logo-subtitle">werkstatt</span>
+        <span class="logo-name"><span class="logo-tilde">~</span><span class="logo-slash">/</span>{{ $logo.name }}</span>
+        {{ with $logo.subtitle }}<span class="logo-subtitle">{{ . }}</span>{{ end }}
       </a>
       {{ with $cwd }}<a href="{{ $cwdURL }}" class="logo-cwd"><span class="logo-slash">/</span>{{ . }}</a>{{ end }}
     </div>
 
     {{/* $_ : a mini-shell in a terminal window. Without JS the <details> opens and the ls list works;
          shell.js shows the title bar buttons and the prompt. */}}
-    {{ $path := printf "~/brtkcs%s" (cond (ne $cwd "") (printf "/%s" $cwd) "") }}
+    {{ $path := printf "~/%s%s" $logo.name (cond (ne $cwd "") (printf "/%s" $cwd) "") }}
     {{/* The cd targets: name → URL. The name is the last part of the URL (without the language prefix), so the shell path
          matches the browser's; for an external menu item the menu identifier, with the value {"link": URL}. */}}
     {{ $dirs := dict }}

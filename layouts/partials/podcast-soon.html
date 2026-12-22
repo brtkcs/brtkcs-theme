@@ -1,14 +1,19 @@
-{{/* While there is no own episode: "Coming soon" + the latest Tinnitus Napló episodes
-     (site data/tinnitus.yaml, updated by publi.sh). On the home page and the /podcast/ list. */}}
+{{/* While there is no own episode: "Coming soon", and with params.podcast.meanwhile the latest episodes
+     of another show. On the home page and the /podcast/ list.
+       name: the show's name; url: its address (the name links there);
+       data: a file in the site's data/ folder with a list of {url, title} (brtkcs.com: data/tinnitus.yaml,
+             updated by publi.sh). Without a name only "Coming soon" shows. */}}
 <p class="podcast-soon">{{ i18n "coming_soon" }}</p>
+{{- with site.Params.podcast.meanwhile }}{{ with .name }}{{ $name := . | htmlEscape }}{{ with $.Site.Params.podcast.meanwhile }}
 <div class="podcast-tinnitus">
-  {{ $tn := `<a href="https://tinnitus.pods-blitz.org/" target="_blank" rel="noopener">Tinnitus Napló</a>` }}
+  {{ $tn := cond (ne (.url | default "") "") (printf `<a href="%s" target="_blank" rel="noopener">%s</a>` (.url | htmlEscape) $name) $name }}
   <p class="podcast-meanwhile">{{ i18n "podcast_meanwhile" (dict "Link" $tn) | safeHTML }}</p>
   <div class="tinnitus-episodes">
-    {{ with hugo.Data.tinnitus }}{{ range . }}
+    {{ with index hugo.Data (.data | default "") }}{{ range . }}
     <a href="{{ .url }}" target="_blank" rel="noopener" class="tinnitus-episode">
       <span class="episode-title">{{ .title | htmlUnescape }}</span>
     </a>
     {{ end }}{{ end }}
   </div>
 </div>
+{{- end }}{{ end }}{{ end }}

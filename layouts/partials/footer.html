@@ -44,7 +44,23 @@
       </div>
       
       <div class="footer-text">
-        <p>&copy; {{ now.Year }} {{ .Site.Params.author }} | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a> | <a href="{{ partial "lang-url.html" "/about/" }}">About</a></p>
+        {{- /* © year author | license (params.license: name, url; left out without a name) | About (only if the site has an /about/ page) */}}
+        {{- $parts := slice (strings.TrimSpace (printf "&copy; %d %s" now.Year (site.Params.author | default "" | htmlEscape))) }}
+        {{- with site.Params.license }}{{ with .name }}
+          {{- $name := . | htmlEscape }}
+          {{- with $.Site.Params.license.url }}
+            {{- $parts = $parts | append (printf `<a href="%s" target="_blank" rel="license noopener noreferrer">%s</a>` (. | htmlEscape) $name) }}
+          {{- else }}
+            {{- $parts = $parts | append $name }}
+          {{- end }}
+        {{- end }}{{ end }}
+        {{- /* /about/ in any language: lang-url.html falls back to the default-language page */}}
+        {{- $about := false }}
+        {{- range hugo.Sites }}{{ if .GetPage "/about" }}{{ $about = true }}{{ end }}{{ end }}
+        {{- if $about }}
+          {{- $parts = $parts | append (printf `<a href="%s">%s</a>` (partial "lang-url.html" "/about/") (i18n "menu_about" | default "About")) }}
+        {{- end }}
+        <p>{{ delimit $parts " | " | safeHTML }}</p>
       </div>
     </div>
   </div>

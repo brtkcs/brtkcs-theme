@@ -6,6 +6,7 @@ menu_versek: "Gedichte"
 menu_research: "Research"
 menu_art: "Art or.."
 menu_links: "Links"
+menu_about: "About"
 menu_label: "Menü"
 grep_label: "Suche"
 grep_matches: "%d Treffer"
@@ -28,19 +29,9 @@ sh_help_help: "diese Hilfe"
 sh_help_note: "Auch einfacher Text startet die Suche. Die Taste / öffnet dieses Fenster."
 
 # Startseite
-home_motto: "Zwischenraum. In Bewegung."
-home_tagline: "Die <span>Werkstatt</span>: immer jetzt."
-home_manifesto_teaser: "Eine Werkstatt, in der alles Form annimmt, sich wandelt..."
-home_manifesto_cta: "Manifest →"
 view_all: "Alle →"
 coming_soon: "Demnächst..."
 podcast_meanwhile: "bis dahin die neuesten Folgen von {{ .Link }} (auf Ungarisch):"
-
-# Werkstatt-Seite (Manifest)
-werkstatt_nav_manifesto: "I. Manifest"
-werkstatt_nav_ethics: "II. Ethische Klausel"
-werkstatt_nav_tech: "III. Technologische Klausel"
-werkstatt_back: "← Zurück in die Werkstatt"
 
 # Listen und Schlagwörter
 no_posts_section: "Noch keine Beiträge in diesem Bereich."
@@ -97,9 +88,7 @@ download_episode: "Folge herunterladen"
 
 # Allgemein
 theme_toggle: "Hell / Dunkel umschalten"
-close: "Schließen"
-certs_intro: "Zertifikate, die ich in den letzten Jahren erworben habe. Zum Vergrößern klicken!"
 cookie_accept: "Verstanden"
 cookie_text: "Diese Seite verfolgt dich nicht. In deinem Browser bleiben nur der Hell/Dunkel-Modus und die Bestätigung dieser Nachricht gespeichert. Bei Videos gelten die Regeln von YouTube, beim Hosting die von Cloudflare."
 not_found: "Diese Seite existiert nicht."
-back_home: "← zurück zur werkstatt"
+back_home: "← zurück zur Startseite"

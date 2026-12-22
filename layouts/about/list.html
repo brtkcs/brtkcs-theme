@@ -4,7 +4,7 @@
     <h1>{{ .Title }}</h1>
     <div data-pagefind-body>{{ .Content }}</div>
     
-    {{ partial "certs-gallery.html" . }}
+    {{ if templates.Exists "partials/certs-gallery.html" }}{{ partial "certs-gallery.html" . }}{{ end }}
   </div>
 </div>
 {{ end }}

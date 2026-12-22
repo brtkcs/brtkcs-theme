@@ -2,7 +2,7 @@
 
 The theme of [brtkcs.com](https://brtkcs.com): a terminal-flavoured personal site for essays, poems, research notes, technical posts and a podcast. Monospace for the "machine" parts (titles, code, metadata), IBM Plex Sans for reading, a warm palette with one colour per section, light and dark mode, and a static Hungarian, English and German interface.
 
-It is built for one site first. Others are welcome to use it; see [What is tied to brtkcs.com](#what-is-tied-to-brtkcscom) before you do.
+It is built for one site first. Others are welcome to use it; everything brtkcs.com adds on top lives in its own site folder, see [Customising](#customising).
 
 ## Features
 
@@ -30,7 +30,7 @@ cd your-site
 git submodule add https://github.com/brtkcs/brtkcs-theme themes/brtkcs
 ```
 
-Copy `themes/brtkcs/exampleSite/hugo.toml` as a starting point for your own `hugo.toml`, then add the fonts (below).
+Copy `themes/brtkcs/exampleSite/hugo.toml` as a starting point for your own `hugo.toml`.
 
 To see the theme with sample content, run from the theme folder:
 
@@ -46,9 +46,9 @@ git submodule update --remote themes/brtkcs
 
 ## Fonts
 
-The fonts are not part of the theme; they live in your site's `static/` folder. The theme loads `/css/fonts.css` and preloads some of the files below. Without them the browser falls back to system fonts.
+The fonts ship with the theme and are served from your own site; nothing is loaded from a font CDN. The theme loads `/css/fonts.css` and preloads some of the files below.
 
-`static/fonts/` (IBM Plex from [Fontsource](https://fontsource.org/), latin and latin-ext subsets):
+`static/fonts/` (IBM Plex from [Fontsource](https://fontsource.org/), latin and latin-ext subsets; JetBrains Mono):
 
 ```
 ibm-plex-mono-latin-{400,500,600}-normal.woff2
@@ -60,7 +60,9 @@ ibm-plex-sans-latin-ext-400-italic.woff2
 jetbrains-mono-{400,700}.woff2
 ```
 
-`static/css/fonts.css` declares the families `IBM Plex Mono`, `IBM Plex Sans` and `JetBrains Mono` (the research section) with `@font-face` rules for these files.
+`static/css/fonts.css` declares the families `IBM Plex Mono`, `IBM Plex Sans` and `JetBrains Mono` (the research section) with `@font-face` rules for these files. `assets/fonts/` holds two IBM Plex Mono `.ttf` files for the OG images.
+
+All fonts are under the SIL Open Font License 1.1: `static/fonts/OFL-IBMPlex.txt` and `static/fonts/OFL-JetBrainsMono.txt` (published with the fonts), `assets/fonts/OFL.txt` beside the `.ttf` files. To use other fonts, put your own `static/css/fonts.css` and files in your site; the site's `static/` wins over the theme's.
 
 ## Configuration
 
@@ -71,7 +73,18 @@ theme = "brtkcs"
 
 [params]
   description = "Site description, also the default meta description"
-  author = "user"
+  author = "user"   # footer ©, "@user" on the OG images; optional
+
+  # the header logo "~/<name>" and an optional small line under it;
+  # name defaults to the site title in lower case as a path ("My Blog" -> "my-blog")
+  [params.logo]
+    name = "user"
+    subtitle = "notes"
+
+  # footer content licence; without a name the footer shows none, without a url it is plain text
+  [params.license]
+    name = "CC BY 4.0"
+    url = "https://creativecommons.org/licenses/by/4.0/"
 
   # footer icons; leave out any you do not use
   [params.social]
@@ -88,6 +101,12 @@ theme = "brtkcs"
     email = "podcast@example.org"
     image = "/images/cover.png"   # 1400–3000 px square, PNG or JPG, no transparency
     explicit = false
+    # optional: while there is no episode, the "Coming soon" box lists another show;
+    # data is a file in your data/ folder with a list of {url, title}
+    [params.podcast.meanwhile]
+      name = "Other show"
+      url = "https://example.org/"
+      data = "othershow"
     [[params.podcast.categories]]
       text = "Technology"
 
@@ -164,7 +183,7 @@ vimeo: "VIDEO_ID"              # optional
 
 A bare file name is enough for `audioFile`, `srtFile` and `image`; a full path (`/audio/x.mp3`) or a URL also works. Keep audio file names and slugs ASCII: Apple Podcasts rejects accented URLs.
 
-**About** (`content/about/_index.md`) and the **manifesto** (`content/werkstatt/_index.md` with `layout: "werkstatt"`) have their own layouts.
+**About** (`content/about/_index.md`) has its own layout. When it exists in any language, the footer links to it with the `menu_about` label.
 
 ## Languages
 
@@ -196,17 +215,19 @@ exampleSite/                sample site, also built by CI
 
 Background: `#FAF8F4` light, `#0F1011` dark. Text: `#191202` light, `#DAD5C7` dark; secondary text `#A29D95` dark. Every colour is defined in `assets/css/parts/01-tokens.css`.
 
-## What is tied to brtkcs.com
+## Customising
 
-These are fixed in the theme today and cannot be changed from the site config:
+Hugo merges your site's folders over the theme's, so a file with the same path in your site replaces the theme's. brtkcs.com uses exactly this for everything that is its own.
 
-- the header logo reads `~/brtkcs`
-- the podcast "coming soon" box links to the Tinnitus Napló podcast
-- the About page always renders the certificate gallery (from `data/certs.yaml`), with empty headings when there is no data
-- the home page motto and the manifesto text are in the theme's `i18n` files
-- the footer shows a `CC BY-NC-SA 4.0` content licence
-- there is no `menu_about` translation, so an About menu entry needs a `name`
+- **Motto:** set `home_motto` and `home_tagline` (may hold HTML) in your site's `i18n/<lang>.yaml`; the home page shows them at the top. Without `home_motto` nothing is shown.
+- **Hero:** replace the whole block with your own `layouts/partials/hero.html`.
+- **Strings:** any key of the theme's `i18n/` files can be overridden in your site's `i18n/`, e.g. `back_home` (the 404 link) or `menu_about`.
+- **About extras:** a `layouts/partials/certs-gallery.html` in your site is rendered below the About text (brtkcs.com uses it for its certificate gallery).
+- **Stylesheet parts:** your `assets/css/parts/NN-*.css` files join the theme's and are concatenated together in file-name order; the same name replaces a theme part.
+- **OG image frame:** your own `assets/images/og-base.png` (1200×630) replaces the theme's; the texts are drawn on top in the theme's colours.
+
+Still fixed in the theme: the section folder names (see [Content](#content)) and the colours in `01-tokens.css`.
 
 ## Licence
 
-The theme's code is under the MIT licence (`LICENSE`). The content licence in the footer applies to brtkcs.com, not to the theme.
+The theme's code is under the MIT licence (`LICENSE`); the bundled fonts are under the SIL Open Font License 1.1 (see [Fonts](#fonts)). The footer's content licence (`params.license`) is your site's.

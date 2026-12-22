@@ -6,6 +6,7 @@ menu_versek: "Versek"
 menu_research: "Research"
 menu_art: "Art or.."
 menu_links: "Links"
+menu_about: "About"
 menu_label: "Menü"
 grep_label: "Keresés"
 grep_matches: "%d találat"
@@ -28,19 +29,9 @@ sh_help_help: "ez a súgó"
 sh_help_note: "Sima szöveg is keresést indít. A / billentyű megnyitja ezt az ablakot."
 
 # Főoldal
-home_motto: "Köztes tér. Mozgásban."
-home_tagline: "A <span>Werkstatt</span>: mindig most."
-home_manifesto_teaser: "Műhely, ahol minden formálódik, alakul..."
-home_manifesto_cta: "Manifesto →"
 view_all: "Összes →"
 coming_soon: "Hamarosan..."
 podcast_meanwhile: "de addig is a {{ .Link }} utolsó epizódjai:"
-
-# Werkstatt (Manifesto) oldal
-werkstatt_nav_manifesto: "I. Manifesto"
-werkstatt_nav_ethics: "II. Etikai záradék"
-werkstatt_nav_tech: "III. Technológiai záradék"
-werkstatt_back: "← Vissza a műhelybe"
 
 # Listák és tagek
 no_posts_section: "Még nincsenek bejegyzések ebben a szekcióban."
@@ -97,9 +88,7 @@ download_episode: "Epizód letöltése"
 
 # Általános
 theme_toggle: "Sötét / világos mód"
-close: "Bezárás"
-certs_intro: "Az elmúlt években megszerzett tanúsítványaim. Kattints a nagyításhoz!"
 cookie_accept: "Értem"
 cookie_text: "Ez az oldal nem követ. A böngésződben csak a sötét/világos mód és ennek az üzenetnek a nyugtázása marad meg. Videóknál a YouTube, a tárhelynél a Cloudflare saját szabályai érvényesek."
 not_found: "Ez az oldal nem létezik."
-back_home: "← vissza a Werkstattba"
+back_home: "← vissza a főoldalra"

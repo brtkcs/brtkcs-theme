@@ -187,43 +187,6 @@
     box-decoration-break: clone;
   }
 
-  /* Certificates on paper: a list of names instead of images ("IBM IT Support · IBM / Coursera • 2025-09-06") */
-  .certs-intro,
-  .cert-card img,
-  .cert-lightbox {
-    display: none !important;
-  }
-
-  .certs-grid {
-    display: block !important;
-  }
-
-  .cert-card {
-    aspect-ratio: auto !important;
-    transform: none !important;
-    margin: 0 0 0.3rem !important;
-    border: none !important;
-    border-radius: 0 !important;
-    overflow: visible !important;
-    page-break-inside: avoid;
-  }
-
-  .cert-overlay {
-    opacity: 1 !important;
-    padding: 0 !important;
-  }
-
-  .cert-name,
-  .cert-meta {
-    display: inline !important;
-    font-size: 10pt !important;
-    margin: 0 !important;
-  }
-
-  .cert-name::after {
-    content: " · ";
-  }
-
   /* Printing like `cat`: the command at the top, the source address at the bottom, unobtrusive */
   .print-cat,
   .print-eof {

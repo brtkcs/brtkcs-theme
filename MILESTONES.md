@@ -228,7 +228,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 ## v2.0.0 - Beállítható téma
 
 - [x] Döntés (2026-12-14): bárki által beállítható lesz, paraméterekkel és semleges alapértékkel a témában; a brtkcs.com a saját értékeit a site `hugo.toml`-jában (és `i18n`-jében) adja meg, ugyanazt a témát használva
-- [ ] A fixen beépített részek kivezetése paraméterbe. A mintasite szerint fixen beépítve:
+- [x] A fixen beépített részek kivezetése paraméterbe (2026-12-22; eredmény: nyolc lépés, külön ág nélkül, mind után a brtkcs.com kimenete bájtra azonos, csak a podcast-feed időbélyege más, kivéve a galéria lépését: ott a nyomtatási szabályok áthelyezése miatt a CSS-köteg neve más, a szabályok ugyanazok; a példasite minden lépés után semleges. Döntések: a logó alapértéke a cím kisbetűvel, útvonalként; a lábléc licenc nélkül licencet nem ír; `menu_about` mindenhol „About”; a jelmondat, a manifesztó (szöveg, sablon, CSS), a hero és a tanúsítványgaléria a site-ba költözött, a téma csak jelmondatot mutat, ha van; a podcast-doboz `params.podcast.meanwhile`; a betűk a témában, a JetBrains Mono OFL-jével; a példasite werkstatt oldala törölve. Eltérés a 2026-12-16-i OG-döntéstől: a prompt mindig `~/<alcím vagy név> $ _`, mert a logónak mindig van neve. README „Customising” rész; CHANGELOG Unreleased). A mintasite szerint fixen beépítve volt:
   - a logó mindig `~/brtkcs`
   - a podcast „hamarosan” doboza a Tinnitus Naplóra mutat
   - az About adatok nélkül is kirajzolja a tanúsítványgaléria üres címsorait
@@ -243,6 +243,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 ---
 
 ## Nyitott, a verzióktól függetlenül
+- [ ] A főoldal herója legyen egyszerűbb, ne az animált változat (Csaba, 2026-12-22). Ma: rámutatásra a két oldalon megjelenő jelek (`.hero-content::before/::after`) és az előbukkanó manifesztó-előzetes (`23-home.css`). A brtkcs.com herója a v2.0.0 kivezetése óta a site saját `layouts/partials/hero.html`-je; a téma alapherója csak a jelmondat és az alcím, animáció nélkül
 - [x] Kódmegjegyzések angolul, a v2.0.0 előtt (2026-12-22; eredmény: JS 5 fájl, CSS 16 fájl 108 sor, sablon 20 fájl 81 sor; a kód megjegyzések nélkül mindenütt azonos, a teljes build bájtra azonos, csak a podcast-feed időbélyege más; maradt a szándékos „ő, ű” példa a `tag-map.js`-ben; az `ls-index.html` elavult állítása (első `ls`) javítva; döntés, 2026-12-22): egy menetben fordítani a JS, CSS és sablonfájlok magyar megjegyzéseit (2026-12-22-én kb. 266 sor 41 fájlban: JS 5/9, CSS 16/30, sablon 20/32; a többi már angol). Csak megjegyzés változik, ezért a teljes képsornak bitre azonosnak kell maradnia. A `MILESTONES.md` magyar marad. Ok: a kód nyelve az angol, és a v2.0.0-tól bárki használhatja a témát
 - [x] Mini-shell (2026-12-22; eredmény: minden lépés után a panelképek csak a vázban változtak, utána bitre azonosak; viselkedéspróba 11/11; kézi próba rendben, a szűrők a helyi Pagefind-indexszel): egy prompt az `ls`, a `grep` és a `cd` számára, parancsértelmezővel, súgóval és hibakezeléssel. Elfogadott terv (/grill mini-shell K1–K26, 2026-12-22):
   - sima szöveg = keresés: ha az első szó nem ismert parancs, a szöveg `grep`-ként fut (K1)

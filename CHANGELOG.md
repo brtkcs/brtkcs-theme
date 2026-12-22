@@ -6,9 +6,27 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 ## [Unreleased]
 
+### Added
+
+- `params.logo`: `name` sets the header logo `~/<name>` (also the shell path, the print and cookie prompts); defaults to the site title in lower case as a path. An optional `subtitle` shows under the logo and becomes the 404 title and the OG image prompt.
+- `params.license`: `name` and `url` of the content licence in the footer.
+- `params.podcast.meanwhile`: `name`, `url` and `data` (a file in the site's `data/` folder) for the episode list in the podcast "Coming soon" box.
+- `menu_about` in the theme's `i18n` (`About` in every language).
+- The fonts ship with the theme (`static/fonts/`, `static/css/fonts.css`), with their SIL Open Font License files.
+- A default home page hero: `home_motto` and `home_tagline` from the site's `i18n`, without animation; nothing is shown without a motto.
+
 ### Changed
 
+- **Breaking:** what was brtkcs.com's own content moved out of the theme. A site that relied on it needs its own copy: the motto, tagline and manifesto strings (`home_*`, `werkstatt_*`), the manifesto layout (`_default/werkstatt.html`, `24-werkstatt.css`), the linked hero, and the certificate gallery (`partials/certs-gallery.html`, `certs-gallery.js`, `15-certs.css`, `certs_intro`, `close`). The About page renders a site's `partials/certs-gallery.html` when there is one.
+- **Breaking:** the footer shows no licence without `params.license`; the About link appears only when an `/about/` page exists in some language.
+- OG images: `@<author>` only with `params.author`, the domain from `baseURL`, the prompt from `params.logo`.
+- The 404 link back reads "back to the home page" by default.
+- Stylesheet parts from the site's `assets/css/parts/` are concatenated together with the theme's in file-name order.
 - Code comments in JavaScript, CSS and templates are in English; the built site is unchanged.
+
+### Removed
+
+- The fixed `~/brtkcs` logo, the `CC BY-NC-SA 4.0` footer licence and the Tinnitus Napló link from the theme.
 
 ## [1.6.0] - 2026-12-22
 

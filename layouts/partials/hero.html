@@ -1,0 +1,11 @@
+{{- /* Home page hero: the motto (i18n home_motto) and the tagline (home_tagline, may hold HTML).
+       Nothing is shown without a motto. A site can replace the whole block with its own
+       layouts/partials/hero.html (brtkcs.com links it to its manifesto page). */ -}}
+{{- with i18n "home_motto" -}}
+<section class="hero">
+    <div class="hero-content">
+      <p class="werkstatt-motto">{{ . }}</p>
+      {{ with i18n "home_tagline" }}<p class="werkstatt-tagline">{{ . | safeHTML }}</p>{{ end }}
+    </div>
+  </section>
+{{- end -}}

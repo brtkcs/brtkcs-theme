@@ -1,15 +1,6 @@
 {{ define "main" }}
 <div class="home-wrapper">
-  <section class="hero">
-    <a href="{{ partial "lang-url.html" "/werkstatt/" }}" class="hero-content">
-      <p class="werkstatt-motto">{{ i18n "home_motto" }}</p>
-      <p class="werkstatt-tagline">{{ i18n "home_tagline" | safeHTML }}</p>
-      <div class="werkstatt-manifesto">
-        <p>{{ i18n "home_manifesto_teaser" }}</p>
-        <span class="manifesto-cta">{{ i18n "home_manifesto_cta" }}</span>
-      </div>
-    </a>
-  </section>
+  {{ partial "hero.html" . }}
 
   <section class="home-sections">
     <div class="section-grid">

@@ -40,15 +40,22 @@
   {{- $len := strings.RuneCount $title -}}
   {{- $size := cond (le $len 40) 58 (cond (le $len 70) 48 40) -}}
 
-  {{- /* Lines: @brtkcs in the title bar; section and date, $ cat, title; the prompt and the domain at the bottom */ -}}
-  {{- $img := $base | images.Filter
-      (images.Text "@brtkcs" (dict "font" $regular "size" 22 "color" "#A29D95" "x" 600 "y" 58 "alignx" "center"))
+  {{- /* Lines: @author in the title bar (left out without params.author); section and date, $ cat, title;
+         at the bottom the logo prompt (partials/logo.html) and the baseURL host (left out without a host) */ -}}
+  {{- $filters := slice -}}
+  {{- with site.Params.author -}}
+    {{- $filters = $filters | append (images.Text (printf "@%s" .) (dict "font" $regular "size" 22 "color" "#A29D95" "x" 600 "y" 58 "alignx" "center")) -}}
+  {{- end -}}
+  {{- $filters = $filters | append
       (images.Text $meta (dict "font" $regular "size" 22 "color" "#A29D95" "x" 72 "y" 140))
       (images.Text $prompt (dict "font" $regular "size" 26 "color" $green "x" 72 "y" 180))
       (images.Text ($title | truncate 110) (dict "font" $bold "size" $size "color" "#ffffff" "x" 72 "y" 245 "linespacing" 12))
-      (images.Text "~/werkstatt $ _" (dict "font" $regular "size" 24 "color" $green "x" 72 "y" 530))
-      (images.Text "brtkcs.com" (dict "font" $regular "size" 24 "color" $green "x" 1128 "y" 530 "alignx" "right"))
+      (images.Text (printf "%s $ _" (partialCached "logo.html" .).home) (dict "font" $regular "size" 24 "color" $green "x" 72 "y" 530))
   -}}
+  {{- with (urls.Parse site.BaseURL).Host -}}
+    {{- $filters = $filters | append (images.Text . (dict "font" $regular "size" 24 "color" $green "x" 1128 "y" 530 "alignx" "right")) -}}
+  {{- end -}}
+  {{- $img := $base | images.Filter $filters -}}
   {{- $url = $img.Permalink -}}
   {{- $generated = true -}}
 {{- end -}}

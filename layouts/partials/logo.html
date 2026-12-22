@@ -1,0 +1,12 @@
+{{- /* The logo as a prompt: name and subtitle from params.logo.
+       name:     the "~/<name>" of the logo, the mini-shell path, the print and cookie prompts;
+                 default: the site title, lower case, as a path: letters, digits, ".", "_" and "-" stay,
+                 anything else becomes "-" ("My Blog" -> "my-blog", "~/example" -> "example")
+       subtitle: the small line under the logo; default: none. The 404 title and the share image
+                 prompt use "~/<subtitle>", or "~/<name>" without a subtitle.
+     Call: partialCached "logo.html" . -> dict "name" "subtitle" "home" */ -}}
+{{- $p := site.Params.logo | default dict -}}
+{{- $slug := strings.Trim (site.Title | lower | replaceRE `[^\p{L}\p{N}._-]+` "-") "-" -}}
+{{- $name := $p.name | default $slug -}}
+{{- $sub := $p.subtitle | default "" -}}
+{{- return (dict "name" $name "subtitle" $sub "home" (printf "~/%s" (or $sub $name))) -}}
