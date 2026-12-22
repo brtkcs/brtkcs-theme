@@ -10,9 +10,11 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 - Harbor profile: `params.social.harbor` adds a lighthouse icon to the footer and an invisible `<link rel="me">` to the head of every page.
 - Podcast show notes: an Obsidian link to another episode, `[[file name]]`, `[[Episode title]]` or `[[target|text]]`, becomes a link to that episode's page. It shows the text after `|`, otherwise the episode title; a link to an episode that is not published stays plain text.
+- Mini-shell in the `$_` panel: a terminal window with a free prompt. `ls [section]` lists articles (newest first) or, with `ls tags`, the tags by count; `cd <place>` navigates (sections, `about`, `tags`, `tags/<tag>`, `werkstatt`, `~`, `..`); `grep [-l] [--tag=<tag>] <word> [<place>/]` searches with Pagefind; `help` lists the commands. Plain text searches; Tab completes places and tags on desktop. The title bar dots are buttons: red closes, yellow collapses to the prompt, green maximizes. Messages come from `i18n` (hu, en, de); without JavaScript the panel shows the section list as before.
 
 ### Changed
 
+- `assets/js/grep.js` is now `assets/js/shell.js`; the search input's id is `sh-input` instead of `grep-input`. Pages carry hidden `data-pagefind-filter` elements for `section` and `tag`, and each language gets an `ls/index.<lang>.json` file.
 - Quote boxes have an olive line with round ends on the left, on screen. The epigraph keeps its purple edge.
 - Inline code has a faint olive background and less padding, on screen.
 - Code blocks: a narrow margin replaces the empty line above and below the code. The copy button sits at the end of the first line, which wraps before it.

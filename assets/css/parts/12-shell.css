@@ -1,4 +1,4 @@
-/* ===== $_ : egy prompt az ls-nek és a grep-nek (<details class="sh">) ===== */
+/* ===== $_ : mini-shell egy terminálablakban (<details class="sh">) ===== */
 /* A logó mint prompt: a ~/brtkcs + WERKSTATT blokk áll, mellette nő a szekció */
 .header-left {
   display: flex;
@@ -36,7 +36,8 @@
 }
 
 .sh .prompt,
-.ls-list .slash {
+.ls-list .slash,
+.grep-results .slash {
   color: var(--color-olive);
 }
 
@@ -51,6 +52,8 @@
   .header-right { order: 3; }
 }
 
+/* A panel átlátszó sáv a fejléc alatt; benne úszik az ablak. A sáv nem fogja meg a kattintást,
+   így az ablak mellé kattintva a site.js bezárja a panelt. */
 .sh-panel {
   position: fixed;
   left: 0;
@@ -58,45 +61,252 @@
   top: var(--header-height);
   max-height: calc(100vh - var(--header-height));
   overflow-y: auto;
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: 0 10px 20px var(--black-06);
+  padding: 0.75rem 1rem 1rem;
+  pointer-events: none;
   font-family: var(--font-mono);
 }
 
-.sh-inner {
+/* Az ablak: asztalon a cikkhasáb szélessége, mobilon a lap kerete (a sáv margója) */
+.sh-window {
+  pointer-events: auto;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 1rem 1.5rem 1.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px var(--black-06);
 }
 
-/* JS nélkül az "ls" sor áll a prompt helyén; JS-sel a keresősor */
+/* Címsor, mint a 404-oldalon: három pont és a cím */
+.sh-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--border-color);
+}
+
+.sh-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sh-buttons[hidden] {
+  display: none;
+}
+
+.sh-btn {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--black-10);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* A pont kicsi marad, az érintési felület nagyobb: asztalon 24, érintőképernyőn 32 px */
+.sh-btn::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+@media (pointer: coarse) {
+  .sh-btn::before { inset: -11px; }
+}
+
+.sh-btn:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+
+.sh-close { background: var(--dot-red); }
+.sh-min   { background: var(--dot-yellow); }
+.sh-max   { background: var(--dot-green); }
+
+.sh-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.05rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A gombok szélessége a cím túloldalán is, hogy a cím középen álljon */
+.sh-buttons:not([hidden]) + .sh-title {
+  margin-right: calc(30px + 1rem);
+}
+
+.sh-inner {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+/* Összecsukva csak a címsor és a prompt; nagyítva szélesebb, és a képernyő aljáig ér */
+.sh-panel.is-min .sh-inner > :not(.sh-line) {
+  display: none;
+}
+
+.sh-panel.is-max .sh-window {
+  max-width: var(--container-max);
+  min-height: calc(100vh - var(--header-height) - 1.75rem);
+}
+
+/* JS nélkül az "ls" sor áll a prompt helyén; JS-sel a szabad prompt */
 .ls-cmd {
   margin: 0;
   font-size: 0.95rem;
   color: var(--text-secondary);
 }
 
-.grep-line[hidden],
-.grep-line:not([hidden]) + .ls-cmd {
+.sh-line[hidden],
+.sh-line:not([hidden]) + .ls-cmd {
   display: none;
 }
 
-/* A "grep -ri" és a záró `" ~` csak gépelés közben látszik */
-.sh-panel:not(.typing) .sh-auto {
-  display: none;
+.sh-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  white-space: pre;
 }
 
-.grep-line input::placeholder {
+.sh-field {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+}
+
+.sh-line input {
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  min-width: 1ch;
+  max-width: 100%;
+  caret-color: var(--color-olive);
+}
+
+.sh-line input::placeholder {
   color: var(--text-secondary);
   opacity: 0.5;
+}
+
+/* Blokk-kurzor a sor végén; üres promptnál a helyőrző előtt áll */
+.sh-cursor {
+  display: none;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--color-olive);
+  transform: translateY(0.2em);
+  animation: sh-blink 1s steps(1) infinite;
+}
+
+.sh-line.at-end .sh-cursor {
+  display: inline-block;
+}
+
+.sh-line.at-end input {
+  caret-color: transparent;
+}
+
+.sh-line.empty .sh-cursor {
+  order: -1;
+}
+
+@keyframes sh-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-cursor { animation: none; }
+}
+
+/* A beírt szöveg mint teljes grep-parancs, halványan */
+.sh-echo {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.sh-echo:empty,
+.sh-out:empty {
+  display: none;
+}
+
+.sh-out {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sh-help-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 3ch;
+  margin: 0;
+}
+
+.sh-help-list dt {
+  color: var(--text-primary);
+}
+
+.sh-help-list dd {
+  margin: 0;
+}
+
+/* Keskeny képernyőn a leírás a parancs alá kerül, különben szavanként törne */
+@media (max-width: 600px) {
+  .sh-help-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sh-help-list dd {
+    padding-left: 2ch;
+    margin-bottom: 0.4rem;
+  }
+}
+
+.sh-note {
+  margin: 0.75rem 0 0;
+}
+
+.sh-out p {
+  margin: 0;
+}
+
+.sh-out a {
+  color: var(--color-olive-text);
+}
+
+/* Tab: a lehetséges kiegészítések egymás mellett, mint a bash-ben */
+.sh-complete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 3ch;
+}
+
+/* Hibaüzenet, mint a 404-oldalon */
+.sh-err {
+  color: var(--color-rust);
 }
 
 .ls-list {
   margin-top: 0.5rem;
 }
 
-.sh-panel:has(.grep-results li) .ls-list {
+.sh-panel:has(.grep-results li) .ls-list,
+.sh-panel:has(.sh-out:not(:empty)) .ls-list {
   display: none;
 }
 
@@ -117,33 +327,10 @@
   color: var(--color-olive-text);
 }
 
-.ls-list .target {
+.ls-list .target,
+.grep-results .target {
   color: var(--text-secondary);
   font-size: 0.85rem;
-}
-
-.grep-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.grep-cmd {
-  white-space: pre;
-}
-
-.grep-line input {
-  font: inherit;
-  color: var(--text-primary);
-  background: none;
-  border: none;
-  outline: none;
-  padding: 0;
-  min-width: 1ch;
-  max-width: 100%;
-  caret-color: var(--color-olive);
 }
 
 .grep-results {
@@ -209,4 +396,3 @@ mark.pagefind-highlight {
   background: var(--olive-30);
   color: var(--text-primary);
 }
-

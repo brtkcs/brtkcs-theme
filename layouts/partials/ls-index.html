@@ -1,0 +1,46 @@
+{{/* A mini-shell ls-adata, nyelvenként egy gyorsítótárazható JSON-fájl; a shell.js csak az első ls-kor tölti le.
+       pages: [{"t": cím, "u": URL}, …], a legújabb elöl
+       sec:   {"filozofia": [sorszám a pages-ben, …]}; csak a cikket tartalmazó szekciók, a többi (about,
+              werkstatt, üres szekció) az ls-ben fájl
+       tags:  [{"s": név (az URL utolsó tagja), "u": URL, "p": [sorszám, …]}, …], gyakoriság szerint
+     A szekciók és a címkék sorszámmal hivatkoznak a cikkekre, így egy cikk címe csak egyszer szerepel.
+     Hívás: partialCached "ls-index.html" . site.Language.Lang → erőforrás (.RelPermalink) */}}
+{{ $pages := slice }}
+{{ $ix := dict }}
+{{ range site.RegularPages.ByDate.Reverse }}
+  {{ $ix = merge $ix (dict .RelPermalink (len $pages)) }}
+  {{ $pages = $pages | append (dict "t" .LinkTitle "u" .RelPermalink) }}
+{{ end }}
+
+{{ $sec := dict }}
+{{ range site.Sections }}
+  {{ $name := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
+  {{ $items := slice }}
+  {{ range .RegularPagesRecursive.ByDate.Reverse }}
+    {{ $items = $items | append (index $ix .RelPermalink) }}
+  {{ end }}
+  {{ with $items }}
+    {{ $sec = merge $sec (dict $name .) }}
+  {{ end }}
+{{ end }}
+
+{{/* A címkéhez a címke oldalával egyezően a címkézett szekcióoldal (werkstatt/, werkstatt/dark/) is tartozik;
+     ezek itt kerülnek a pages végére */}}
+{{ $tags := slice }}
+{{ with site.Taxonomies.tags }}
+  {{ range .ByCount }}
+    {{ $items := slice }}
+    {{ range .Pages.ByDate.Reverse }}
+      {{ if not (isset $ix .RelPermalink) }}
+        {{ $ix = merge $ix (dict .RelPermalink (len $pages)) }}
+        {{ $pages = $pages | append (dict "t" .LinkTitle "u" .RelPermalink) }}
+      {{ end }}
+      {{ $items = $items | append (index $ix .RelPermalink) }}
+    {{ end }}
+    {{ $u := .Page.RelPermalink }}
+    {{ $tags = $tags | append (dict "s" (path.Base (strings.TrimSuffix "/" $u)) "u" $u "p" $items) }}
+  {{ end }}
+{{ end }}
+
+{{ $res := resources.FromString (printf "ls/index.%s.json" site.Language.Lang) (dict "pages" $pages "sec" $sec "tags" $tags | jsonify) }}
+{{ return ($res | resources.Fingerprint) }}

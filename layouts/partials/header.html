@@ -5,6 +5,14 @@
   {{ $cwd = . }}
   {{ with $.Site.GetPage (printf "/%s" .) }}{{ $cwdURL = .RelPermalink }}{{ end }}
 {{ end }}
+{{/* Pagefind-szűrők a mini-shell grep kapcsolóihoz (grep szó filozofia/, --tag=vers). A Pagefind a
+     data-pagefind-body-n kívül is beolvassa őket; a név ugyanaz, mint a shell útvonalában. */}}
+{{ if or $cwd (.GetTerms "tags") }}
+<div hidden>
+  {{ with $cwd }}<span data-pagefind-filter="section:{{ . }}"></span>{{ end }}
+  {{ range .GetTerms "tags" }}<span data-pagefind-filter="tag:{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}"></span>{{ end }}
+</div>
+{{ end }}
 <header class="site-header">
   <div class="header-container">
     <div class="header-left">
@@ -15,15 +23,57 @@
       {{ with $cwd }}<a href="{{ $cwdURL }}" class="logo-cwd"><span class="logo-slash">/</span>{{ . }}</a>{{ end }}
     </div>
 
-    {{/* $_ : egy prompt az ls-nek és a grep-nek. JS nélkül a <details> megnyílik, és az ls-lista működik;
-         a keresősort a grep.js teszi láthatóvá. */}}
+    {{/* $_ : mini-shell egy terminálablakban. JS nélkül a <details> megnyílik, és az ls-lista működik;
+         a címsor gombjait és a promptot a shell.js teszi láthatóvá. */}}
+    {{ $path := printf "~/brtkcs%s" (cond (ne $cwd "") (printf "/%s" $cwd) "") }}
+    {{/* A cd céljai: név → cím. A név az URL utolsó tagja (a nyelvi előtag nélkül), így a shell útvonala
+         ugyanaz, mint a böngészőé; külső menüpontnál a menü azonosítója, értéke {"link": URL}. */}}
+    {{ $dirs := dict }}
+    {{ range .Site.Menus.main }}
+      {{ if strings.HasPrefix .URL "http" }}
+        {{ $dirs = merge $dirs (dict .Identifier (dict "link" .URL)) }}
+      {{ else if .Page }}
+        {{ $u := .Page.RelPermalink }}
+        {{ $dirs = merge $dirs (dict (path.Base (strings.TrimSuffix "/" $u)) $u) }}
+      {{ end }}
+    {{ end }}
+    {{ range slice "tags" "werkstatt" }}
+      {{ with site.GetPage (printf "/%s" .) }}
+        {{ $dirs = merge $dirs (dict (path.Base (strings.TrimSuffix "/" .RelPermalink)) .RelPermalink) }}
+      {{ end }}
+    {{ end }}
+    {{/* cd ..: cikkből (vagy címkeoldalról) a szekció listájára, a szekcióból a főoldalra */}}
+    {{ $up := .Site.Home.RelPermalink }}
+    {{ if and $cwdURL (ne .RelPermalink $cwdURL) }}{{ $up = $cwdURL }}{{ end }}
     <details class="sh">
       <summary class="sh-toggle" aria-label="{{ i18n "menu_label" }}"><span class="prompt">$</span>_</summary>
       <div class="sh-panel"
-           data-matches="{{ i18n "grep_matches" }}" data-more="{{ i18n "grep_more" }}" data-none="{{ i18n "grep_none" }}">
+           data-matches="{{ i18n "grep_matches" }}" data-more="{{ i18n "grep_more" }}" data-none="{{ i18n "grep_none" }}"
+           data-dirs="{{ $dirs | jsonify }}" data-home="{{ .Site.Home.RelPermalink }}" data-up="{{ $up }}"
+           data-cwd="{{ $cwd }}{{ if eq .Kind "term" }}/{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}{{ end }}" data-ls="{{ (partialCached "ls-index.html" . site.Language.Lang).RelPermalink }}" data-lsmore="{{ i18n "ls_more" }}">
+        <div class="sh-window">
+          <div class="sh-bar">
+            <span class="sh-buttons" hidden>
+              <button type="button" class="sh-btn sh-close" data-act="close" aria-label="{{ i18n "sh_close" }}"></button>
+              <button type="button" class="sh-btn sh-min" data-act="min" aria-label="{{ i18n "sh_minimize" }}" aria-pressed="false"></button>
+              <button type="button" class="sh-btn sh-max" data-act="max" aria-label="{{ i18n "sh_maximize" }}" aria-pressed="false"></button>
+            </span>
+            <span class="sh-title">{{ $path }} – sh</span>
+          </div>
         <div class="sh-inner">
-          <label class="grep-line" hidden><span class="grep-cmd prompt"><span class="sh-path">~/brtkcs{{ with $cwd }}/{{ . }}{{ end }} </span>$ </span><span class="grep-cmd sh-auto">grep -ri "</span><input id="grep-input" type="text" placeholder="grep" autocomplete="off" spellcheck="false" aria-label="{{ i18n "grep_label" }}" aria-controls="grep-results"><span class="grep-cmd sh-auto">" ~</span></label>
-          <p class="ls-cmd"><span class="prompt">~/brtkcs{{ with $cwd }}/{{ . }}{{ end }} $</span> ls</p>
+          <label class="sh-line" hidden><span class="prompt"><span class="sh-path">{{ $path }} </span>$ </span><span class="sh-field"><input id="sh-input" type="text" placeholder="{{ i18n "sh_placeholder" }}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{{ i18n "sh_label" }}" aria-controls="grep-results"><span class="sh-cursor" aria-hidden="true"></span></span></label>
+          <p class="ls-cmd"><span class="prompt">{{ $path }} $</span> ls</p>
+          <p class="sh-echo" aria-hidden="true"></p>
+          <div class="sh-out" aria-live="polite"></div>
+          <template class="sh-help">
+            <dl class="sh-help-list">
+              <dt>ls [{{ i18n "sh_help_section" }}]</dt><dd>{{ i18n "sh_help_ls" }}</dd>
+              <dt>cd &lt;{{ i18n "sh_help_place" }}&gt;</dt><dd>{{ i18n "sh_help_cd" }}</dd>
+              <dt>grep [-l] [--tag=&lt;{{ i18n "sh_help_tag" }}&gt;] &lt;{{ i18n "sh_help_word" }}&gt; [&lt;{{ i18n "sh_help_place" }}&gt;/]</dt><dd>{{ i18n "sh_help_grep" }}</dd>
+              <dt>help</dt><dd>{{ i18n "sh_help_help" }}</dd>
+            </dl>
+            <p class="sh-note">{{ i18n "sh_help_note" }}</p>
+          </template>
           <ol id="grep-results" class="grep-results" role="listbox" aria-label="{{ i18n "grep_label" }}"></ol>
           <nav class="ls-list">
             {{ range .Site.Menus.main }}
@@ -36,6 +86,7 @@
             {{ end }}
           </nav>
           <p class="grep-status" aria-live="polite"></p>
+        </div>
         </div>
       </div>
     </details>
@@ -88,5 +139,5 @@
     </div>
   </div>
 </header>
-{{ $grep := resources.Get "js/grep.js" | resources.Minify | resources.Fingerprint }}
-<script src="{{ $grep.RelPermalink }}" defer></script>
+{{ $shell := resources.Get "js/shell.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $shell.RelPermalink }}" defer></script>
