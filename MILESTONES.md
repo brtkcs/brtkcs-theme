@@ -242,6 +242,18 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 
 ---
 
+## A v2.0.0 után
+
+Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
+
+- [ ] Ami még a brtkcs.com-hoz köti a témát: a rovatmappák nevei (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek, egy másik site csak ezzel az öt rovattal, ezekkel a nevekkel és színekkel használhatja
+- [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero) és About oldal (a lábléc About linkje nem látszik), így a funkciók egy része nem látszik működni
+- [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
+- [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
+- [ ] Használati útmutató másoknak (döntés: másoknak, nem a saját munkamenetről): telepítés, beállítás, tartalomtípusok, felülírás, lépésről lépésre; a README ma referencia. Összeköthető a példasite-tal és a demo oldallal: a példasite oldalai maguk az útmutató. A `publi.sh` nem része (a dotfile-ok közt él, csak a brtkcs.com építése)
+
+---
+
 ## Nyitott, a verzióktól függetlenül
 - [x] A főoldal herója legyen egyszerűbb, ne az animált változat (Csaba, 2026-12-22; eredmény, 2026-12-22: három kör prototípus a valódi főoldalon (A–D, D2–G, F2a/F2b); döntés: egyetlen promptsor, `$ Köztes tér. Mozgásban.`, az egész sor a manifesztóra visz, „Manifesto” felirat nélkül; a prompt sima `$`, mert a logó (`~/brtkcs`, alatta WERKSTATT) már megmondja, ki és hol: `~/brtkcs` a személy, `~/werkstatt` a műhely, ezért a 404 és a megosztási kép `~/werkstatt`-ja marad; mobilon is monospace, egy sorban. A site `hero.html`-je és `23-hero.css`-e; a téma alap-herója animáció nélkül, a régi hover-szabályok és a nem használt `.hero-title`/`.hero-subtitle` törölve; a `home_manifesto_teaser`/`_cta` kulcs kivezetve; a prototípus nem került ágra, döntés). Ma: rámutatásra a két oldalon megjelenő jelek (`.hero-content::before/::after`) és az előbukkanó manifesztó-előzetes (`23-home.css`). A brtkcs.com herója a v2.0.0 kivezetése óta a site saját `layouts/partials/hero.html`-je; a téma alapherója csak a jelmondat és az alcím, animáció nélkül
 - [x] Kódmegjegyzések angolul, a v2.0.0 előtt (2026-12-22; eredmény: JS 5 fájl, CSS 16 fájl 108 sor, sablon 20 fájl 81 sor; a kód megjegyzések nélkül mindenütt azonos, a teljes build bájtra azonos, csak a podcast-feed időbélyege más; maradt a szándékos „ő, ű” példa a `tag-map.js`-ben; az `ls-index.html` elavult állítása (első `ls`) javítva; döntés, 2026-12-22): egy menetben fordítani a JS, CSS és sablonfájlok magyar megjegyzéseit (2026-12-22-én kb. 266 sor 41 fájlban: JS 5/9, CSS 16/30, sablon 20/32; a többi már angol). Csak megjegyzés változik, ezért a teljes képsornak bitre azonosnak kell maradnia. A `MILESTONES.md` magyar marad. Ok: a kód nyelve az angol, és a v2.0.0-tól bárki használhatja a témát
