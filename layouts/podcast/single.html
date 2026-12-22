@@ -103,9 +103,27 @@
 
     {{/* A sablon alapértéke "-": ilyenkor nincs show notes */}}
     {{ with .Params.showNotes }}{{ if ne (trim . " \n") "-" }}
+    {{/* Obsidian-hivatkozás másik epizódra: [[cél]] vagy [[cél|szöveg]]; a cél a vault fájlneve
+         (a publi.sh megtartja) vagy az epizód címe, a #címsor rész nem számít. Látszik a |szöveg,
+         különben az epizód címe. Ha nincs ilyen kint lévő epizód, a beírt szöveg marad, link nélkül. */}}
+    {{ $notes := . }}
+    {{ $eps := where site.RegularPages "Section" "podcast" }}
+    {{ range findRE `\[\[[^\[\]]+\]\]` $notes | uniq }}
+      {{ $parts := split (strings.TrimSuffix "]]" (strings.TrimPrefix "[[" .)) "|" }}
+      {{ $target := index (split (index $parts 0) "#") 0 | strings.TrimSpace }}
+      {{ $label := "" }}
+      {{ if gt (len $parts) 1 }}{{ $label = index $parts 1 | strings.TrimSpace }}{{ end }}
+      {{ $page := false }}
+      {{ range $eps }}
+        {{ if and (not $page) (or (and .File (eq .File.ContentBaseName $target)) (eq .Title $target)) }}{{ $page = . }}{{ end }}
+      {{ end }}
+      {{ $repl := $label | default $target }}
+      {{ with $page }}{{ $repl = printf "[%s](%s)" ($label | default .Title) .RelPermalink }}{{ end }}
+      {{ $notes = replace $notes . $repl }}
+    {{ end }}
     <div class="show-notes">
       <h3>{{ i18n "show_notes" }}</h3>
-      <div>{{ . | markdownify }}</div>
+      <div>{{ $notes | markdownify }}</div>
     </div>
     {{ end }}{{ end }}
 

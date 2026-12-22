@@ -9,6 +9,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 ### Added
 
 - Harbor profile: `params.social.harbor` adds a lighthouse icon to the footer and an invisible `<link rel="me">` to the head of every page.
+- Podcast show notes: an Obsidian link to another episode, `[[file name]]`, `[[Episode title]]` or `[[target|text]]`, becomes a link to that episode's page. It shows the text after `|`, otherwise the episode title; a link to an episode that is not published stays plain text.
 
 ### Changed
 
