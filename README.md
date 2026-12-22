@@ -16,7 +16,7 @@ It is built for one site first. Others are welcome to use it; everything brtkcs.
 - **Podcast:** audio player, episode cover, timestamped transcript from an `.srt` file that follows playback, and an Apple Podcasts compatible RSS feed.
 - **OG images:** a terminal-style card generated at build time for every page; a page `image` or the podcast cover replaces it.
 - **Print stylesheet:** articles print as `cat article.md`, with the source URL at the end.
-- **No external requests by default:** fonts are served locally; no analytics, no third-party scripts. The only exception is an optional YouTube (`youtube-nocookie.com`) or Vimeo embed on a podcast episode.
+- **No external requests by default:** fonts are served locally; the theme adds no analytics and no third-party scripts. The only exception is an optional YouTube (`youtube-nocookie.com`) or Vimeo embed on a podcast episode. Your host may still inject its own: Cloudflare's bot protection, for example, adds a script and a cookie to every HTML page.
 
 ## Requirements
 
