@@ -178,7 +178,7 @@ A kinézet nem változhatott: minden lépés után 74 képernyőkép (18 oldal �
 
 ## v1.5.0 - Cél: papír és terminál
 
-A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel húzott hatással; a színek alapvetően maradnak, finomítással (2026-12-14). Próbaoldal: site repó `tools/paper-terminal/index.html`; képek a `snap.sh`-val (Chrome és Firefox; a WebKit Fedorán hiányzó rendszerkönyvtárak miatt nem indul).
+A felület olyan, mintha papíron lenne, de terminálra hajaz, kicsit kézzel húzott hatással; a színek alapvetően maradnak, finomítással (2026-12-14). Próbaoldal: site repó `tools/paper-terminal/index.html` (2026-12-22-én törölve, a történetben: `774aeea`); képek a `snap.sh`-val (Chrome és Firefox; a WebKit Fedorán hiányzó rendszerkönyvtárak miatt nem indul).
 
 ### Cél és elvek (2026-12-15)
 - tiszta, olvasható, jól kinéző oldal; az oldal és a `/tags/#map` ne legyen ennyire szűk
