@@ -6,7 +6,7 @@
    get the '> ' prefix too; the .callout-body style is ready for it.
 */
 
-/* Base box and title (moved from 18-werkstatt-content.css; the rules below
+/* Base box and title (moved from 18-content.css; the rules below
    override parts of it, so it must stay first) */
 .content-body .callout {
   border-radius: 8px;
