@@ -21,6 +21,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - **Breaking:** the footer shows no licence without `params.license`; the About link appears only when an `/about/` page exists in some language.
 - OG images: `@<author>` only with `params.author`, the domain from `baseURL`, the prompt from `params.logo`.
 - The 404 link back reads "back to the home page" by default.
+- Menu: the current section shows as a section-coloured segment of the pen line under the header, with soft ends, instead of a 2px line under the item; it slides to the item under the pointer. Without JavaScript the line under the item stays. Research and About have their own colour (secondary text, text); the menu colours live in `03-header.css` only.
 - The default home hero has no animation: the hover side lines and the sliding manifesto teaser are gone from `23-home.css`, with the unused `.hero-title` and `.hero-subtitle` rules.
 - Stylesheet parts from the site's `assets/css/parts/` are concatenated together with the theme's in file-name order.
 - **Breaking:** `18-werkstatt-content.css` is now `18-content.css` (article headings, quotes and tables); a site override under the old name no longer applies.

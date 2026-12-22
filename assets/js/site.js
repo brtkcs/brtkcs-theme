@@ -1,4 +1,4 @@
-// Site-wide behaviour: theme toggle, $_ panel closing, pagefind highlight, header on scroll, cookie notice
+// Site-wide behaviour: theme toggle, $_ panel closing, pagefind highlight, header on scroll, menu segment, cookie notice
 // Moved from layouts/_default/baseof.html; loaded at the same place, without defer.
   // Dark/Light mode toggle
   const themeToggle = document.getElementById('theme-toggle');
@@ -65,6 +65,37 @@
   // Initial state
   updateHeader();
   window.addEventListener('scroll', updateHeader);
+
+  // Menu: the current section as a coloured segment of the pen line under the header (03-header.css);
+  // it slides to the item under the pointer and back. Hidden while the menu is (mobile).
+  const headerBox = document.querySelector('.header-container');
+  const navLinks = [...document.querySelectorAll('.nav-link')];
+  if (headerBox && navLinks.length) {
+    const seg = document.createElement('span');
+    seg.className = 'pen-seg';
+    seg.setAttribute('aria-hidden', 'true');
+    seg.appendChild(document.createElement('i'));
+    headerBox.appendChild(seg);
+    document.documentElement.dataset.pen = '';
+    const current = () => document.querySelector('.nav-link.active');
+    const place = a => {
+      if (!a || !a.offsetParent) { seg.style.setProperty('--seg-o', 0); return; }
+      const box = headerBox.getBoundingClientRect(), r = a.getBoundingClientRect();
+      const lineL = parseFloat(getComputedStyle(headerBox, '::after').left) || 0;
+      const w = r.width * 1.7, l = r.left - box.left - r.width * 0.35;   // a little wider than the item, for the soft ends
+      seg.dataset.section = a.dataset.section || '';
+      seg.style.setProperty('--seg-l', l + 'px');
+      seg.style.setProperty('--seg-w', w + 'px');
+      seg.style.setProperty('--seg-mx', (lineL - l) + 'px');
+      seg.style.setProperty('--seg-o', 1);
+    };
+    navLinks.forEach(a => {
+      a.addEventListener('mouseenter', () => place(a));
+      a.addEventListener('mouseleave', () => place(current()));
+    });
+    window.addEventListener('resize', () => place(current()));
+    document.fonts.ready.then(() => place(current()));
+  }
 
   // Cookie notice
   const cookieNotice = document.getElementById('cookie-notice');
