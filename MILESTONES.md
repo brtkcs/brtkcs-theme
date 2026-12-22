@@ -250,6 +250,8 @@ Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
 - [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero) és About oldal (a lábléc About linkje nem látszik), így a funkciók egy része nem látszik működni
 - [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
+- [ ] Az „Art or..” teljes átvétele (Csaba, 2026-12-22). Ma a menüpont kifelé mutat (`https://jokerpakli.brtkcs.com/`, a site `hugo.toml`-jában `url`), a brtkcs.com-on nincs hozzá rovat, saját színe sincs. Nyitott: mit jelent pontosan az átvétel (a tartalom saját rovatba költözik, és mi lesz a jokerpakli címmel)
+- [ ] Az About teljes kidolgozása (Csaba, 2026-12-22). Ma: `content/about/_index.md` a szöveggel, alatta a site saját tanúsítványgalériája. Nyitott: mit tartalmazzon és hogyan nézzen ki
 - [ ] Használati útmutató másoknak (döntés: másoknak, nem a saját munkamenetről): telepítés, beállítás, tartalomtípusok, felülírás, lépésről lépésre; a README ma referencia. Összeköthető a példasite-tal és a demo oldallal: a példasite oldalai maguk az útmutató. A `publi.sh` nem része (a dotfile-ok közt él, csak a brtkcs.com építése)
 
 ---
