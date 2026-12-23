@@ -1,0 +1,10 @@
+{{- /* The summary as set in front matter (not the automatic one). Hugo 0.169.0 deprecated
+       .Params.summary in favour of .RawSummary; older versions (min 0.158.0) only have
+       .Params.summary. The branch not taken is never evaluated. */ -}}
+{{- $s := "" -}}
+{{- if ge hugo.Version "0.169.0" -}}
+  {{- $s = .RawSummary -}}
+{{- else -}}
+  {{- $s = .Params.summary -}}
+{{- end -}}
+{{- return $s -}}

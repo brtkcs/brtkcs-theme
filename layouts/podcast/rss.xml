@@ -56,7 +56,7 @@
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
       <guid>{{ .Permalink }}</guid>
-      <description>{{ with .Params.description }}{{ . }}{{ end }}</description>
+      <description>{{ with .Description }}{{ . }}{{ end }}</description>
       {{- with .Params.audioFile }}
       {{- /* Same path logic as podcast-player.html: bare filename → /audio/ */}}
       {{- $src := . }}

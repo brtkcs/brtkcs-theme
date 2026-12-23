@@ -35,9 +35,9 @@
       </div>
     </header>
     
-    {{ if .Params.summary }}
+    {{ with partial "raw-summary.html" . }}
     <div class="post-summary">
-      <p>{{ .Params.summary }}</p>
+      <p>{{ . }}</p>
     </div>
     {{ end }}
     
