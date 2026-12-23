@@ -41,11 +41,14 @@
   <div class="podcast-player">
     <div class="player-container">
       {{ $audioSrc := .Params.audioFile }}
-      {{/* If it is a bare file name, add the /audio/ prefix */}}
-      {{ if not (strings.HasPrefix $audioSrc "/") }}
-        {{ if not (strings.HasPrefix $audioSrc "http") }}
-          {{ $audioSrc = printf "/audio/%s" $audioSrc }}
+      {{/* A bare file name gets the audio/ prefix; local paths go through relURL without the leading slash (subfolder sites) */}}
+      {{ if not (strings.HasPrefix $audioSrc "http") }}
+        {{ if strings.HasPrefix $audioSrc "/" }}
+          {{ $audioSrc = strings.TrimPrefix "/" $audioSrc }}
+        {{ else }}
+          {{ $audioSrc = printf "audio/%s" $audioSrc }}
         {{ end }}
+        {{ $audioSrc = $audioSrc | relURL }}
       {{ end }}
       
       <audio id="audio-player" preload="metadata">

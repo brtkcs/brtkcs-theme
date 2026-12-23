@@ -6,12 +6,12 @@
 {{- $generated := false -}}
 {{- $own := .Params.image -}}
 {{- if $own -}}
-  {{- if not (or (strings.HasPrefix $own "/") (strings.HasPrefix $own "http")) -}}
-    {{- $own = printf "/images/%s" $own -}}
+  {{- if not (strings.HasPrefix $own "http") -}}
+    {{- if strings.HasPrefix $own "/" }}{{ $own = strings.TrimPrefix "/" $own }}{{ else }}{{ $own = printf "images/%s" $own }}{{ end -}}
   {{- end -}}
   {{- $url = $own | absURL -}}
 {{- else if and (eq .Section "podcast") site.Params.podcast.image -}}
-  {{- $url = site.Params.podcast.image | absURL -}}
+  {{- $url = strings.TrimPrefix "/" site.Params.podcast.image | absURL -}}
 {{- else -}}
   {{- $base := resources.Get "images/og-base.png" -}}
   {{- $regular := resources.Get "fonts/IBMPlexMono-Regular.ttf" -}}

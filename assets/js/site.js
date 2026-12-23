@@ -29,7 +29,7 @@
 
   // Arriving from a grep hit, the searched word is highlighted; the script loads only then
   if (new URLSearchParams(location.search).has('pagefind-highlight')) {
-    import('/pagefind/pagefind-highlight.js').then(() =>
+    import('{{ "pagefind/pagefind-highlight.js" | relURL }}').then(() =>   // filled in by Hugo (resources.ExecuteAsTemplate)
       new PagefindHighlight({ highlightParam: 'pagefind-highlight', addStyles: false }));
   }
 

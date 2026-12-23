@@ -36,7 +36,7 @@
 
   async function load() {
     if (!pagefind) {
-      pagefind = await import('/pagefind/pagefind.js');
+      pagefind = await import('{{ "pagefind/pagefind.js" | relURL }}');   // filled in by Hugo (resources.ExecuteAsTemplate)
       await pagefind.options({ highlightParam: 'pagefind-highlight' });
     }
     return pagefind;

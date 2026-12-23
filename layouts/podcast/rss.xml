@@ -38,7 +38,7 @@
     </itunes:owner>
     {{- end }}
     {{- with $p.image }}
-    <itunes:image href="{{ . | absURL }}"/>
+    <itunes:image href="{{ strings.TrimPrefix "/" . | absURL }}"/>
     {{- end }}
     {{- range $p.categories }}
     {{- if .sub }}
@@ -60,11 +60,11 @@
       {{- with .Params.audioFile }}
       {{- /* Same path logic as podcast-player.html: bare filename → /audio/ */}}
       {{- $src := . }}
-      {{- if not (or (strings.HasPrefix $src "/") (strings.HasPrefix $src "http")) }}
-        {{- $src = printf "/audio/%s" $src }}
+      {{- if not (strings.HasPrefix $src "http") }}
+        {{- if strings.HasPrefix $src "/" }}{{ $src = strings.TrimPrefix "/" $src }}{{ else }}{{ $src = printf "audio/%s" $src }}{{ end }}
       {{- end }}
       {{- $length := 0 }}
-      {{- $local := printf "static%s" $src }}
+      {{- $local := printf "static/%s" $src }}
       {{- if and (not (strings.HasPrefix $src "http")) (fileExists $local) }}
         {{- $length = (os.Stat $local).Size }}
       {{- end }}
@@ -76,8 +76,8 @@
       {{- /* Epizódkép; ha nincs, az appok a műsor borítóját mutatják */}}
       {{- with .Params.image }}
       {{- $img := . }}
-      {{- if not (or (strings.HasPrefix $img "/") (strings.HasPrefix $img "http")) }}
-        {{- $img = printf "/images/%s" $img }}
+      {{- if not (strings.HasPrefix $img "http") }}
+        {{- if strings.HasPrefix $img "/" }}{{ $img = strings.TrimPrefix "/" $img }}{{ else }}{{ $img = printf "images/%s" $img }}{{ end }}
       {{- end }}
       <itunes:image href="{{ $img | absURL }}"/>
       {{- end }}

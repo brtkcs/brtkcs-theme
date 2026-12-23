@@ -47,14 +47,15 @@
 
 <!-- Local Fonts -->
 {{/* Plex Sans is needed only in print and a few decorative lines: not preloaded */}}
-<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{- /* Paths without a leading slash through relURL, so the site also works from a subfolder (baseURL https://x.org/sub/) */}}
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-ext-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-500-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ if eq .Section "research" }}
-<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/jetbrains-mono-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/jetbrains-mono-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ end }}
-<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}">
 
 <!-- CSS -->
 {{/* assets/css/parts/NN-*.css from the theme and the site, concatenated in file-name order
@@ -63,7 +64,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
 <!-- Favicon -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
 
 <!-- RSS -->
 {{ with .OutputFormats.Get "RSS" }}

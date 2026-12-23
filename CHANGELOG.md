@@ -26,6 +26,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - Stylesheet parts from the site's `assets/css/parts/` are concatenated together with the theme's in file-name order.
 - **Breaking:** `18-werkstatt-content.css` is now `18-content.css` (article headings, quotes and tables); a site override under the old name no longer applies.
 - Code comments in JavaScript, CSS and templates are in English; the built site is unchanged.
+- The theme works from a subfolder (`baseURL = "https://example.org/sub/"`): fonts, favicon, Pagefind, podcast audio and images and the language fallback links go through `relURL`, and `fonts.css` uses relative paths. `site.js` and `shell.js` are processed as templates (`resources.ExecuteAsTemplate`).
 
 ### Removed
 

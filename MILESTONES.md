@@ -237,7 +237,23 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
   - a betűk (`/css/fonts.css`, `/fonts/`) a site `static/` mappájában vannak, nem a témában
   - a `menu_about`-nak nincs fordítása
   - a megosztási kép (`og-image.html`) szövegei: `@brtkcs`, `~/werkstatt $ _`, `brtkcs.com`. Megoldás (döntés, 2026-12-16): a `@név` a `params.author`-ból (ha nincs, a sor kimarad), a domain a `baseURL`-ből, a prompt a logó-beállításból (ha nincs, csak `$ _`); a színek és az `og-base.png` a téma sajátjai maradnak, új paraméter nincs; más keret a site saját `assets/images/og-base.png`-jével, ezt a README-be leírni. A brtkcs.com képe pixelre azonos marad.
-- [ ] Demo oldal
+- [ ] Demo oldal, a példasite mint útmutató (grill, 2026-12-23; a „példasite hiányos” és a „használati útmutató” pont ebbe olvad). Döntések:
+  - az útmutató nyelve angol, egy-két magyar fordítással, hogy a nyelvváltó is látsszon (döntés)
+  - az útmutató maga a példasite: minden rovat mintabejegyzése a saját tartalomtípusát mutatja be és magyarázza el, az About a „Getting started”; a README marad a tömör referencia (döntés)
+  - podcast-epizód: kb. 10 másodperces, `ffmpeg`-gel generált hang és rövid `.srt` átirat (kb. +100 KB) (döntés)
+  - a demo GitHub Pages-en fut, a meglévő CI-ból, minden `main`-pushnál frissül; a CI a Pagefind 1.6.0-val indexet is épít (döntés)
+  - a példasite kap egy rövid, semleges jelmondatot és alcímet; a `hugo.toml`-ba a `logo` (alcímmel) és a `license` kerül, megjegyzéssel, a `podcast.meanwhile` csak a README-ben (döntés)
+  - a téma alkönyvtárból is működik (`brtkcs.github.io/brtkcs-theme/`); a brtkcs.com kimenete közben bájtra azonos marad (döntés)
+  - az angol mintaszövegeket Claude írja, bekerülés előtt megmutatja; rövidek, tárgyszerűek, nem Csaba hangján (döntés)
+  - Sorrend, minden lépés külön ellenőrzéssel és jóváhagyással (döntés):
+    - [x] 1. alkönyvtárbiztosság
+    - [ ] 2. a rovatok mintabejegyzései
+    - [ ] 3. az About mint Getting started
+    - [ ] 4. a podcast-epizód
+    - [ ] 5. jelmondat és `hugo.toml`
+    - [ ] 6. GitHub Pages deploy
+    - [ ] 7. képernyőképek és `theme.toml`
+    - [ ] 8. `go.mod` és a v2.0.0 kiadás. Ellenőrizendő előtte: `go.mod` nélkül a „legfrissebb verzió” keresése a v1.6.0-t vagy a v2.0.0+incompatible-t választja-e; `/v2` modulúttal a cím `github.com/brtkcs/brtkcs-theme/v2` lenne
 - [ ] themes.gohugo.io-beküldés: `theme.toml`, `images/screenshot.png` (legalább 1500×1000) és `tn.png` (legalább 900×600), PR a hugoThemesSiteBuilder `themes.txt`-jébe
 
 ---
@@ -247,7 +263,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
 
 - [ ] Ami még a brtkcs.com-hoz köti a témát: a rovatmappák nevei (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek, egy másik site csak ezzel az öt rovattal, ezekkel a nevekkel és színekkel használhatja
-- [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero) és About oldal (a lábléc About linkje nem látszik), így a funkciók egy része nem látszik működni
+- [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero), az About oldal csak egy mondatnyi helyőrző, podcast-epizód nincs, és a `hugo.toml` nem mutatja az új paramétereket (`logo`, `license`, `podcast.meanwhile`), így a funkciók egy része nem látszik működni
 - [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
 - [ ] Az „Art or..” teljes átvétele (Csaba, 2026-12-22). Ma a menüpont kifelé mutat (`https://jokerpakli.brtkcs.com/`, a site `hugo.toml`-jában `url`), a brtkcs.com-on nincs hozzá rovat, saját színe sincs. Nyitott: mit jelent pontosan az átvétel (a tartalom saját rovatba költözik, és mi lesz a jokerpakli címmel)

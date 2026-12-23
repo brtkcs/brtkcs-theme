@@ -5,8 +5,9 @@
     {{ $img := "" }}
     {{ with .Params.image }}
       {{ $img = . }}
-      {{ if not (or (strings.HasPrefix $img "/") (strings.HasPrefix $img "http")) }}
-        {{ $img = printf "/images/%s" $img }}
+      {{ if not (strings.HasPrefix $img "http") }}
+        {{ if strings.HasPrefix $img "/" }}{{ $img = strings.TrimPrefix "/" $img }}{{ else }}{{ $img = printf "images/%s" $img }}{{ end }}
+        {{ $img = $img | relURL }}
       {{ end }}
     {{ end }}
 

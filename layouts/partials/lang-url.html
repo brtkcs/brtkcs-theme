@@ -1,6 +1,7 @@
 {{- /* Internal link in the current language: "/about/" → "/en/about/" if the page exists
-       in this language; otherwise the original (Hungarian) path. */ -}}
-{{- $url := . -}}
+       in this language; otherwise the original path through relURL (the default language,
+       also from a subfolder site). */ -}}
+{{- $url := strings.TrimPrefix "/" . | relURL -}}
 {{- with site.GetPage (strings.TrimSuffix "/" .) -}}
   {{- $url = .RelPermalink -}}
 {{- end -}}

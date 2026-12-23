@@ -140,5 +140,5 @@
     </div>
   </div>
 </header>
-{{ $shell := resources.Get "js/shell.js" | resources.Minify | resources.Fingerprint }}
+{{ $shell := resources.Get "js/shell.js" | resources.ExecuteAsTemplate "js/shell.js" site | resources.Minify | resources.Fingerprint }}
 <script src="{{ $shell.RelPermalink }}" defer></script>
