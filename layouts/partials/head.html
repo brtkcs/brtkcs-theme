@@ -6,7 +6,7 @@
 {{ if eq .Kind "taxonomy" }}{{ $pageTitle = i18n (printf "taxonomy_%s" .Data.Plural) | default .Title }}{{ end }}
 {{/* Description: the article's description or summary, otherwise the site description */}}
 {{ $desc := .Site.Params.description }}
-{{ if and (eq .Section "podcast") site.Params.podcast.description }}{{ $desc = site.Params.podcast.description }}{{ end }}
+{{ if and (eq .Type "podcast") site.Params.podcast.description }}{{ $desc = site.Params.podcast.description }}{{ end }}
 {{ if .Description }}{{ $desc = .Description }}{{ else if .IsPage }}{{ with partial "excerpt.html" . }}{{ $desc = . }}{{ end }}{{ end }}
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -51,7 +51,7 @@
 <link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-ext-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-500-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{ if eq .Section "research" }}
+{{ if eq .Type "research" }}
 <link rel="preload" href="{{ "fonts/jetbrains-mono-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/jetbrains-mono-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ end }}

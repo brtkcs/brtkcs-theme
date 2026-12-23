@@ -13,7 +13,7 @@
       {{ $pid := printf "p:%s" .RelPermalink }}
       {{ if not (index $seen $pid) }}
         {{ $seen = merge $seen (dict $pid true) }}
-        {{ $nodes = $nodes | append (dict "id" $pid "label" .LinkTitle "url" .RelPermalink "kind" "post" "section" .Section) }}
+        {{ $nodes = $nodes | append (dict "id" $pid "label" .LinkTitle "url" .RelPermalink "kind" "post" "section" .Type) }}
       {{ end }}
       {{ $edges = $edges | append (dict "s" $pid "t" $tid) }}
     {{ end }}

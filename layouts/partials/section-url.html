@@ -1,0 +1,9 @@
+{{- /* Link to the section of a type ("versek" → the section whose .Type is versek, e.g. /poems/ with a
+       [[cascade]] type in hugo.toml): first in the current language, then in the default language;
+       without a match, lang-url.html with "/<type>/". */ -}}
+{{- $type := . -}}
+{{- $url := "" -}}
+{{- range first 1 (where site.Sections "Type" $type) }}{{ $url = .RelPermalink }}{{ end -}}
+{{- if not $url }}{{ range first 1 (where (index hugo.Sites 0).Sections "Type" $type) }}{{ $url = .RelPermalink }}{{ end }}{{ end -}}
+{{- if not $url }}{{ $url = partial "lang-url.html" (printf "/%s/" $type) }}{{ end -}}
+{{- return $url -}}

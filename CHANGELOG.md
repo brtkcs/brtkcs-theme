@@ -13,6 +13,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - `params.podcast.meanwhile`: `name`, `url` and `data` (a file in the site's `data/` folder) for the episode list in the podcast "Coming soon" box.
 - `menu_about` in the theme's `i18n` (`About` in every language).
 - The fonts ship with the theme (`static/fonts/`, `static/css/fonts.css`), with their SIL Open Font License files.
+- Section folders can have any name: the theme picks layout, colour and home page slot by the section type (`.Type`), which a `[[cascade]]` in `hugo.toml` sets (`type = "versek"` for `/poems/`). A folder named after a type works as before. `partials/section-url.html` returns the section of a type. The example site uses `philosophy/` and `poems/`.
 - A default home page hero: `home_motto` and `home_tagline` from the site's `i18n`, without animation; nothing is shown without a motto.
 
 ### Changed

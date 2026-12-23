@@ -134,7 +134,18 @@ Without the index the `$_` panel still lists the sections; only the search is un
 
 ## Content
 
-Section folder names are fixed by the theme's layouts: `source`, `podcast`, `filozofia`, `versek`, `research`. Every content type takes `title`, `date`, `tags` and an ASCII `slug` (a-z, 0-9, hyphens).
+The theme knows five section types: `source`, `podcast`, `filozofia` (philosophy), `versek` (poems) and `research`. The type picks the layout, the colour and the slot on the home page. A folder named after a type needs nothing; any other folder gets its type from a `[[cascade]]` in `hugo.toml` (the example site does this for `philosophy/` and `poems/`):
+
+```toml
+[[cascade]]
+  type = "versek"
+  [cascade.target]
+    path = "/poems{,/**}"   # the section page and everything below it
+```
+
+The menu `identifier` of that section is the type too (`identifier = "versek"`, `pageRef = "/poems"`). The header path, the `$_` panel's `ls`/`cd` and the grep section filter show the folder name.
+
+Every content type takes `title`, `date`, `tags` and an ASCII `slug` (a-z, 0-9, hyphens).
 
 **Sources** (`content/source/`)
 
@@ -151,7 +162,7 @@ callout: "One closing sentence below the text"
 > The main point.
 ```
 
-**Philosophy** (`content/filozofia/`)
+**Philosophy** (type `filozofia`)
 
 ```yaml
 subtitle: "Subtitle"
@@ -162,7 +173,7 @@ references:
   - "Reference one"
 ```
 
-**Poems** (`content/versek/`)
+**Poems** (type `versek`)
 
 ```yaml
 note: "Optional note below the poem"
@@ -226,7 +237,7 @@ Hugo merges your site's folders over the theme's, so a file with the same path i
 - **Stylesheet parts:** your `assets/css/parts/NN-*.css` files join the theme's and are concatenated together in file-name order; the same name replaces a theme part.
 - **OG image frame:** your own `assets/images/og-base.png` (1200×630) replaces the theme's; the texts are drawn on top in the theme's colours.
 
-Still fixed in the theme: the section folder names (see [Content](#content)) and the colours in `01-tokens.css`.
+Still fixed in the theme: the five section types (see [Content](#content)) and the colours in `01-tokens.css`.
 
 ## Licence
 

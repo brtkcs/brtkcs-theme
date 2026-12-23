@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="content-wrapper">
-  <div class="content-body section-{{ .Section }}">
+  <div class="content-body section-{{ .Type }}">
     <h1>{{ .Title }}</h1>
     
     {{ if .Content }}
@@ -47,7 +47,7 @@
       </li>
       {{ end }}
     </ul>
-    {{ else if eq .Section "podcast" }}
+    {{ else if eq .Type "podcast" }}
     {{ partial "podcast-soon.html" . }}
     {{ else }}
     <p>{{ i18n "no_posts_section" }}</p>

@@ -108,7 +108,7 @@
          (publi.sh keeps it) or the episode title, a #heading part does not count. The |text shows,
          otherwise the episode title. If no such published episode exists, the typed text stays, without a link. */}}
     {{ $notes := . }}
-    {{ $eps := where site.RegularPages "Section" "podcast" }}
+    {{ $eps := where site.RegularPages "Type" "podcast" }}
     {{ range findRE `\[\[[^\[\]]+\]\]` $notes | uniq }}
       {{ $parts := split (strings.TrimSuffix "]]" (strings.TrimPrefix "[[" .)) "|" }}
       {{ $target := index (split (index $parts 0) "#") 0 | strings.TrimSpace }}

@@ -40,7 +40,19 @@ enableRobotsTXT = true
     [[params.podcast.categories]]
       text = "Technology"
 
-# Menu entries by identifier; the identifier also picks the section colour
+# Section types: the theme picks layout, colour and home page slot by type. A folder named after
+# a type (source, podcast, filozofia, versek, research) needs nothing; any other folder gets its
+# type here. "{,/**}" covers the section page and everything below it.
+[[cascade]]
+  type = "filozofia"
+  [cascade.target]
+    path = "/philosophy{,/**}"
+[[cascade]]
+  type = "versek"
+  [cascade.target]
+    path = "/poems{,/**}"
+
+# Menu entries by identifier; the identifier is the section type and picks the colour
 [menu]
   [[menu.main]]
     identifier = "source"
@@ -52,11 +64,11 @@ enableRobotsTXT = true
     weight = 2
   [[menu.main]]
     identifier = "filozofia"
-    pageRef = "/filozofia"
+    pageRef = "/philosophy"
     weight = 3
   [[menu.main]]
     identifier = "versek"
-    pageRef = "/versek"
+    pageRef = "/poems"
     weight = 4
   [[menu.main]]
     identifier = "research"

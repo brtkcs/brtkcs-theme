@@ -247,6 +247,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
   - az angol mintaszövegeket Claude írja, bekerülés előtt megmutatja; rövidek, tárgyszerűek, nem Csaba hangján (döntés)
   - Sorrend, minden lépés külön ellenőrzéssel és jóváhagyással (döntés):
     - [x] 1. alkönyvtárbiztosság
+    - [x] 1b. a rovatmappák neve szabad: a téma a típusból (`.Type`) dönt, nem a mappanévből; a típusnevek maradnak (`filozofia`, `versek`), a példasite `philosophy/` és `poems/` mappát kap `[[cascade]]`-dal (döntés, 2026-12-23: Csaba szerint magyar mappanevekkel az angol demo nem követhető)
     - [ ] 2. a rovatok mintabejegyzései
     - [ ] 3. az About mint Getting started
     - [ ] 4. a podcast-epizód
@@ -262,7 +263,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 
 Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
 
-- [ ] Ami még a brtkcs.com-hoz köti a témát: a rovatmappák nevei (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek, egy másik site csak ezzel az öt rovattal, ezekkel a nevekkel és színekkel használhatja
+- [ ] Ami még a brtkcs.com-hoz köti a témát: az öt rovattípus (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek. A mappanevek 2026-12-23 óta szabadok (1b lépés: a típust egy `[[cascade]]` adja; a típusnevek maradnak, döntés 2026-12-23); új rovattípus és saját szín még nem adható meg
 - [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero), az About oldal csak egy mondatnyi helyőrző, podcast-epizód nincs, és a `hugo.toml` nem mutatja az új paramétereket (`logo`, `license`, `podcast.meanwhile`), így a funkciók egy része nem látszik működni
 - [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
