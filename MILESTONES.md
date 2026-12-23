@@ -251,7 +251,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 2. a rovatok mintabejegyzései
     - [x] 3. az About mint Getting started
     - [x] 4. a podcast-epizód
-      - [ ] böngészőben ellenőrizni, hogy a lejátszó és az átirat-ugrás tényleg helyesen működik (Csaba, 2026-12-23)
+      - [x] böngészőben ellenőrizni, hogy a lejátszó és az átirat-ugrás tényleg helyesen működik (Csaba, 2026-12-23; a demóban jól működik, 2026-12-23)
     - [x] 5. jelmondat és `hugo.toml`
     - [x] 6. GitHub Pages deploy (`https://brtkcs.github.io/brtkcs-theme/`; közben javítva a fejléc 901–960 px között)
     - [x] 7. képernyőképek és `theme.toml` (mindkét kép a forrásbejegyzés világos nézete; döntés, 2026-12-23)
