@@ -248,7 +248,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
   - Sorrend, minden lépés külön ellenőrzéssel és jóváhagyással (döntés):
     - [x] 1. alkönyvtárbiztosság
     - [x] 1b. a rovatmappák neve szabad: a téma a típusból (`.Type`) dönt, nem a mappanévből; a típusnevek maradnak (`filozofia`, `versek`), a példasite `philosophy/` és `poems/` mappát kap `[[cascade]]`-dal (döntés, 2026-12-23: Csaba szerint magyar mappanevekkel az angol demo nem követhető)
-    - [ ] 2. a rovatok mintabejegyzései
+    - [x] 2. a rovatok mintabejegyzései
     - [ ] 3. az About mint Getting started
     - [ ] 4. a podcast-epizód
     - [ ] 5. jelmondat és `hugo.toml`

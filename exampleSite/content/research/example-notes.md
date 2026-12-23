@@ -1,27 +1,48 @@
 ---
-title: "Example research notes"
-slug: "example-research-notes"
+title: "Research notes in callouts"
+slug: "research-notes-in-callouts"
 date: 2026-08-20
-description: "Research notes are written as a series of callouts."
-tags: ["research", "example"]
+description: "The research section writes notes as a series of callouts. This note shows every callout type the theme styles."
+tags: ["research", "markdown", "example"]
 ---
 
 > [!summary] **Summary**
 >
-> Research notes in this theme are a series of callouts, each with its own colour, set in a dedicated monospace face.
+> A research note is a series of callouts, each a Markdown blockquote with a type: `> [!summary]`. The research section sets them in its own monospace face (JetBrains Mono) with framed boxes. In other sections the same syntax gives lighter boxes.
 
-> [!info] **Background**
+> [!info] **How to write one**
 >
-> - The section has its own font and callout frames.
-> - Lists, `code` and **bold** text work inside callouts.
+> ```markdown
+> > [!info] **Background**
+> >
+> > - Lists, `code` and **bold** work inside.
+> ```
+>
+> The bold first line is the box title. Without it the title comes from the type, in the page language: this box would read "Details".
 
 > [!success] **Own remarks**
 >
-> A callout for conclusions and reflections.
+> `success` is for conclusions and reflections.
+
+> [!note] **Note**
+>
+> `note`, `tip`, `important`, `warning` and `caution` are the GitHub alert types; they work in every section.
+
+> [!tip] **Tip**
+>
+> The syntax is the same as in Obsidian and on GitHub, so notes move between them unchanged.
+
+> [!warning] **Warning**
+>
+> Unknown types still render, with the neutral frame.
+
+> [!links] **Related**
+>
+> - [Writing a source post](../../../../source/2026/11/writing-a-source-post/)
 
 > [!quote] **Sources**
 >
-> - Example source, *Title*, 2024.
+> - Hugo documentation, *Blockquote render hooks*, gohugo.io.
 
 > [!todo] **Next steps**
 >

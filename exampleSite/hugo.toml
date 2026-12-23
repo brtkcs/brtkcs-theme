@@ -105,6 +105,6 @@ enableRobotsTXT = true
 [permalinks]
   source = "/source/:year/:month/:slug/"
   podcast = "/podcast/:slug/"
-  filozofia = "/filozofia/:slug/"
-  versek = "/versek/:slug/"
+  philosophy = "/philosophy/:slug/"
+  poems = "/poems/:slug/"
   research = "/research/:year/:month/:slug/"

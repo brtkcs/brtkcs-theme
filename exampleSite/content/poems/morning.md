@@ -2,7 +2,7 @@
 title: "Morning"
 slug: "morning"
 date: 2026-09-01
-note: "An optional note below the poem."
+note: "The note field adds a line like this one below the poem. Line breaks are kept because hugo.toml sets hardWraps = true."
 tags: ["poem", "example"]
 ---
 
