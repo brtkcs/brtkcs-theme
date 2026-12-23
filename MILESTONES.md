@@ -250,7 +250,8 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 1b. a rovatmappák neve szabad: a téma a típusból (`.Type`) dönt, nem a mappanévből; a típusnevek maradnak (`filozofia`, `versek`), a példasite `philosophy/` és `poems/` mappát kap `[[cascade]]`-dal (döntés, 2026-12-23: Csaba szerint magyar mappanevekkel az angol demo nem követhető)
     - [x] 2. a rovatok mintabejegyzései
     - [x] 3. az About mint Getting started
-    - [ ] 4. a podcast-epizód
+    - [x] 4. a podcast-epizód
+      - [ ] böngészőben ellenőrizni, hogy a lejátszó és az átirat-ugrás tényleg helyesen működik (Csaba, 2026-12-23)
     - [ ] 5. jelmondat és `hugo.toml`
     - [ ] 6. GitHub Pages deploy
     - [ ] 7. képernyőképek és `theme.toml`
