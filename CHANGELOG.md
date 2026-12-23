@@ -4,6 +4,13 @@ All notable changes to this theme. The format follows [Keep a Changelog](https:/
 
 Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
 
+## [2.0.1] - 2026-12-23
+
+### Fixed
+
+- Builds without deprecation warnings on Hugo 0.169.0 and newer (themes.gohugo.io uses 0.173.0): `.Description` instead of `.Params.description`, and the summary box reads `.RawSummary` there (`partials/raw-summary.html`), `.Params.summary` on older versions.
+- CI also builds the example site with Hugo 0.173.0.
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
@@ -124,6 +131,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - A second, unused callout system (`data-callout` rules and their colours).
 - Site settings copied into the theme's `hugo.toml` (menus, `baseURL`, analytics).
 
+[2.0.1]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v2.0.1
 [2.0.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v2.0.0
 [1.6.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.6.0
 [1.5.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.5.0
