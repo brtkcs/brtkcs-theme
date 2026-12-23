@@ -249,7 +249,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 1. alkönyvtárbiztosság
     - [x] 1b. a rovatmappák neve szabad: a téma a típusból (`.Type`) dönt, nem a mappanévből; a típusnevek maradnak (`filozofia`, `versek`), a példasite `philosophy/` és `poems/` mappát kap `[[cascade]]`-dal (döntés, 2026-12-23: Csaba szerint magyar mappanevekkel az angol demo nem követhető)
     - [x] 2. a rovatok mintabejegyzései
-    - [ ] 3. az About mint Getting started
+    - [x] 3. az About mint Getting started
     - [ ] 4. a podcast-epizód
     - [ ] 5. jelmondat és `hugo.toml`
     - [ ] 6. GitHub Pages deploy
@@ -266,6 +266,7 @@ Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
 - [ ] Ami még a brtkcs.com-hoz köti a témát: az öt rovattípus (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek. A mappanevek 2026-12-23 óta szabadok (1b lépés: a típust egy `[[cascade]]` adja; a típusnevek maradnak, döntés 2026-12-23); új rovattípus és saját szín még nem adható meg
 - [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero), az About oldal csak egy mondatnyi helyőrző, podcast-epizód nincs, és a `hugo.toml` nem mutatja az új paramétereket (`logo`, `license`, `podcast.meanwhile`), így a funkciók egy része nem látszik működni
 - [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
+- [ ] A téma `i18n` fájljaiban a `cd` súgója (`sh_help_cd`) felsorolja a `werkstatt`-ot, ami a brtkcs.com saját oldala (felvéve 2026-12-23)
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
 - [ ] Az „Art or..” teljes átvétele (Csaba, 2026-12-22). Ma a menüpont kifelé mutat (`https://jokerpakli.brtkcs.com/`, a site `hugo.toml`-jában `url`), a brtkcs.com-on nincs hozzá rovat, saját színe sincs. Nyitott: mit jelent pontosan az átvétel (a tartalom saját rovatba költözik, és mi lesz a jokerpakli címmel)
 - [ ] Az About teljes kidolgozása (Csaba, 2026-12-22). Ma: `content/about/_index.md` a szöveggel, alatta a site saját tanúsítványgalériája. Nyitott: mit tartalmazzon és hogyan nézzen ki
