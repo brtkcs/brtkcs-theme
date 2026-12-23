@@ -1,0 +1,25 @@
+# Metadata for themes.gohugo.io
+
+name = "brtkcs"
+license = "MIT"
+licenselink = "https://github.com/brtkcs/brtkcs-theme/blob/main/LICENSE"
+description = "A terminal-flavoured personal site for essays, poems, research notes, technical posts and a podcast, with a $_ panel for ls, cd and Pagefind search."
+homepage = "https://github.com/brtkcs/brtkcs-theme"
+demosite = "https://brtkcs.github.io/brtkcs-theme/"
+
+tags = ["blog", "personal", "podcast", "multilingual", "dark mode", "minimal", "monospace"]
+features = [
+  "dark mode",
+  "search (Pagefind)",
+  "podcast RSS feed with player and transcript",
+  "table of contents",
+  "callouts",
+  "tag map",
+  "i18n (en, hu, de)",
+  "generated Open Graph images",
+  "no external requests",
+]
+
+[[authors]]
+  name = "Csaba Bartók"
+  homepage = "https://brtkcs.com"

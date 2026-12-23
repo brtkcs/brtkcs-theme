@@ -1,5 +1,9 @@
 # brtkcs Hugo theme
 
+![The example site: a source post with its summary box, code and table of contents](https://raw.githubusercontent.com/brtkcs/brtkcs-theme/main/images/screenshot.png)
+
+**Demo:** [brtkcs.github.io/brtkcs-theme](https://brtkcs.github.io/brtkcs-theme/), the example site, which is also the getting-started guide.
+
 The theme of [brtkcs.com](https://brtkcs.com): a terminal-flavoured personal site for essays, poems, research notes, technical posts and a podcast. Monospace for the "machine" parts (titles, code, metadata), IBM Plex Sans for reading, a warm palette with one colour per section, light and dark mode, and a static Hungarian, English and German interface.
 
 It is built for one site first. Others are welcome to use it; everything brtkcs.com adds on top lives in its own site folder, see [Customising](#customising).
