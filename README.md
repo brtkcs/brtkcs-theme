@@ -48,6 +48,22 @@ Update the theme later with:
 git submodule update --remote themes/brtkcs
 ```
 
+### As a Hugo module
+
+Instead of the submodule, the theme can come as a Hugo module (this needs Go installed). From version 2 the module path ends in `/v2`:
+
+```bash
+hugo mod init github.com/user/site
+```
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/brtkcs/brtkcs-theme/v2"
+```
+
+Update it with `hugo mod get -u`.
+
 ## Fonts
 
 The fonts ship with the theme and are served from your own site; nothing is loaded from a font CDN. The theme loads `/css/fonts.css` and preloads some of the files below.

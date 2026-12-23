@@ -255,7 +255,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 5. jelmondat és `hugo.toml`
     - [x] 6. GitHub Pages deploy (`https://brtkcs.github.io/brtkcs-theme/`; közben javítva a fejléc 901–960 px között)
     - [x] 7. képernyőképek és `theme.toml` (mindkét kép a forrásbejegyzés világos nézete; döntés, 2026-12-23)
-    - [ ] 8. `go.mod` és a v2.0.0 kiadás. Ellenőrizendő előtte: `go.mod` nélkül a „legfrissebb verzió” keresése a v1.6.0-t vagy a v2.0.0+incompatible-t választja-e; `/v2` modulúttal a cím `github.com/brtkcs/brtkcs-theme/v2` lenne
+    - [ ] 8. `go.mod` és a v2.0.0 kiadás. A `go.mod` kész: `module github.com/brtkcs/brtkcs-theme/v2` (döntés, 2026-12-23; a bevett út, 19 téma a themes.txt-ben `/vN` úttal); a themes.txt-be `github.com/brtkcs/brtkcs-theme/v2` kerül. Hátra: a v2.0.0 kiadás
 - [ ] themes.gohugo.io-beküldés: `theme.toml`, `images/screenshot.png` (legalább 1500×1000) és `tn.png` (legalább 900×600), PR a hugoThemesSiteBuilder `themes.txt`-jébe
 
 ---
