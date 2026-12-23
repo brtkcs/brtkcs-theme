@@ -1,0 +1,3 @@
+# Site strings: these override or add to the theme's i18n/hu.yaml.
+home_motto: "Jegyzetek egy kis műhelyből."
+home_tagline: "A brtkcs Hugo-téma bemutatója: esszék, versek, kutatási jegyzetek, technikai írások és podcast."

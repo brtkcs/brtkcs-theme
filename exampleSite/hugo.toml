@@ -24,6 +24,17 @@ enableRobotsTXT = true
   description = "Example site for the brtkcs Hugo theme"
   author = "user"
 
+  # Header logo "~/<name>" and the small line under it; name defaults to the
+  # site title in lower case as a path
+  [params.logo]
+    name = "example"
+    subtitle = "theme demo"
+
+  # Footer content licence; without it the footer shows none
+  [params.license]
+    name = "CC BY 4.0"
+    url = "https://creativecommons.org/licenses/by/4.0/"
+
   # Footer icons; leave out any you do not use
   [params.social]
     github = "https://github.com/user"

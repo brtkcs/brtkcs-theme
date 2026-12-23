@@ -252,7 +252,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 3. az About mint Getting started
     - [x] 4. a podcast-epizód
       - [ ] böngészőben ellenőrizni, hogy a lejátszó és az átirat-ugrás tényleg helyesen működik (Csaba, 2026-12-23)
-    - [ ] 5. jelmondat és `hugo.toml`
+    - [x] 5. jelmondat és `hugo.toml`
     - [ ] 6. GitHub Pages deploy
     - [ ] 7. képernyőképek és `theme.toml`
     - [ ] 8. `go.mod` és a v2.0.0 kiadás. Ellenőrizendő előtte: `go.mod` nélkül a „legfrissebb verzió” keresése a v1.6.0-t vagy a v2.0.0+incompatible-t választja-e; `/v2` modulúttal a cím `github.com/brtkcs/brtkcs-theme/v2` lenne
@@ -265,7 +265,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 Felvéve 2026-12-22 (Csaba elfogadta); sorrend még nincs.
 
 - [ ] Ami még a brtkcs.com-hoz köti a témát: az öt rovattípus (`source`, `podcast`, `filozofia`, `versek`, `research`) és a színek (`01-tokens.css`) fixek. A mappanevek 2026-12-23 óta szabadok (1b lépés: a típust egy `[[cascade]]` adja; a típusnevek maradnak, döntés 2026-12-23); új rovattípus és saját szín még nem adható meg
-- [ ] A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero), az About oldal csak egy mondatnyi helyőrző, podcast-epizód nincs, és a `hugo.toml` nem mutatja az új paramétereket (`logo`, `license`, `podcast.meanwhile`), így a funkciók egy része nem látszik működni
+- [x] (2026-12-23, a „Demo oldal” 2–5. lépése) A példasite hiányos: nincs benne jelmondat (a főoldalon nincs hero), az About oldal csak egy mondatnyi helyőrző, podcast-epizód nincs, és a `hugo.toml` nem mutatja az új paramétereket (`logo`, `license`, `podcast.meanwhile`), így a funkciók egy része nem látszik működni
 - [ ] A tesztek a site-hoz kötődnek: a `snap.sh` és a `beh.sh` a brtkcs-hugo `tools/check/` mappájában van, és a brtkcs.com cikkeire mutat; a téma CI-ja csak a példasite fordítását nézi, a megjelenést nem
 - [ ] A téma `i18n` fájljaiban a `cd` súgója (`sh_help_cd`) felsorolja a `werkstatt`-ot, ami a brtkcs.com saját oldala (felvéve 2026-12-23)
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma

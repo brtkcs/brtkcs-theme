@@ -1,0 +1,4 @@
+# Site strings: these override or add to the theme's i18n/en.yaml.
+# home_motto and home_tagline make the line at the top of the home page.
+home_motto: "Notes from a small workshop."
+home_tagline: "A demo of the brtkcs Hugo theme: essays, poems, research notes, technical posts and a podcast."
