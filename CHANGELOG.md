@@ -4,7 +4,7 @@ All notable changes to this theme. The format follows [Keep a Changelog](https:/
 
 Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
 ### Added
 
@@ -124,6 +124,7 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 - A second, unused callout system (`data-callout` rules and their colours).
 - Site settings copied into the theme's `hugo.toml` (menus, `baseURL`, analytics).
 
+[2.0.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v2.0.0
 [1.6.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.6.0
 [1.5.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.5.0
 [1.4.0]: https://github.com/brtkcs/brtkcs-theme/releases/tag/v1.4.0

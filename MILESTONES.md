@@ -225,7 +225,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
 
 ---
 
-## v2.0.0 - Beállítható téma
+## v2.0.0 - Beállítható téma (kiadva 2026-12-23)
 
 - [x] Döntés (2026-12-14): bárki által beállítható lesz, paraméterekkel és semleges alapértékkel a témában; a brtkcs.com a saját értékeit a site `hugo.toml`-jában (és `i18n`-jében) adja meg, ugyanazt a témát használva
 - [x] A fixen beépített részek kivezetése paraméterbe (2026-12-22; eredmény: nyolc lépés, külön ág nélkül, mind után a brtkcs.com kimenete bájtra azonos, csak a podcast-feed időbélyege más, kivéve a galéria lépését: ott a nyomtatási szabályok áthelyezése miatt a CSS-köteg neve más, a szabályok ugyanazok; a példasite minden lépés után semleges. Döntések: a logó alapértéke a cím kisbetűvel, útvonalként; a lábléc licenc nélkül licencet nem ír; `menu_about` mindenhol „About”; a jelmondat, a manifesztó (szöveg, sablon, CSS), a hero és a tanúsítványgaléria a site-ba költözött, a téma csak jelmondatot mutat, ha van; a podcast-doboz `params.podcast.meanwhile`; a betűk a témában, a JetBrains Mono OFL-jével; a példasite werkstatt oldala törölve. Eltérés a 2026-12-16-i OG-döntéstől: a prompt mindig `~/<alcím vagy név> $ _`, mert a logónak mindig van neve. README „Customising” rész; CHANGELOG Unreleased). A mintasite szerint fixen beépítve volt:
@@ -255,7 +255,7 @@ Lépésenként egy elem, utána `tools/check` és új alapkép. Minden lépés e
     - [x] 5. jelmondat és `hugo.toml`
     - [x] 6. GitHub Pages deploy (`https://brtkcs.github.io/brtkcs-theme/`; közben javítva a fejléc 901–960 px között)
     - [x] 7. képernyőképek és `theme.toml` (mindkét kép a forrásbejegyzés világos nézete; döntés, 2026-12-23)
-    - [ ] 8. `go.mod` és a v2.0.0 kiadás. A `go.mod` kész: `module github.com/brtkcs/brtkcs-theme/v2` (döntés, 2026-12-23; a bevett út, 19 téma a themes.txt-ben `/vN` úttal); a themes.txt-be `github.com/brtkcs/brtkcs-theme/v2` kerül. Hátra: a v2.0.0 kiadás
+    - [x] 8. `go.mod` és a v2.0.0 kiadás (CHANGELOG `[2.0.0] - 2026-12-23`; a címkét és a GitHub-release-t Csaba készíti). A `go.mod` kész: `module github.com/brtkcs/brtkcs-theme/v2` (döntés, 2026-12-23; a bevett út, 19 téma a themes.txt-ben `/vN` úttal); a themes.txt-be `github.com/brtkcs/brtkcs-theme/v2` kerül. Hátra: a v2.0.0 kiadás
 - [ ] themes.gohugo.io-beküldés: `theme.toml`, `images/screenshot.png` (legalább 1500×1000) és `tn.png` (legalább 900×600), PR a hugoThemesSiteBuilder `themes.txt`-jébe
 
 ---
