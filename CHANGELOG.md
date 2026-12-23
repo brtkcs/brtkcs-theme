@@ -33,6 +33,10 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 
 - The fixed `~/brtkcs` logo, the `CC BY-NC-SA 4.0` footer licence and the Tinnitus Napló link from the theme.
 
+### Fixed
+
+- Header between 901 and 960 px: the buttons on the right ran past the header line, and Firefox broke the logo prompt at its slashes. The mobile header now lasts up to 960 px, the logo prompt never wraps, and the menu gap is 0.75rem up to 1100 px.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added

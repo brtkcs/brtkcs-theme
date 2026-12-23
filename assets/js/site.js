@@ -47,8 +47,8 @@
     } else {
       header.classList.remove('at-top');
       
-      // Auto-hide on desktop only
-      if (window.innerWidth > 900) {
+      // Auto-hide on desktop only (the mobile header ends at 960 px, 11-responsive.css)
+      if (window.innerWidth > 960) {
         if (currentScroll > lastScroll && currentScroll > 100) {
           header.classList.add('scroll-down');
           header.classList.remove('scroll-up');

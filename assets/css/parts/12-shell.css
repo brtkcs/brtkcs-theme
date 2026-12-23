@@ -3,6 +3,8 @@
 .header-left {
   display: flex;
   align-items: flex-start;
+  flex-shrink: 0;        /* the logo prompt never wraps: Firefox broke it at the slashes */
+  white-space: nowrap;
 }
 
 .logo-cwd {
@@ -47,7 +49,7 @@
 }
 
 /* On desktop it sits next to the theme toggle */
-@media (min-width: 901px) {
+@media (min-width: 961px) {
   .sh { order: 2; }
   .header-right { order: 3; }
 }
