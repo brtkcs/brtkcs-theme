@@ -16,8 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # keep the first entry in step with module.hugoVersion.min in hugo.toml
-        hugo: ["0.158.0", "0.164.0"]
+        # keep the first entry in step with module.hugoVersion.min in hugo.toml;
+        # the last one follows HUGO_VERSION in hugoThemesSiteBuilder's netlify.toml (themes.gohugo.io)
+        hugo: ["0.158.0", "0.164.0", "0.173.0"]
     steps:
       - uses: actions/checkout@v7
         with:
