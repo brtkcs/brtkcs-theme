@@ -104,18 +104,18 @@
     </nav>
 
     <div class="header-right">
-      {{/* Language switch: only if there is a version in another language. List pages (home, tags) exist in every
-           language, there it counts only if that language has content. */}}
+      {{/* Language switch: a language is offered when the page has its own file in it (page.en.md, _index.en.md).
+           Pages without a file (home, tags) get no switch. Guarded by tools/check beh "language switch". */}}
       {{ $others := 0 }}
       {{ range .AllTranslations }}
-        {{ if and (ne .Lang $.Lang) (or .IsPage (gt (len .Site.RegularPages) 0)) }}{{ $others = add $others 1 }}{{ end }}
+        {{ if and (ne .Lang $.Lang) .File }}{{ $others = add $others 1 }}{{ end }}
       {{ end }}
       {{ if gt $others 0 }}
       <div class="lang-switcher">
         {{ range .AllTranslations }}
           {{ if eq .Lang $.Lang }}
         <span class="lang-btn active" aria-current="true">{{ .Lang | upper }}</span>
-          {{ else if or .IsPage (gt (len .Site.RegularPages) 0) }}
+          {{ else if .File }}
         <a class="lang-btn" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Lang | upper }}</a>
           {{ end }}
         {{ end }}

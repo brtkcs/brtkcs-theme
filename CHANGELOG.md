@@ -2,7 +2,7 @@
 
 All notable changes to this theme. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
+Earlier versions (1.1.0 to 1.3.0, January to November 2026) were not tagged.
 
 ## [Unreleased]
 
@@ -15,6 +15,10 @@ Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hun
 ### Changed
 
 - The footer icons come from `partials/icon.html`; the footer looks the same.
+
+### Fixed
+
+- Language switcher: a language is offered when the page has its own file in it (`page.en.md`, `_index.en.md`). Translated sections, like a section page in three languages, had no switcher, because only translated articles or languages with articles counted.
 
 ## [2.0.1] - 2026-12-23
 
