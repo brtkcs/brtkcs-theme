@@ -1,10 +1,120 @@
+{{/* About. With an `about:` block in the page's front matter: sidebar (avatar, name, links, profiles, OpenPGP link)
+     and a terminal-style column ($ cat bio.txt = the page text, the OpenPGP sheet, $ ls certs/ from data/certs.json).
+     Every part shows only when its data is there; without the block the page is the plain text. README: "About page". */}}
 {{ define "main" }}
+{{ with .Params.about }}
+{{ $a := . }}
+{{ $check := printf `<svg class="about-check" viewBox="0 0 24 24" width="14" height="14" role="img" aria-label="%s"><circle cx="12" cy="12" r="11" fill="currentColor"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="var(--bg-primary)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` (i18n "about_verified") | safeHTML }}
+{{ $pgp := $a.pgp }}
+{{ $key := "" }}{{ with $pgp }}{{ with .key }}{{ with resources.Get . }}{{ $key = .Content | strings.TrimSpace }}{{ end }}{{ end }}{{ end }}
+{{ if $key }}{{ $.Store.Set "codeCopy" true }}{{ end }}
+<div class="about">
+<div class="about-wrap">
+  <aside>
+    {{ with $a.avatar }}
+      {{ with $a.avatar_back }}
+      <label class="about-coin" title="{{ i18n "about_flip" }}">
+        <input type="checkbox" aria-label="{{ i18n "about_flip" }}">
+        <span class="about-coin-inner">
+          <img class="about-face" src="{{ $a.avatar | relURL }}" alt="{{ $a.avatar_alt }}" width="240" height="240">
+          <img class="about-face about-back" src="{{ . | relURL }}" alt="{{ $a.avatar_back_alt }}" width="240" height="240">
+        </span>
+      </label>
+      <div class="about-hint">{{ i18n "about_flip" }}</div>
+      {{ else }}
+      <span class="about-coin"><img class="about-face" src="{{ . | relURL }}" alt="{{ $a.avatar_alt }}" width="240" height="240"></span>
+      {{ end }}
+    {{ end }}
+    <h1>{{ $a.name | default $.Title }}</h1>
+    {{ with $a.links }}
+    <p class="about-tag">{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ if hasPrefix $l.url "/" }}{{ partial "lang-url.html" $l.url }}{{ else }}{{ $l.url }}{{ end }}">{{ $l.text }}</a>{{ end }}</p>
+    {{ end }}
+    {{ if or $a.profiles $key }}
+    <div class="about-idrow">
+      {{ with $a.profiles }}
+      <details class="about-social">
+        <summary>{{ i18n "about_profiles" }}</summary>
+        <div class="about-icons">
+          {{ range . }}<a href="{{ .url }}" rel="me noopener" title="{{ .name }} · {{ .handle }}" aria-label="{{ .name }} ({{ .handle }}){{ if .verified }}, {{ i18n "about_verified" }}{{ end }}">{{ partial "icon.html" (.icon | default (lower .name)) }}{{ if .verified }}<span class="about-badge" aria-hidden="true">{{ $check }}</span>{{ end }}</a>{{ end }}
+        </div>
+      </details>
+      {{ end }}
+      {{ if $key }}<p class="about-pgpline"><a href="#pgp">{{ partial "icon.html" (dict "name" "gnupg" "size" 14) }} OpenPGP</a> {{ $check }}</p>{{ end }}
+    </div>
+    {{ end }}
+  </aside>
+  {{/* searchable: the bio and the certificate list, folded courses included (the PGP sheet, prompts and buttons are ignored) */}}
+  <div class="about-main" data-pagefind-body>
+    {{ with $.Content }}
+    <div class="about-prompt" data-pagefind-ignore>$ cat bio.txt</div>
+    <div class="about-bio">{{ . }}</div>
+    {{ end }}
+
+    {{/* one leporello sheet: what for (comment lines), what it is (uid, fingerprint, the key as a fold), where to get it */}}
+    {{ if $key }}
+    <section id="pgp" class="about-pgp" data-pagefind-ignore>
+      <div class="leporello">
+        {{ with $pgp.comment }}{{ range . }}<div class="about-l about-l-com">{{ . }}</div>{{ end }}<div class="about-l" aria-hidden="true"></div>{{ end }}
+        {{ with $pgp.uid }}
+        {{ with findRESubmatch `<([^>]+)>` . 1 }}<div class="about-l about-l-cmd">$ gpg --fingerprint {{ index (index . 0) 1 }}</div>{{ end }}
+        <div class="about-l about-kv"><span class="about-k">uid</span><span>{{ . }}</span></div>
+        {{ end }}
+        {{ with $pgp.fingerprint }}
+        {{/* breaks only between its two halves (two spaces in the middle, as gpg prints it) */}}
+        <div class="about-l about-kv"><span class="about-k">fpr</span><span>{{ range $i, $h := split . "  " }}{{ if $i }} {{ end }}<span class="about-fg">{{ $h }}{{ if $i }} {{ $check }}{{ end }}</span>{{ end }}</span></div>
+        {{ end }}
+        <div class="about-l" aria-hidden="true"></div>
+        <details class="about-l-det">
+          <summary class="about-l">{{ i18n "about_public_key" }}</summary>
+          <div class="about-keybox">
+            <button type="button" class="code-copy" aria-label="{{ i18n "code_copy" }}" data-done="{{ i18n "code_copied" }}" hidden><svg class="i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-done" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+            <pre>{{ $key }}</pre>
+          </div>
+        </details>
+        {{ with $pgp.keyserver }}<div class="about-l about-kv"><span class="about-k">get</span><span><a href="{{ . }}">{{ (urls.Parse .).Host }}</a></span></div>{{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    {{ $certs := hugo.Data.certs }}
+    {{ with $a.certs }}{{ if reflect.IsSlice $certs }}
+    {{ $c := . }}
+    <div class="about-certs" data-limit="{{ $c.limit | default 10 }}">
+      <div class="about-prompt" data-pagefind-ignore>$ ls certs/</div>
+      {{ with $c.categories }}
+      {{/* "section": which menu colour the button borrows (03-header.css); "short": the label on narrow screens */}}
+      <div class="about-chips" data-pagefind-ignore>
+        {{ range $i, $k := . }}<button type="button" data-cat="{{ $k.key }}" data-section="{{ $k.section }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" title="{{ $k.label }}">{{ with $k.short }}<span class="about-full">{{ $k.label }}</span><span class="about-short">{{ . }}</span>{{ else }}{{ $k.label }}{{ end }}</button>{{ end }}
+      </div>
+      {{ end }}
+      <ul class="about-certlist">{{ range $certs }}{{ partial "about-cert.html" (dict "cert" . "thumbs" ($c.thumbs | default "")) }}{{ end }}</ul>
+      <div class="about-foot" hidden data-pagefind-ignore><button type="button" class="about-more" data-label="{{ i18n "about_more" }}"></button></div>
+      <div class="about-none" hidden data-pagefind-ignore>(exit 1) no match</div>
+    </div>
+    {{ end }}{{ end }}
+  </div>
+</div>
+</div>
+
+{{ if and $a.certs (reflect.IsSlice $certs) }}
+<div id="cert-lightbox" class="cert-lightbox">
+  <button class="lightbox-close" aria-label="{{ i18n "close" }}">&times;</button>
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-info"><h3 id="lightbox-name"></h3><p id="lightbox-meta"></p></div>
+  </div>
+</div>
+{{ end }}
+{{ with resources.Get "js/about.js" | resources.Minify | resources.Fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+
+{{ else }}
 <div class="content-wrapper">
   <div class="content-body">
     <h1>{{ .Title }}</h1>
     <div data-pagefind-body>{{ .Content }}</div>
-    
+
     {{ if templates.Exists "partials/certs-gallery.html" }}{{ partial "certs-gallery.html" . }}{{ end }}
   </div>
 </div>
+{{ end }}
 {{ end }}

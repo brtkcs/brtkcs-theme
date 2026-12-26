@@ -92,3 +92,12 @@ cookie_accept: "Értem"
 cookie_text: "Ez az oldal nem követ. A böngésződben csak a sötét/világos mód és ennek az üzenetnek a nyugtázása marad meg. Videóknál a YouTube, a tárhelynél a Cloudflare saját szabályai érvényesek."
 not_found: "Ez az oldal nem létezik."
 back_home: "← vissza a főoldalra"
+
+# About (layouts/about/list.html); the commands and terminal output stay English
+about_flip: "kattints a megfordításhoz"
+about_profiles: "profilok"
+about_verified: "ellenőrzött"
+about_public_key: "nyilvános kulcs"
+close: "Bezárás"
+about_courses: "{{ .Count }} kurzus"
+about_more: "+ még %d"

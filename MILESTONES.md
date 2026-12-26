@@ -271,6 +271,20 @@ Felvéve 2026-12-22; sorrend még nincs.
 - [ ] Az „Art or..” menüpont nem kap saját színt: az általános olívot kapja, mint a Források, a tollvonal-szakaszuk egyforma
 - [ ] Az „Art or..” teljes átvétele. Ma a menüpont kifelé mutat (`https://jokerpakli.brtkcs.com/`, a site `hugo.toml`-jában `url`), a brtkcs.com-on nincs hozzá rovat, saját színe sincs. Nyitott: mit jelent pontosan az átvétel (a tartalom saját rovatba költözik, és mi lesz a jokerpakli címmel)
 - [ ] Az About teljes kidolgozása. Ma: `content/about/_index.md` a szöveggel, alatta a site saját tanúsítványgalériája. Nyitott: mit tartalmazzon és hogyan nézzen ki
+  - a főoldal hero-sorából kikerül a manifesztóra mutató link, mert az About `~/werkstatt` linkje visz oda (döntés, 2026-12-26); pontosítva: az egész hero-sor kikerül, a szöveg is (döntés, 2026-12-26)
+  - az About linkjei (`@brtkcs`, `~/werkstatt`, profilok, OpenPGP) kövessék az élő oldal linkjeinek megjelenítési módját (2026-12-26)
+  - az About nem többnyelvű: csak `content/about/_index.md` van, `.en` és `.de` nincs (2026-12-26)
+  - a werkstatt oldalon nincs nyelvválasztó, pedig három nyelven létezik (`content/werkstatt/_index.md`, `.en.md`, `.de.md`) (2026-12-26)
+  - a tanúsítványkategóriák: Tech, Philosophy, Art, Communication (mobilon Comms), Business (mobilon Biz); asztali gépen a teljes név, mobilon a rövid, rámutatáskor a teljes (döntés, 2026-12-26)
+  - a téma elkészítésekor a tanúsítványok teljes értékűen bekerülnek (forrás: `~/Downloads/cert.zip`, 165 fájl) (2026-12-26)
+  - mind felkerül, kivéve a személyes iratokat; ahol a néven kívül személyes adat látszik, az kitakarva kerül fel (döntés, 2026-12-26); leltár: 162 tétel
+  - a tanúsítványlistának nincs saját keresőmezője; a lista teljes értékűen a site keresőjébe (`$_`, Pagefind) kerül, a specializationök alá összecsukott kurzusokkal együtt, és a találat a lenyílót is kinyitja (döntés, 2026-12-26). Ma az About-sablon csak a bevezető szöveget jelöli indexelendőnek (`data-pagefind-body`)
+  - az About a témában adatvezérelt sablon: a téma `layouts/about/list.html`-je rajzolja ki a D-elrendezést (oldalsáv, `$ cat bio.txt`, OpenPGP-leporello, `$ ls certs/`) a site adataiból (`params`, `data/`); minden blokk csak adat esetén jelenik meg, adat nélkül a mai egyszerű oldal marad; a site csak adatot ad, a régi galéria (`certs-gallery.html`, `15-certs.css`, `certs-gallery.js`, `certs.yaml`) törlődik (döntés, 2026-12-26)
+  - az adatok helye (döntés, 2026-12-26): a bio az About törzse (a mai linklista és PGP-HTML kikerül belőle); az oldalsáv, az OpenPGP-adatok, a profilok (`name`, `handle`, `url`, `icon`, `verified`) és a tanúsítványkategóriák az About front matterének `about:` blokkjában; a kulcs külön fájl (`assets/pgp/public.asc`), a front matter az útját adja; a tanúsítványlista `data/certs.json`
+  - a bio sima szöveg: a fő betűméret, 1,7-es sortáv, a helyőrző szaggatott kerete nélkül (jóváhagyva, 2026-12-26)
+  - a példasite About-ja marad a kezdő útmutató, az adatformátum mintája csak a README-ben van (döntés, 2026-12-26); nyitott: így a CI az About-sablon adatos ágát nem fordítja le, ez a „Használati útmutató” tétellel együtt dől el
+  - az avatar alatti „click to flip” felirat az oldal saját nyelvén jelenik meg (i18n) (2026-12-26)
+  - a parancsok angolok maradnak, mint az eredeti parancsok (döntés, 2026-12-26); nyitott, következtetés: a terminálkimenet (`uid`, `fpr`, `get`, `(exit 1) no match`) is angol, a felületi feliratok (`profiles`, `public key`, `+ N more`, `verified`) i18n-ből jönnek
 - [ ] Használati útmutató másoknak (döntés: másoknak, nem a saját munkamenetről): telepítés, beállítás, tartalomtípusok, felülírás, lépésről lépésre; a README ma referencia. Összeköthető a példasite-tal és a demo oldallal: a példasite oldalai maguk az útmutató. A `publi.sh` nem része (a dotfile-ok közt él, csak a brtkcs.com építése)
 
 ---

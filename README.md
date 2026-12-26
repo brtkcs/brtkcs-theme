@@ -214,7 +214,45 @@ vimeo: "VIDEO_ID"              # optional
 
 A bare file name is enough for `audioFile`, `srtFile` and `image`; a full path (`/audio/x.mp3`) or a URL also works. Keep audio file names and slugs ASCII: Apple Podcasts rejects accented URLs.
 
-**About** (`content/about/_index.md`) has its own layout. When it exists in any language, the footer links to it with the `menu_about` label.
+**About** (`content/about/_index.md`) has its own layout. When it exists in any language, the footer links to it with the `menu_about` label. Without an `about:` block in its front matter it shows the title and the text. With one, it becomes a profile page: a sidebar (avatar, name, links, profiles, an OpenPGP link) and a terminal-style column (`$ cat bio.txt` with the page text, an OpenPGP sheet, `$ ls certs/` with a filterable certificate list). Each part appears only when its data is there:
+
+```yaml
+---
+title: "About"
+about:
+  name: "User Name"                  # default: the page title
+  avatar: /images/about/front.webp   # static/; with avatar_back the avatar is a coin that flips on click
+  avatar_alt: "logo"
+  avatar_back: /images/about/back.webp
+  avatar_back_alt: "portrait"
+  links:                             # under the name; a path starting with / follows the page language
+    - { text: "@user", url: "/" }
+    - { text: "~/notes", url: "/notes/" }
+  profiles:                          # icons in a "profiles" fold; rel="me" on every link
+    - { name: GitHub, handle: user, url: "https://github.com/user", verified: true }
+    - { name: Ko-fi, icon: kofi, handle: user, url: "https://ko-fi.com/user" }
+  pgp:                               # the sheet and the sidebar link appear only with a readable key file
+    key: pgp/public.asc              # in your assets/
+    uid: "User Name <user@example.org>"
+    fingerprint: "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333"   # two spaces between the halves, as gpg prints it
+    comment: ["# write to me encrypted"]
+    keyserver: "https://keys.openpgp.org/search?q=user%40example.org"
+  certs:                             # the list itself is data/certs.json
+    thumbs: /certs/thumbs/           # URL prefix of the thumbnails in static/
+    limit: 10                        # rows before "+ N more"
+    categories:                      # the first one shows everything (empty key)
+      - { key: "", label: All, section: source }
+      - { key: tech, label: Tech, section: podcast }
+      - { key: comm, label: Communication, short: Comms, section: research }
+---
+The page text: the bio.
+```
+
+- `icon` is a name from the theme's icon set (`github`, `bluesky`, `instagram`, `mastodon`, `harbor`, `youtube`, `linkedin`, `orcid`, `kofi`, `podcast`, `gnupg`); the default is the lower-case `name`. `verified: true` adds a check mark.
+- `section` borrows a menu colour for the category's pen line (`source`, `podcast`, `filozofia`, `versek`, `research`, `about`); `short` is the label on narrow screens.
+- `data/certs.json` is a list, newest first. Each item: `title`, `issuer`, `date`, `cat` (a category key), `thumb` (file name under `thumbs`, optional), `courses` (optional list of `title`, `issuer`, `date`, `thumb`, shown in a fold under the row). A row opens its thumbnail in a lightbox.
+- The bio and the certificate list, courses included, are in the Pagefind index; a search hit opens the list and the fold that holds it.
+- Labels come from `i18n` (`about_*` keys); the commands and their output stay English.
 
 ## Languages
 
@@ -253,7 +291,8 @@ Hugo merges your site's folders over the theme's, so a file with the same path i
 - **Motto:** set `home_motto` and `home_tagline` (may hold HTML) in your site's `i18n/<lang>.yaml`; the home page shows them at the top. Without `home_motto` nothing is shown.
 - **Hero:** replace the whole block with your own `layouts/partials/hero.html`.
 - **Strings:** any key of the theme's `i18n/` files can be overridden in your site's `i18n/`, e.g. `back_home` (the 404 link) or `menu_about`.
-- **About extras:** a `layouts/partials/certs-gallery.html` in your site is rendered below the About text (brtkcs.com uses it for its certificate gallery).
+- **About extras:** without an `about:` block (see [Content](#content)), a `layouts/partials/certs-gallery.html` in your site is rendered below the About text.
+- **Icons:** your `assets/icons/<name>.svg` (one `<svg>` with `fill="currentColor"`) replaces the theme's icon of that name, in the footer and on the About page; brtkcs.com uses it for its podcast icon.
 - **Stylesheet parts:** your `assets/css/parts/NN-*.css` files join the theme's and are concatenated together in file-name order; the same name replaces a theme part.
 - **OG image frame:** your own `assets/images/og-base.png` (1200×630) replaces the theme's; the texts are drawn on top in the theme's colours.
 

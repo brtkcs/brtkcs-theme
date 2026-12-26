@@ -1,0 +1,12 @@
+{{- /* About: one certificate row (name and date; the institution shows in the lightbox).
+     arg: dict "cert" (title, issuer, date, thumb, cat, courses: title, issuer, date, thumb), "thumbs" (URL prefix of the thumbnails).
+     The courses of a specialization sit in a fold under the row. */ -}}
+{{- $t := .thumbs }}{{ $c := .cert }}
+<li data-cat="{{ $c.cat }}"><button type="button" data-cert data-thumb="{{ with $c.thumb }}{{ $t }}{{ . }}{{ end }}" data-name="{{ $c.title }}" data-institution="{{ $c.issuer }}" data-date="{{ $c.date }}">
+{{- /**/ -}}<span class="about-cn">{{ $c.title }}</span> <span class="about-cm">{{ $c.date }}</span>
+{{- /**/ -}}</button>
+{{- with $c.courses }}
+<details class="about-sub"><summary>{{ i18n "about_courses" (len .) }}</summary>
+<ul class="about-certlist about-subl">{{ range . }}<li><button type="button" data-cert data-thumb="{{ with .thumb }}{{ $t }}{{ . }}{{ end }}" data-name="{{ .title }}" data-institution="{{ .issuer }}" data-date="{{ .date }}"><span class="about-cn">{{ .title }}</span> <span class="about-cm">{{ .date }}</span></button></li>{{ end }}</ul>
+</details>
+{{- end }}</li>

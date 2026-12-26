@@ -130,8 +130,14 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
 
 /* Leporello (v1.5.0): continuous-feed paper. The holes and the perforation sit in a 14px
    transparent border on each side, outside the text; one hole beside every 1.5rem line.
-   Light: a sheet with punched edges. Dark: no sheet, only the punched edges. */
-.content-body .code-block pre {
+   Light: a sheet with punched edges. Dark: no sheet, only the punched edges.
+   .leporello puts the same sheet on any element (e.g. a div holding a <details>). */
+.leporello {
+  font-family: var(--font-mono);
+  line-height: var(--line);   /* the holes sit beside the lines */
+}
+.content-body .code-block pre,
+.leporello {
   --line: 1.5rem;
   --pad: 0.5rem;   /* narrow margin above and below, no empty line */
   --edge: 14px;
@@ -148,7 +154,8 @@ article.content-body:not(.section-versek):not(.section-research) :is(p, li, bloc
     var(--perf) right calc(var(--edge) - 1px) top 0 / 1px 100% no-repeat border-box,
     var(--code-bg) border-box;
 }
-[data-theme="dark"] .content-body .code-block pre {
+[data-theme="dark"] .content-body .code-block pre,
+[data-theme="dark"] .leporello {
   --hole: radial-gradient(circle, transparent 0 2px, var(--sand-22) 2.3px 2.9px, transparent 3.2px);
   --perf: repeating-linear-gradient(to bottom, var(--sand-12) 0 3px, transparent 3px 6px);
   background:

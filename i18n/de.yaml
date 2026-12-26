@@ -92,3 +92,14 @@ cookie_accept: "Verstanden"
 cookie_text: "Diese Seite verfolgt dich nicht. In deinem Browser bleiben nur der Hell/Dunkel-Modus und die Bestätigung dieser Nachricht gespeichert. Bei Videos gelten die Regeln von YouTube, beim Hosting die von Cloudflare."
 not_found: "Diese Seite existiert nicht."
 back_home: "← zurück zur Startseite"
+
+# About (layouts/about/list.html); the commands and terminal output stay English
+about_flip: "zum Umdrehen klicken"
+about_profiles: "Profile"
+about_verified: "verifiziert"
+about_public_key: "öffentlicher Schlüssel"
+close: "Schließen"
+about_courses:
+  one: "{{ .Count }} Kurs"
+  other: "{{ .Count }} Kurse"
+about_more: "+ %d weitere"

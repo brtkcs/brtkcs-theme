@@ -4,6 +4,18 @@ All notable changes to this theme. The format follows [Keep a Changelog](https:/
 
 Earlier versions (1.1.0 to 1.3.0, January to November 2026) are described in Hungarian in `MILESTONES.md`; they were not tagged.
 
+## [Unreleased]
+
+### Added
+
+- About profile page: with an `about:` block in the About front matter, a sidebar (a flipping avatar, name, links, a profiles fold with verified marks, an OpenPGP link) and a terminal-style column (`$ cat bio.txt`, an OpenPGP sheet with the key in a fold and a copy button, `$ ls certs/` with category buttons, `+ N more` and a lightbox) from `data/certs.json`. Every part shows only when its data is there; without the block the page is the title and the text, as before. The bio and the certificate list, folded courses included, are in the Pagefind index, and a search hit opens the fold that holds it. Files: `about/list.html`, `partials/about-cert.html`, `31-about.css`, `about.js`; `about_*` and `close` keys in `i18n`.
+- `partials/icon.html`: one icon set for the footer and the About page (GitHub, Bluesky, Instagram, Mastodon, Harbor, YouTube, LinkedIn, ORCID, Ko-fi, podcast, GnuPG); a site's `assets/icons/<name>.svg` replaces an icon.
+- `.leporello`: the code block's continuous-feed paper on any element.
+
+### Changed
+
+- The footer icons come from `partials/icon.html`; the footer looks the same.
+
 ## [2.0.1] - 2026-12-23
 
 ### Fixed
